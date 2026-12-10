@@ -79,7 +79,7 @@
        const departments=['DH','KTS','PVHK','KHO','QA_IT'].filter(canOpen).map(k=>button(main[k])).join('');
        return ['overview','sources'].filter(canOpen).map(k=>button(main[k])).join('')+
        (departments?'<details class="v300-nav-folder" open><summary>◎ &nbsp; CÁC PHÒNG</summary><div>'+departments+'</div></details>':'')+
-       ['analysis','report','quick-shift-report','shuttle'].filter(canOpen).map(k=>button(main[k])).join('')+
+       ['analysis','report','shuttle'].filter(canOpen).map(k=>button(main[k])+(k==='report'&&canOpen('quick-shift-report')?button(main['quick-shift-report']):'')).join('')+
        (canOpen('admin')?button(main.admin):'')+
        (canOpen('norms')?'<details class="v300-nav-folder v300-nav-tools"><summary>⚙ &nbsp; CÔNG CỤ PHỤ</summary><div>'+button(main.norms)+'</div></details>':'');
       })()+
@@ -1076,5 +1076,6 @@
    render();
    $('v300Root')?.scrollIntoView({behavior:'smooth',block:'start'});
  }
- root.SagsWorkspaceV300={mount,refresh,go,forecast,highlights,quickContext,_test:{zone,clock,canOpen}};
+ root.SagsWorkspaceV300={mount,refresh,go,forecast,highlights,_test:{zone,clock,canOpen}};
+ root.SagsWorkspaceV300.quickContext=quickContext;
 })(window);

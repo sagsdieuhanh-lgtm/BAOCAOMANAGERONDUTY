@@ -1,3 +1,7 @@
+## V3.68 – Báo cáo nhanh ca trực dùng chung kho dữ liệu
+
+Mở MANAGER, đăng nhập một lần; chọn Báo cáo TGĐ hoặc Báo cáo nhanh ca trực từ menu bên trái. Báo cáo nhanh V1.2 lưu lên cùng dự án Supabase, bảng riêng theo ngày/ca/phiên bản, chỉ DH và ADMIN được đọc/lưu. Bản hoàn chỉnh đã lưu có thể xem từ máy khác; Đồng bộ/Lịch sử để tải mới nhất. Xung đột phiên bản không tự ghi đè; giữ Word, PNG, JSON và IMPORT. Dữ liệu cũ ở máy cá nhân cần IMPORT JSON.
+
 ## V3.67 – Nội dung gửi kèm ảnh kế hoạch sản lượng
 
 Tự tạo câu gửi Ban TGĐ và thủ trưởng các đơn vị theo đúng mẫu, ngày mai là ngày lịch bay đang chọn, hôm nay là ngày trước đó, xử lý giao tháng/năm. Hiển thị riêng cạnh nút xuất PNG, có nút sao chép để gửi Zalo. Không ghép câu vào ảnh, không gửi tự động.

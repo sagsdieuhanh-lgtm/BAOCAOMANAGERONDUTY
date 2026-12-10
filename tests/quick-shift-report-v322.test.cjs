@@ -32,12 +32,19 @@ console.log('Quick shift report: source, controls, logo, route, publish staging 
  assert.ok(html.includes('id="exportFiles"'));assert.ok(!html.includes('id="pdfFile"'));assert.ok(!html.includes('data-tab="forecast"'));assert.ok(html.includes('a.textContent=\'Tải lại\''));
  const sandbox={document:{getElementById:()=>({})},TextEncoder,TextDecoder,Uint8Array,DataView,atob,Blob,console};
  const script=scripts[0][1].replace(/if\(typeof document!==['"]undefined['"]\)\{start\(\);[^\n]*\}/,'');
- vm.runInNewContext(script+'\n;globalThis.qa={blank,wordReport,rows,conclusion,ITEMS,C};',sandbox);
+ vm.runInNewContext(script+'\n;globalThis.qa={blank,wordReport,rows,conclusion,ITEMS,C,writeCloud,latestCloud,canonical};',sandbox);
  const {qa}=sandbox,r=qa.blank();r.date='2026-12-10';r.reporter='QA & <test>';r.items.forEach((x,i)=>x.status=qa.ITEMS[i][2][0]);r.criteria.forEach(x=>x.result='Phù hợp');r.criteria[0].result='Không phù hợp';r.criteria[0].remark='Kiểm tra & xử lý\nDòng thứ hai';
  const out=Buffer.from(qa.wordReport(r));assert.equal(out.readUInt32LE(0),0x04034b50);
  const entries={};let p=0;while(out.readUInt32LE(p)===0x04034b50){let size=out.readUInt32LE(p+18),n=out.readUInt16LE(p+26),e=out.readUInt16LE(p+28),name=out.subarray(p+30,p+30+n).toString();let start=p+30+n+e;entries[name]=out.subarray(start,start+size);p=start+size}
  for(const name of ['[Content_Types].xml','_rels/.rels','word/document.xml','word/_rels/document.xml.rels','word/media/logo.png'])assert.ok(entries[name],name);
  const doc=entries['word/document.xml'].toString();assert.ok(doc.includes('Đánh giá / Dự báo khai thác'));assert.ok(doc.includes('QA &amp; &lt;test&gt;'));assert.ok(doc.includes('Kiểm tra &amp; xử lý'));assert.ok(doc.includes('Không phù hợp'));assert.equal((doc.match(/<w:tbl>/g)||[]).length,2);assert.equal((doc.match(/<w:tr>/g)||[]).length,21);assert.equal(entries['word/media/logo.png'].subarray(0,8).toString('hex'),'89504e470d0a1a0a');
- console.log('V1.1: Word package, 9 + 10 rows, folder write and no PDF passed');
+ const shared=[];
+ const db={from(name){const query={select(){return this},eq(k,v){this[k]=v;return this},async maybeSingle(){assert.equal(name,'ops_shift_report_latest');return {data:shared.filter(x=>x.service_date===this.service_date&&x.shift===this.shift).at(-1)||null,error:null}},insert(row){assert.equal(name,'ops_shift_report_history');this.row=row;return this},async single(){const row=this.row;if(shared.some(x=>x.service_date===row.service_date&&x.shift===row.shift&&x.revision===row.revision))return {data:null,error:{code:'23505'}};const data={...row,saved_at:new Date().toISOString()};shared.push(data);return {data,error:null}}};return query}};
+ const machineA={db,userId:'A'},machineB={db,userId:'B'};
+ const v1=await qa.writeCloud(machineA,r,0);assert.equal(v1.revision,1);
+ const readB=await qa.latestCloud(machineB,r);assert.equal(readB.reporter,r.reporter);assert.equal(readB.revision,1);
+ await assert.rejects(qa.writeCloud(machineB,r,0),/Có bản mới hơn/);
+ const v2=await qa.writeCloud(machineB,{...readB,reporter:'B'},1);assert.equal(v2.revision,2);assert.equal(shared.length,2);assert.equal(shared[0].report_data.reporter,r.reporter);
+ console.log('V1.2: Word/PNG, 9 + 10 rows, shared cloud client simulation, revision protection passed');
 
 })().catch(e=>{console.error(e);process.exitCode=1});
