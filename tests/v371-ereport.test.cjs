@@ -4,3 +4,10 @@ const forms=sandbox.window.SagsEreportFormsV371;assert.equal(forms.length,5);ass
 const expected={fsags421:163,fsags423:206,fsags551:162,fsags54:44,bbbt:47};
 for(const f of forms){assert.equal(f.fields.length,expected[f.id]);assert.equal(new Set(f.fields.map(x=>x.key)).size,f.fields.length);for(const p of f.pages){const b=fs.readFileSync(p.image);assert.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a')}}
 const ws=fs.readFileSync('v300-workspace.js','utf8'),html=fs.readFileSync('index.html','utf8'),js=fs.readFileSync('v371-ereport.js','utf8');assert.match(ws,/if\(k==='ereport'\)return !!user\(\)&&\['DH','ADMIN'\]/);assert.match(html,/v371-ereport-forms\.js/);assert.match(js,/ops_manager_archive_now/);assert.match(js,/validArchive/);assert.match(js,/status:'DRAFT'/);assert.match(js,/showDirectoryPicker/);console.log('PASS 5 original form registries and images; Manager preview wiring');
+
+const runtime={window:{SagsEreportFormsV371:forms}};vm.runInNewContext(js,runtime);const t=runtime.window.SagsEreportV371.test;
+assert.equal(t.clock('935'),'09:35');assert.equal(t.clock('2359'),'23:59');assert.equal(t.clock('N/A'),'N/A');assert.throws(()=>t.clock('2460'));
+const sample=t.derive('fsags421',{f421_sta:'23:50',f421_h5Start:'00:10',f421_b1ADL:'100',f421_b1CHD:'8',f421_b1INF:'2'});assert.equal(sample.f421_b1TOTAL,'110');assert.equal(sample.f421_arrDelayMins,'20');assert.equal(sample.f421_route2,'CXR');
+assert.equal(t.checkMark({key:'FSAGS54_check_01'},'X'),'X');assert.equal(t.checkMark({key:'FSAGS54_check_01'},'NA'),'NA');assert.equal(t.checkMark({key:'FSAGS54_check_01'},'OK'),'√');
+const g=t.numberGroups(forms.find(x=>x.id==='fsags423')).find(x=>x[0]==='KẾT SỔ LẦN 2');assert.deepEqual(Array.from(g[1],x=>x.key),['b2ADL','b2CHD','b2INF','b2TotalBags']);assert.equal(t.quickCalc('12','+','7'),'19');assert.equal(t.quickCalc('1','÷','0'),null);
+console.log('PASS V3.72 time validation, totals/delay, checklist, quick groups');
