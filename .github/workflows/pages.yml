@@ -37,6 +37,7 @@ jobs:
           cp vendor/supabase.js supabase-auth-fallback.js
           node tests/v339-browser-ui.test.cjs
           node tests/quick-shift-report-browser.test.cjs
+          node tests/v372-ereport-offline-browser.test.cjs
       - name: Save browser QA screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -54,6 +55,8 @@ jobs:
           cp assets/branding/logo.png assets/branding/apron-night-v6494.webp _site/assets/branding/
           cp vendor/supabase.js _site/vendor/
           cp -r forms _site/forms
+          cp -r ereport-offline _site/ereport-offline
+          test -s _site/ereport-offline/sw.js
           test -s _site/forms/fsags42.1/page-01.png
           test -s _site/bao-cao-nhanh-ca-truc.html
           # These resources are required by the E-Report Premium festive mode.

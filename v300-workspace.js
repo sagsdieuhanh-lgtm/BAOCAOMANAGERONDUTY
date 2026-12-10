@@ -728,7 +728,7 @@
    const nav=$('v300Nav');
    const group=BTGD_ROUTES.includes(view)?'report':view;
    nav.querySelectorAll('[data-v300-route]').forEach(x=>{const on=x.dataset.v300Route===group;x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
-   const kicker=$('v370Kicker');if(kicker)kicker.textContent=group==='report'?'BÁO CÁO BTGĐ · D+1':group==='viber-report'?'BÁO CÁO VIBER':group==='quick-shift-report'?'BÁO CÁO NHANH CA TRỰC':group==='ereport'?'E-REPORT · V3.71 PREVIEW':'XE GIAO CA';
+   const kicker=$('v370Kicker');if(kicker)kicker.textContent=group==='report'?'BÁO CÁO BTGĐ · D+1':group==='viber-report'?'BÁO CÁO VIBER':group==='quick-shift-report'?'BÁO CÁO NHANH CA TRỰC':group==='ereport'?'E-REPORT · V3.72 OFFLINE':'XE GIAO CA';
    renderReportNav();
    const obj=NAV.find(x=>x[0]===view)||NAV[0];
    $('v300Heading').textContent=obj[1];
