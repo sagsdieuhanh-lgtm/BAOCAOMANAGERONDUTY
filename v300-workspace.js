@@ -42,9 +42,9 @@
   ['KHO','Kho hàng','package','Booking và thời gian bàn giao','warehouse'],
   ['QA_IT','QA / IT','shield-check','Ngoại lệ an toàn','qa_it'],
   ['analysis','Phân tích nguy cơ','activity','Radar khai thác D+1','radar'],
-  ['report','Báo cáo TGĐ','file-text','Xem, duyệt và xuất Word/PDF','report'],
+  ['report','Báo cáo BTGĐ','file-text','Nhập liệu · dự báo · Word/PDF','report'],
   ['viber-report','Báo cáo Viber','file-text','Ảnh sản lượng · Nội dung gửi kèm'],
-  ['quick-shift-report','Báo cáo nhanh ca trực','file-text','Dữ liệu dùng chung · Word/PNG'],
+  ['quick-shift-report','Báo cáo nhanh','file-text','Ca trực · Word/PNG'],
   ['norms','Cấu hình định mức','settings-2','Chỉnh khi có thay đổi','norms'],
   ['shuttle','Xe giao ca','bus-front','Nhập số người và xuất bảng xe','shuttle-report'],
   ['admin','Quản lý tài khoản','shield','ADMIN','admin']
@@ -55,6 +55,8 @@
  const clock=n=>n==null?'—':String(Math.floor((n%1440)/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')+(n>=1440?' (+1)':'');
  const zone=b=>[31,32,33,34,35,36,37,51,52,53,54,55].includes(Number(b))?'K1':
   Number(b)>=38&&Number(b)<=42?'K2':Number(b)>=56&&Number(b)<=71?'K3':'?';
+ const MAIN_NAV=['report','viber-report','quick-shift-report','shuttle'];
+ const BTGD_ROUTES=['overview','sources','DH','KTS','PVHK','KHO','QA_IT','analysis','report','norms','admin'];
  let mounted=false,view='overview',state=null,loading=false, saving=false,serial=0, initialized=false,stateDay='';
  function canOpen(k){
    if(k==='overview'||k==='analysis'||k==='report'||k==='shuttle')return !!user();
@@ -73,25 +75,20 @@
  function layout(){
    return '<div class="v300-shell"><aside class="v300-sidebar">'+
       '<div class="v300-logo"><span class="v300-emblem">S<img class="sags-premium-emblem" src="./assets/branding/logo.png" alt="" loading="lazy"></span><div><strong>MANAGER ON DUTY</strong><small>SAGS · CXR</small></div></div>'+
-      '<button type="button" class="v348-mobile-menu" data-v300-command="mobile-menu" aria-controls="v300Nav" aria-expanded="false">☰ MENU CHỨC NĂNG</button><div class="v300-side-caption">KHÔNG GIAN DỰ BÁO</div><nav id="v300Nav" aria-label="Chức năng dự báo">'+
+      '<button type="button" class="v348-mobile-menu" data-v300-command="mobile-menu" aria-controls="v300Nav" aria-expanded="false">☰ MENU CHỨC NĂNG</button><div class="v300-side-caption">4 NHÓM NGHIỆP VỤ</div><nav id="v300Nav" aria-label="Bốn nhóm nghiệp vụ">'+
       (()=>{const button=([k,label,ico,sub])=>'<button type="button" data-v300-route="'+k+'" aria-label="'+H(label)+'">'+
        '<span class="v300-nav-icon">'+keyCode(ico)+'</span><span><strong>'+H(label)+'</strong><small>'+H(sub)+'</small></span></button>';
        const main=Object.fromEntries(NAV.map(x=>[x[0],x]));
-       const departments=['DH','KTS','PVHK','KHO','QA_IT'].filter(canOpen).map(k=>button(main[k])).join('');
-       return ['overview','sources'].filter(canOpen).map(k=>button(main[k])).join('')+
-       (departments?'<details class="v300-nav-folder" open><summary>◎ &nbsp; CÁC PHÒNG</summary><div>'+departments+'</div></details>':'')+
-       ['analysis','report','shuttle'].filter(canOpen).map(k=>button(main[k])+(k==='report'?['viber-report','quick-shift-report'].filter(canOpen).map(id=>button(main[id])).join(''):'')).join('')+
-       (canOpen('admin')?button(main.admin):'')+
-       (canOpen('norms')?'<details class="v300-nav-folder v300-nav-tools"><summary>⚙ &nbsp; CÔNG CỤ PHỤ</summary><div>'+button(main.norms)+'</div></details>':'');
+       return MAIN_NAV.filter(canOpen).map(k=>button(main[k])).join('');
       })()+
       '</nav><div class="v300-side-bottom"><span>Quy trình: dữ liệu → nguy cơ → phương án</span><b id="v300Version">V1.0</b></div></aside>'+
-      '<div class="v300-main"><div class="v300-top"><div><span class="v300-kicker">DỰ BÁO ĐIỀU HÀNH · D+1</span>'+
+      '<div class="v300-main"><div class="v300-top"><div><span class="v300-kicker" id="v370Kicker">BÁO CÁO BTGĐ · D+1</span>'+
       '<h1 id="v300Heading">Tổng quan ngày khai thác</h1><p id="v300Subheading">Thông tin cần chuẩn bị trước ngày khai thác.</p></div>'+
       '<div class="v300-tools"><div id="v300DaySlot"></div><button type="button" data-v300-command="refresh" class="v300-outline">↻ Đồng bộ</button></div></div>'+
       '<section class="sags-premium-hero" aria-label="Giao diện lễ hội Premium tương tự E-Report">'+
  '<div><small>SAGS CXR · GROUND SERVICES</small><h2>MANAGER ON DUTY · <span id="sagsPremiumGreeting">Merry Christmas</span></h2>'+
  '<p>Chủ động dự báo · Phối hợp khai thác · An toàn phục vụ</p></div></section>'+
- '<div id="v300Busy" class="v300-loading" hidden>Đang đối chiếu nguồn dữ liệu đã xác nhận…</div>'+
+ '<div id="v370ReportNav" class="v370-report-nav" hidden></div><div id="v300Busy" class="v300-loading" hidden>Đang đối chiếu nguồn dữ liệu đã xác nhận…</div>'+
       '<div id="v300Page"></div><div id="v368QuickHost" hidden style="display:none"></div><div id="v300LegacyDock" hidden inert aria-hidden="true" style="display:none!important"></div><div class="v300-foot"><span id="v300Status" role="status" aria-live="polite"></span>'+
       '<span>Chưa đủ căn cứ = CHỜ XÁC NHẬN · Không tự kết luận đủ</span></div></div></div>';
  }
@@ -125,7 +122,7 @@
    if(location.hash==='#quick-shift-report'&&canOpen('quick-shift-report'))view='quick-shift-report';
    if(!canOpen(view))view='overview';
    // Native tools are usable even while forecast data is loading; no old shell fallback.
-   if(['shuttle','sources','norms','admin','quick-shift-report'].includes(view)){render();}
+   if(['shuttle','sources','norms','admin','quick-shift-report','viber-report'].includes(view)){render();}
    else if(state&&stateDay===date())render();
    else $('v300Page').innerHTML=wrapPanel('Đang đồng bộ dữ liệu','','<p class="v300-empty">Chọn chức năng từ menu MANAGER hoặc bấm Đồng bộ nếu chưa có dữ liệu.</p>');
    refresh();return true;
@@ -638,7 +635,7 @@
      (u==='DH'||u==='PVHK'?'02 · PHƯƠNG ÁN VÀ THÔNG TIN BỔ SUNG':
        '03 · ẢNH HƯỞNG VÀ PHƯƠNG ÁN PHỐI HỢP');
    const comments=wrapPanel(sectionTitle,
-     'Chỉ nhập thông tin đơn vị đã xác nhận. Mỗi trường có vị trí xuất vào đúng mục báo cáo; ô trống không tự suy ra không phát sinh.',
+     'Nhập thông tin đã xác nhận. Ô trống = chưa cung cấp.',
      '<div class="v329-notes-grid">'+renderNoteFields(primaryNames)+'</div>'+
       (secondaryNames.length?'<details class="v300-details v311-advanced v329-note-details"><summary>Thông tin bổ sung khi có phát sinh ('+secondaryFilled+'/'+secondaryNames.length+' mục có nội dung)</summary>'+
       '<div class="v329-notes-grid">'+renderNoteFields(secondaryNames)+'</div></details>':'')+
@@ -664,7 +661,7 @@
      '<details class="v324-entry-help"><summary>Hướng dẫn nhập của phòng</summary><p>'+H(focus[u])+'</p></details>'+
      auto+workflow+comments+previewBox+
      '<div class="v300-savebar v311-savebar v324-savebar"><div><strong>Xác nhận dữ liệu cho ngày '+H(date())+'</strong>'+
-     '<small>Ô trống là CHỜ XÁC NHẬN, không được mặc định đủ nhân sự hoặc thiết bị.</small>'+
+     '<small>Ô trống = CHỜ XÁC NHẬN.</small>'+
      '<label class="v300-check"><input type="checkbox" data-v300-no-exception '+(details.no_new_exceptions==='YES'?'checked':'')+'> Đã kiểm tra: không có ngoại lệ nào khác cần bổ sung</label></div>'+
      '<button type="button" class="v300-primary" data-v300-command="save" data-unit="'+u+'">LƯU & XÁC NHẬN PHÒNG</button></div>';
    updateUnitPreview();
@@ -708,16 +705,32 @@
  }
  function quickContext(){return canOpen('quick-shift-report')&&db()?{db:db(),userId:user().id,beginWrite:()=>typeof managerBeginWrite==='function'?managerBeginWrite():()=>{}}:null;}
  function renderQuick(){const host=$('v368QuickHost');if(!host||!quickContext())return;let f=$('v368QuickFrame');if(!f||f.dataset.owner!==user().id){host.replaceChildren();f=document.createElement('iframe');f.id='v368QuickFrame';f.dataset.owner=user().id;f.title='Báo cáo nhanh ca trực';f.src='./bao-cao-nhanh-ca-truc.html?v=1.2&embedded=1';f.style.cssText='width:100%;height:calc(100dvh - 145px);min-height:540px;border:0;background:#fff;border-radius:12px;display:block';host.append(f)}else{try{f.contentWindow.SagsQuickShiftCloud?.sync()}catch{}}}
+ function renderReportNav(){
+   const nav=$('v370ReportNav');if(!nav)return;
+   const active=BTGD_ROUTES.includes(view);nav.hidden=!active;if(!active){nav.innerHTML='';return}
+   const entries=[['overview','Tổng quan'],['sources','1. Lịch bay'],['analysis','3. Phân tích'],['report','4. Báo cáo']];
+   const units=[['DH','Điều hành'],['KTS','Sân đỗ'],['PVHK','Hành khách'],['KHO','Kho hàng'],['QA_IT','QA / IT']];
+   const tools=[['norms','Định mức'],['admin','Tài khoản']];
+   const item=([k,label],showStatus=false)=>'<button type="button" data-v300-route="'+k+'" '+(view===k?'aria-current="page" class="on"':'')+'>'+H(label)+(showStatus&&stateDay===date()?'<span class="v370-unit-status '+(getUnitPlan(k)?.status==='CONFIRMED'?'done':'waiting')+'">'+(getUnitPlan(k)?.status==='CONFIRMED'?'Đã xác nhận':'Chờ xác nhận')+'</span>':'')+'</button>';
+   const allowedUnits=units.filter(x=>canOpen(x[0])),allowedTools=tools.filter(x=>canOpen(x[0]));
+   nav.innerHTML='<div class="v370-nav-row"><strong>BÁO CÁO BTGĐ</strong><div class="v370-nav-buttons">'+entries.filter(x=>canOpen(x[0])).map(x=>item(x)).join('')+'</div></div>'+
+    (allowedUnits.length?'<div class="v370-nav-row"><strong>2. Nhập liệu phòng</strong><div class="v370-nav-buttons">'+allowedUnits.map(x=>item(x,true)).join('')+'</div></div>':'')+
+    (allowedTools.length?'<details class="v370-settings" '+(allowedTools.some(x=>x[0]===view)?'open':'')+'><summary>Cài đặt / quản trị</summary><div class="v370-nav-buttons">'+allowedTools.map(x=>item(x)).join('')+'</div></details>':'');
+ }
  function render(){
    if(!mounted)return;
    if(view!=='shuttle')root.SagsShuttleFestiveV349?.leave?.();
    parkNative();
    const nav=$('v300Nav');
-   nav.querySelectorAll('[data-v300-route]').forEach(x=>x.classList.toggle('on',x.dataset.v300Route===view));
+   const group=BTGD_ROUTES.includes(view)?'report':view;
+   nav.querySelectorAll('[data-v300-route]').forEach(x=>{const on=x.dataset.v300Route===group;x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+   const kicker=$('v370Kicker');if(kicker)kicker.textContent=group==='report'?'BÁO CÁO BTGĐ · D+1':group==='viber-report'?'BÁO CÁO VIBER':group==='quick-shift-report'?'BÁO CÁO NHANH CA TRỰC':'XE GIAO CA';
+   renderReportNav();
    const obj=NAV.find(x=>x[0]===view)||NAV[0];
    $('v300Heading').textContent=obj[1];
    $('v300Subheading').textContent=obj[3];
-   const quick=view==='quick-shift-report'&&canOpen(view),host=$('v368QuickHost'),page=$('v300Page');if(host){host.hidden=!quick;host.style.display=quick?'block':'none';if(!canOpen('quick-shift-report'))host.replaceChildren();}if(page)page.hidden=quick;if(quick)return renderQuick();
+   const quick=view==='quick-shift-report'&&canOpen(view),host=$('v368QuickHost'),page=$('v300Page');if(host){host.hidden=!quick;host.style.display=quick?'block':'none';if(!canOpen('quick-shift-report'))host.replaceChildren();}if(page){page.hidden=quick;page.dataset.v370Mode=Object.keys(tagUnit).includes(view)?'input':BTGD_ROUTES.includes(view)?'btgd':view;}if(quick)return renderQuick();
+   if(view==='viber-report'&&canOpen(view))return renderViberReport();
    if(!state||stateDay!==date()){
      if(['sources','norms','shuttle','admin'].includes(view))return attachLegacy(view);
      $('v300Page').innerHTML=wrapPanel('Chưa đồng bộ dữ liệu','','<p class="v300-empty">Bấm Đồng bộ để tải dữ liệu đúng ngày khai thác.</p>');return;
@@ -726,7 +739,6 @@
    if(Object.keys(tagUnit).includes(view))return renderDepartment(view);
    if(view==='analysis')return renderAnalysis();
    if(view==='report')return renderReport();
-   if(view==='viber-report'&&canOpen(view))return renderViberReport();
    if(view==='sources'||view==='norms'||view==='shuttle'||view==='admin')return attachLegacy(view);
  }
  function prepareSource(node){

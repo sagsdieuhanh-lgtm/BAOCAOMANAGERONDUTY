@@ -442,3 +442,7 @@ Truy cập https://sagsdieuhanh-lgtm.github.io/BAOCAOMANAGERONDUTY/ và đăng n
 
 ## V3.69 – Báo cáo Viber
 Báo cáo Viber là mục riêng trên menu bên trái MANAGER, dành cho DH/ADMIN. Chọn ngày lịch bay, xuất ảnh kế hoạch sản lượng PNG và sao chép câu gửi kèm để gửi Viber. Hai chức năng được chuyển khỏi Báo cáo TGĐ; không thay đổi mẫu ảnh, câu báo cáo, nguồn lịch bay hay dữ liệu Supabase. Báo cáo TGĐ Word/PDF và Báo cáo nhanh ca trực giữ nguyên.
+
+
+## V3.70 – 4 nhóm nghiệp vụ MANAGER
+Menu bên trái chỉ còn 4 nhóm nghiệp vụ chính theo quyền: Báo cáo BTGĐ, Báo cáo Viber, Báo cáo nhanh, Xe giao ca. Trong Báo cáo BTGĐ có điều hướng nội bộ Tổng quan, Lịch bay, Nhập liệu từng phòng (hiện trạng xác nhận), Phân tích, Báo cáo và Cài đặt/quản trị theo quyền. Form nhập được thu gọn khoảng cách, giữ trường, quy trình lưu và nguồn dữ liệu. Không nhập trùng lịch bay; không thay đổi mẫu xuất hoặc Supabase. Báo cáo Viber giữ ảnh PNG và câu gửi kèm; Báo cáo nhanh và Xe giao ca giữ nghiệp vụ hiện có.

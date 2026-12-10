@@ -1198,3 +1198,28 @@ body:not(.v300-ready) .loginbox{max-width:440px;margin:10vh auto 0;border-radius
 
 /* V3.60: the single visible workspace is v300Root; compatibility nodes cannot flash even before authentication/data completes. */
 #managerCompat,#v300LegacyDock{display:none!important}#app:not(.hidden)>:not(#v300Root){display:none!important}
+
+/* V3.70 – four primary modules; compact BTGĐ subnavigation and data entry. */
+#v300Root .v370-report-nav{display:grid;gap:9px;background:#fff;border:1px solid #d1e0e8;border-radius:12px;padding:12px 14px;margin:0 0 12px;color:#173047;min-width:0}
+#v300Root .v370-report-nav[hidden]{display:none!important}
+#v300Root .v370-nav-row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center}
+#v300Root .v370-nav-row>strong{font-size:14px;line-height:1.3;color:#173c60}
+#v300Root .v370-nav-buttons{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;min-width:0}
+#v300Root .v370-nav-buttons button{display:flex;align-items:center;gap:6px;justify-content:center;flex:0 1 auto;min-height:39px;min-width:0;max-width:100%;border:1px solid #c6d8e3!important;background:#f6f9fc!important;color:#173c60!important;border-radius:8px;padding:7px 11px;font-weight:700;font-size:14px!important;white-space:normal}
+#v300Root .v370-nav-buttons button.on{background:#173c60!important;color:white!important;border-color:#173c60!important}
+#v300Root .v370-unit-status{font-size:11px!important;padding:2px 5px;border-radius:4px;background:#f5ead2;color:#795517;white-space:normal}
+#v300Root .v370-unit-status.done{background:#e5f3eb;color:#236347}
+#v300Root .v370-settings{border-top:1px solid #e1e8ed;padding-top:7px}
+#v300Root .v370-settings summary{cursor:pointer;font-size:13px;color:#53697e;font-weight:650}
+#v300Root .v370-settings .v370-nav-buttons{padding-top:8px}
+#v300Root #v300Page[data-v370-mode=input]>.v300-card{padding:12px 14px;margin-bottom:10px}
+#v300Root #v300Page[data-v370-mode=input] .v300-card-head{margin-bottom:9px}
+#v300Root #v300Page[data-v370-mode=input] .v329-notes-grid{gap:10px}
+#v300Root #v300Page[data-v370-mode=input] .v329-note-row{padding:8px 10px}
+#v300Root #v300Page[data-v370-mode=input] .v329-note-row textarea{min-height:58px}
+#v300Root #v300Page[data-v370-mode=input] .v300-table th,#v300Root #v300Page[data-v370-mode=input] .v300-table td{padding:6px 8px}
+#v300Root #v300Page[data-v370-mode=input] .v300-savebar{margin-top:10px;padding:10px 14px}
+#v300Root #v300Page[hidden]{display:none!important}
+@media(max-width:1000px){#v300Root .v370-nav-row{grid-template-columns:minmax(0,1fr);gap:6px}}
+@media(max-width:600px){#v300Root .v370-report-nav{padding:10px;gap:8px}#v300Root .v370-nav-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#v300Root .v370-nav-buttons button{flex-direction:column;gap:3px;min-height:44px;padding:6px 7px}#v300Root .v370-unit-status{font-size:10px!important}#v300Root #v300Page[data-v370-mode=input]>.v300-card{padding:10px}}
+@media print{#v300Root .v370-report-nav{display:none!important}}
