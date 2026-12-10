@@ -1223,3 +1223,20 @@ body:not(.v300-ready) .loginbox{max-width:440px;margin:10vh auto 0;border-radius
 @media(max-width:1000px){#v300Root .v370-nav-row{grid-template-columns:minmax(0,1fr);gap:6px}}
 @media(max-width:600px){#v300Root .v370-report-nav{padding:10px;gap:8px}#v300Root .v370-nav-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#v300Root .v370-nav-buttons button{flex-direction:column;gap:3px;min-height:44px;padding:6px 7px}#v300Root .v370-unit-status{font-size:10px!important}#v300Root #v300Page[data-v370-mode=input]>.v300-card{padding:10px}}
 @media print{#v300Root .v370-report-nav{display:none!important}}
+
+/* V3.71 preview — scoped to new module */
+.er371 .er371-row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:8px 0}
+.er371 label{display:flex;flex-direction:column;gap:3px;min-width:130px}
+.er371 input,.er371 select,.er371 textarea{max-width:100%;min-height:36px}
+.er371 pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;background:#f2f5f8;padding:10px;color:#142a40}
+.er371 details{border:1px solid #d2dee6;border-radius:6px;margin:5px 0;padding:8px}
+.er371-paper-wrap{display:grid;gap:14px;max-width:100%;overflow:auto}
+.er371-paper{position:relative;container-type:inline-size;width:min(100%,930px);min-width:320px;margin:auto;overflow:hidden;background:white;box-shadow:0 1px 8px #6785}
+.er371-paper>img{display:block;width:100%;height:100%;object-fit:contain}
+.er371-cell{position:absolute!important;box-sizing:border-box!important;padding:0!important;min-height:0!important;min-width:0!important;border-radius:0!important;display:block!important;background:transparent!important;border:0!important;overflow:hidden;color:#003b8e!important;font-family:"Times New Roman",serif!important;white-space:pre-wrap;line-height:1.03}
+button.er371-cell{outline:1px solid #b0cde080}
+button.er371-cell:hover,button.er371-cell:focus{background:#d7edff99!important;outline:2px solid #1365a4}
+.er371-cell img{width:100%;height:100%;object-fit:contain}
+.er371-dialog{max-width:min(95vw,700px);width:90%;padding:18px;border:1px solid #789;border-radius:12px;color:#172b40;background:white}
+.er371-dialog input,.er371-dialog select,.er371-dialog textarea{display:block;width:100%;min-height:46px;margin:10px 0;color:#172b40;background:white}
+.er371-dialog .er371-row{display:flex;gap:8px}

@@ -446,3 +446,10 @@ Báo cáo Viber là mục riêng trên menu bên trái MANAGER, dành cho DH/ADM
 
 ## V3.70 – 4 nhóm nghiệp vụ MANAGER
 Menu bên trái chỉ còn 4 nhóm nghiệp vụ chính theo quyền: Báo cáo BTGĐ, Báo cáo Viber, Báo cáo nhanh, Xe giao ca. Trong Báo cáo BTGĐ có điều hướng nội bộ Tổng quan, Lịch bay, Nhập liệu từng phòng (hiện trạng xác nhận), Phân tích, Báo cáo và Cài đặt/quản trị theo quyền. Form nhập được thu gọn khoảng cách, giữ trường, quy trình lưu và nguồn dữ liệu. Không nhập trùng lịch bay; không thay đổi mẫu xuất hoặc Supabase. Báo cáo Viber giữ ảnh PNG và câu gửi kèm; Báo cáo nhanh và Xe giao ca giữ nghiệp vụ hiện có.
+
+## V3.71 PREVIEW – E-REPORT và sao lưu nguồn
+- Giữ nguyên 4 nghiệp vụ Manager, thêm E-REPORT cho DH/ADMIN. Dùng chung tài khoản Supabase. 5 mẫu 42.1, 42.3, 55.1, 54, BBBT: sử dụng nền và registry gốc, nhập ô, ký nháp, lưu từng lần và in bản nháp. 94/208 không có trong module.
+- Đây là bản thử nghiệm hồ sơ nháp, chưa thay thế luồng E-REPORT đang khai thác: chưa triển khai đầy đủ tính tự động, crosscheck, xác nhận nghiệp vụ và phân quyền riêng từng chức danh.
+- Sao lưu / Xem lịch sử: chọn ngày khai thác, tạo snapshot dữ liệu nguồn 27 nhóm, xuất JSON hoặc nhập lại chỉ đọc. Không ghi đè cơ sở dữ liệu. AD chỉnh giờ tự động (mặc định 08:15 giờ Việt Nam của ngày hôm sau). Cron Supabase lưu phiên bản ngay cả khi web đóng. Không xuất thông tin xác thực.
+- Chrome/Edge PC: chọn thư mục bằng hộp thoại, cấp quyền đọc/ghi. Khi mở web và đăng nhập DH/ADMIN, tự đồng bộ bản sao lưu đã có về thư mục này. Tắt máy/trình duyệt thì không ghi trực tiếp ổ D; lần mở sau đồng bộ lại nếu còn quyền. Tệp đính kèm ngoài DB chỉ được lưu tham chiếu nếu có trong dữ liệu nguồn. 
+- Build nội bộ V3.71; nhãn công khai V1.0 giữ nguyên theo quy ước hiện tại.

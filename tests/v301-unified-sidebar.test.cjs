@@ -44,8 +44,8 @@ assert.ok(js.includes('stateDay!==date()'));
 
 assert.ok(index.includes('id="managerCompat" hidden inert aria-hidden="true"'));assert.ok(!index.includes('id="v220Hub"')&&!index.includes('src="./v220-friendly-ui.js'));assert.ok(index.lastIndexOf('function startManager()')>index.lastIndexOf('src="./v300-workspace.js'));assert.ok(!index.includes("document.querySelectorAll('[id^=\"tab-\"]').forEach"));assert.ok(js.includes("$('managerCompat')?.querySelector"));
 
-assert.ok(js.includes("const MAIN_NAV=['report','viber-report','quick-shift-report','shuttle']"));
+assert.ok(js.includes("const MAIN_NAV=['report','viber-report','quick-shift-report','shuttle','ereport']"));
 assert.ok(js.includes('return MAIN_NAV.filter(canOpen).map(k=>button(main[k])).join'));
 assert.ok(js.includes('function renderReportNav()')&&js.includes('2. Nhập liệu phòng')&&js.includes('getUnitPlan(k)?.status'));
 assert.ok(js.includes('BTGD_ROUTES.includes(view)')&&css.includes('.v370-report-nav[hidden]'));
-console.log('PASS V3.70: four main routes, role-gated BTGĐ subnavigation, compact input styles');
+console.log('PASS V3.70: five main routes, role-gated BTGĐ subnavigation, compact input styles');

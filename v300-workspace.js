@@ -47,6 +47,7 @@
   ['quick-shift-report','Báo cáo nhanh','file-text','Ca trực · Word/PNG'],
   ['norms','Cấu hình định mức','settings-2','Chỉnh khi có thay đổi','norms'],
   ['shuttle','Xe giao ca','bus-front','Nhập số người và xuất bảng xe','shuttle-report'],
+  ['ereport','E-REPORT','file-text','5 biểu mẫu · Sao lưu / lịch sử'],
   ['admin','Quản lý tài khoản','shield','ADMIN','admin']
  ];
  const keyCode=n=>({'layout-dashboard':'◫','calendar-days':'▦',headset:'◉',truck:'▣',
@@ -55,11 +56,12 @@
  const clock=n=>n==null?'—':String(Math.floor((n%1440)/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')+(n>=1440?' (+1)':'');
  const zone=b=>[31,32,33,34,35,36,37,51,52,53,54,55].includes(Number(b))?'K1':
   Number(b)>=38&&Number(b)<=42?'K2':Number(b)>=56&&Number(b)<=71?'K3':'?';
- const MAIN_NAV=['report','viber-report','quick-shift-report','shuttle'];
+ const MAIN_NAV=['report','viber-report','quick-shift-report','shuttle','ereport'];
  const BTGD_ROUTES=['overview','sources','DH','KTS','PVHK','KHO','QA_IT','analysis','report','norms','admin'];
  let mounted=false,view='overview',state=null,loading=false, saving=false,serial=0, initialized=false,stateDay='';
  function canOpen(k){
    if(k==='overview'||k==='analysis'||k==='report'||k==='shuttle')return !!user();
+   if(k==='ereport')return !!user()&&['DH','ADMIN'].includes(role());
    if(k==='quick-shift-report'||k==='viber-report')return !!user()&&['DH','ADMIN'].includes(role());
    if(k==='sources')return ['DH','ADMIN'].includes(role());
    if(k==='norms')return ['DH','ADMIN','KTS','PVHK','KHO'].includes(role());
@@ -75,7 +77,7 @@
  function layout(){
    return '<div class="v300-shell"><aside class="v300-sidebar">'+
       '<div class="v300-logo"><span class="v300-emblem">S<img class="sags-premium-emblem" src="./assets/branding/logo.png" alt="" loading="lazy"></span><div><strong>MANAGER ON DUTY</strong><small>SAGS · CXR</small></div></div>'+
-      '<button type="button" class="v348-mobile-menu" data-v300-command="mobile-menu" aria-controls="v300Nav" aria-expanded="false">☰ MENU CHỨC NĂNG</button><div class="v300-side-caption">4 NHÓM NGHIỆP VỤ</div><nav id="v300Nav" aria-label="Bốn nhóm nghiệp vụ">'+
+      '<button type="button" class="v348-mobile-menu" data-v300-command="mobile-menu" aria-controls="v300Nav" aria-expanded="false">☰ MENU CHỨC NĂNG</button><div class="v300-side-caption">NHÓM NGHIỆP VỤ</div><nav id="v300Nav" aria-label="Các nhóm nghiệp vụ">'+
       (()=>{const button=([k,label,ico,sub])=>'<button type="button" data-v300-route="'+k+'" aria-label="'+H(label)+'">'+
        '<span class="v300-nav-icon">'+keyCode(ico)+'</span><span><strong>'+H(label)+'</strong><small>'+H(sub)+'</small></span></button>';
        const main=Object.fromEntries(NAV.map(x=>[x[0],x]));
@@ -121,8 +123,9 @@
    if(location.hash==='#shuttle'&&canOpen('shuttle'))view='shuttle';
    if(location.hash==='#quick-shift-report'&&canOpen('quick-shift-report'))view='quick-shift-report';
    if(!canOpen(view))view='overview';
+   root.SagsEreportV371?.start();
    // Native tools are usable even while forecast data is loading; no old shell fallback.
-   if(['shuttle','sources','norms','admin','quick-shift-report','viber-report'].includes(view)){render();}
+   if(['shuttle','sources','norms','admin','quick-shift-report','viber-report','ereport'].includes(view)){render();}
    else if(state&&stateDay===date())render();
    else $('v300Page').innerHTML=wrapPanel('Đang đồng bộ dữ liệu','','<p class="v300-empty">Chọn chức năng từ menu MANAGER hoặc bấm Đồng bộ nếu chưa có dữ liệu.</p>');
    refresh();return true;
@@ -687,6 +690,7 @@
  }
  async function refresh(){
    if(!mounted||!user())return false;
+   if(view==='ereport'){render();return true;}
    if(view==='quick-shift-report'){render();try{await $('v368QuickFrame')?.contentWindow?.SagsQuickShiftCloud?.sync();}catch{}return true;}
    const ticket=++serial,day=date();
    loading=true;showLoading(true);
@@ -724,12 +728,13 @@
    const nav=$('v300Nav');
    const group=BTGD_ROUTES.includes(view)?'report':view;
    nav.querySelectorAll('[data-v300-route]').forEach(x=>{const on=x.dataset.v300Route===group;x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
-   const kicker=$('v370Kicker');if(kicker)kicker.textContent=group==='report'?'BÁO CÁO BTGĐ · D+1':group==='viber-report'?'BÁO CÁO VIBER':group==='quick-shift-report'?'BÁO CÁO NHANH CA TRỰC':'XE GIAO CA';
+   const kicker=$('v370Kicker');if(kicker)kicker.textContent=group==='report'?'BÁO CÁO BTGĐ · D+1':group==='viber-report'?'BÁO CÁO VIBER':group==='quick-shift-report'?'BÁO CÁO NHANH CA TRỰC':group==='ereport'?'E-REPORT · V3.71 PREVIEW':'XE GIAO CA';
    renderReportNav();
    const obj=NAV.find(x=>x[0]===view)||NAV[0];
    $('v300Heading').textContent=obj[1];
    $('v300Subheading').textContent=obj[3];
    const quick=view==='quick-shift-report'&&canOpen(view),host=$('v368QuickHost'),page=$('v300Page');if(host){host.hidden=!quick;host.style.display=quick?'block':'none';if(!canOpen('quick-shift-report'))host.replaceChildren();}if(page){page.hidden=quick;page.dataset.v370Mode=Object.keys(tagUnit).includes(view)?'input':BTGD_ROUTES.includes(view)?'btgd':view;}if(quick)return renderQuick();
+   if(view==='ereport'&&canOpen(view))return root.SagsEreportV371?.render();
    if(view==='viber-report'&&canOpen(view))return renderViberReport();
    if(!state||stateDay!==date()){
      if(['sources','norms','shuttle','admin'].includes(view))return attachLegacy(view);
@@ -1093,6 +1098,7 @@
  }
  function go(k){
    if(!canOpen(k))return;
+   if(view==='ereport'&&k!==view&&(root.SagsEreportV371?.busy()||!root.SagsEreportV371?.canLeave()))return;
    if(saving)return status('Đang lưu dữ liệu phòng. Chưa chuyển màn hình.',true);
    const f=$('v368QuickFrame');if(view==='quick-shift-report'&&k!==view&&f?.contentWindow?.SagsQuickShiftCloud?.busy())return status('Đang lưu báo cáo ca trực. Chưa chuyển màn hình.',true);
    view=k;try{localStorage.setItem('sags.manager.route.'+user().id,k);}catch{}
@@ -1103,4 +1109,5 @@
  }
  root.SagsWorkspaceV300={mount,refresh,go,forecast,highlights,_test:{zone,clock,canOpen}};
  root.SagsWorkspaceV300.quickContext=quickContext;
+ root.SagsWorkspaceV300.ereportContext=()=>canOpen('ereport')&&db()?{db:db(),userId:user().id,role:role(),beginWrite:()=>typeof managerBeginWrite==='function'?managerBeginWrite():()=>{}}:null;
 })(window);
