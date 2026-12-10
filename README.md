@@ -580,3 +580,7 @@ Trong **Kho hàng → 01 · Booking hàng hóa**, mỗi dòng ở bảng **Chuy�
 - Giữ lời nhận định V3.21, đưa bảng 10 nội dung trở lại 3 cột gọn, tương tự cách trình bày cũ; thu nhỏ khoảng cách và tối ưu PDF/Word A4 dọc, không cắt dữ liệu để ép số trang.
 - `##` chỉ xác định charter: các chuyến vẫn phục vụ bình thường, không phát cảnh báo hay mặc định ferry do ký hiệu này.
 - [HDSD_MANAGER_V3.22.md](HDSD_MANAGER_V3.22.md).
+
+
+## E-REPORT FORM 0.1 — nhánh thử nghiệm, chưa phát hành
+Tên hệ thống: MANAGERONDUTY-CXR. E-REPORT mới không dùng Firebase. ADMIN mở mục E-REPORT, chọn ngày và cặp chuyến từ lịch MANAGER, chọn mẫu, chạm ô hoặc nhập qua danh sách ô, chuyển trang, zoom, lưu bản nháp. Mỗi lần lưu thêm một revision, không ghi đè; chỉ dùng sau khi chạy SQL server/ereport-form-pilot.sql và kiểm tra quyền. Không tự tạo chuyến, không điền giờ thực tế từ lịch dự kiến, không tự tick checklist. Sáu mẫu kế thừa 774 trường và 9 ảnh nền chính xác từ commit bd4e3a0. Mẫu 54/94 lọc theo cấu hình hãng gốc. Đây chỉ là pilot ADMIN: chữ ký, công thức tính nghiệp vụ ngoài route CXR, xuất chính thức, phân công theo vai trò, khôi phục Firebase cũ và A/C LIMITS chưa triển khai/kiểm duyệt. Không dùng thay form chính thức. Bốn module hiện hành giữ nguyên trên main.

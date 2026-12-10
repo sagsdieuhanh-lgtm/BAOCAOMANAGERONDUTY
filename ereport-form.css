@@ -1,0 +1,34 @@
+/* E-REPORT FORM pilot: separate editor, responsive and no legacy form scripts. */
+#erPilotHost{min-width:0;max-width:100%;color:#173047;background:#fff;border:1px solid #d5e3ea;border-radius:12px;padding:14px}
+#erPilotHost[hidden]{display:none!important}
+#erPilotHost .er-heading{margin:0 0 10px;font-size:22px}
+#erPilotHost .er-pilot{background:#fff5dc;border:1px solid #dfc589;color:#795517;padding:10px;border-radius:8px;font-size:13px;font-weight:650}
+#erPilotHost .er-tools,#erPilotHost .er-actions,#erPilotHost .er-form-buttons{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+#erPilotHost button:not(.er-field){min-height:40px;border:1px solid #b9cedc;background:#f2f7fa;color:#173c60;font-size:14px;border-radius:8px;padding:8px 12px;white-space:normal}
+#erPilotHost button.primary,#erPilotHost button.active{background:#173c60!important;color:white!important}
+#erPilotHost button:disabled{opacity:.55;cursor:not-allowed}
+#erPilotHost .er-status{font-size:13px;padding:8px 0;color:#27664a}
+#erPilotHost .er-status.bad{color:#a12027}
+#erPilotHost .er-tools input{width:auto;min-width:0;max-width:100%;font-size:16px;border:1px solid #bdcfd9;border-radius:8px;padding:8px;background:#fff;color:#173047}
+#erPilotHost .er-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:6px;max-height:220px;overflow:auto;border-bottom:1px solid #d5e3ea;padding-bottom:10px}
+#erPilotHost .er-flight{text-align:left}
+#erPilotHost .er-flight small{display:block;color:inherit;opacity:.85}
+#erPilotHost .er-forms h3{margin:12px 0 0}
+#erPilotHost .er-viewport{overflow:auto;max-width:100%;max-height:72dvh;background:#d9e1e7;padding:4px;border-radius:8px}
+#erPilotHost .er-sheet{position:relative;container-type:inline-size;background:white}
+#erPilotHost .er-sheet>img{width:100%;height:100%;object-fit:fill;display:block;user-select:none}
+#erPilotHost button.er-field{position:absolute;padding:0!important;margin:0!important;min-width:0!important;min-height:0!important;border:1px solid #0061a04d!important;border-radius:0!important;background:#e8f6ff55!important;box-shadow:none!important;line-height:1.08;white-space:pre-wrap;overflow:hidden;cursor:pointer;display:block;word-break:break-word}
+#erPilotHost .er-field:focus-visible{outline:2px solid #0075bc;z-index:1}
+#erPilotHost .er-field.er-check{text-align:center!important;font-weight:bold!important}
+#erPilotHost .er-field.er-locked{background:transparent!important;border-color:transparent!important;opacity:1;cursor:default}
+#erPilotHost .er-accessible{margin:12px 0}
+#erPilotHost .er-accessible summary{font-weight:700;cursor:pointer}
+#erPilotHost .er-accessible-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:5px;margin-top:8px}
+#erPilotHost .er-accessible-list button{text-align:left}
+#erPilotHost .er-dialog{width:min(480px,calc(100vw - 28px));max-width:100%;box-sizing:border-box;border:1px solid #c4d6e2;border-radius:12px;padding:18px;color:#173047;background:#fff}
+#erPilotHost .er-dialog::backdrop{background:#172b40aa}
+#erPilotHost .er-dialog h3{margin:0 0 12px}
+#erPilotHost .er-dialog input,#erPilotHost .er-dialog textarea{display:block;width:100%;min-height:44px;box-sizing:border-box;font-size:16px;border:1px solid #b9cedc;border-radius:8px;margin-bottom:10px;padding:8px}
+#erPilotHost .er-dialog textarea{min-height:100px}
+#erPilotHost .er-dialog button{margin:4px}
+@media(max-width:600px){#erPilotHost{padding:9px}#erPilotHost .er-tools input{flex:1 1 140px}#erPilotHost .er-viewport{max-height:68dvh}#erPilotHost .er-list{max-height:160px}}
