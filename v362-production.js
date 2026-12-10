@@ -162,7 +162,6 @@
   const gaps=report.history.filter(x=>!x.stats).map(x=>fmt(x.date).slice(0,5));
   const notes=[now.unknown?'—: thiếu căn cứ phân loại chuyến theo nhóm hãng/charter.':'',gaps.length?'Thiếu lịch sử: '+gaps.join(', ')+'.':''].filter(Boolean).join(' ');
   const bookingStatus=bookingNote(now);
-  if(bookingStatus)text(bookingStatus,3,y+265,11,false,'left','#795523',W-6);
   if(notes)text(notes,3,y+(bookingStatus?279:265),11,false,'left','#9C231C',W-6);
   return cv;
  }
