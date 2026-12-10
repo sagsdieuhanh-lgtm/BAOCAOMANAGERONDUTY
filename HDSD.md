@@ -453,3 +453,7 @@ Menu bên trái chỉ còn 4 nhóm nghiệp vụ chính theo quyền: Báo cáo 
 - Sao lưu / Xem lịch sử: chọn ngày khai thác, tạo snapshot dữ liệu nguồn 27 nhóm, xuất JSON hoặc nhập lại chỉ đọc. Không ghi đè cơ sở dữ liệu. AD chỉnh giờ tự động (mặc định 08:15 giờ Việt Nam của ngày hôm sau). Cron Supabase lưu phiên bản ngay cả khi web đóng. Không xuất thông tin xác thực.
 - Chrome/Edge PC: chọn thư mục bằng hộp thoại, cấp quyền đọc/ghi. Khi mở web và đăng nhập DH/ADMIN, tự đồng bộ bản sao lưu đã có về thư mục này. Tắt máy/trình duyệt thì không ghi trực tiếp ổ D; lần mở sau đồng bộ lại nếu còn quyền. Tệp đính kèm ngoài DB chỉ được lưu tham chiếu nếu có trong dữ liệu nguồn. 
 - Build nội bộ V3.71; nhãn công khai V1.0 giữ nguyên theo quy ước hiện tại.
+
+
+## V3.72 – 5 biểu mẫu E-REPORT
+Giữ nguyên 622 khóa, trang, tọa độ. Chạm ô hoặc chọn NHẬP NHANH GIỜ (HHMM/HH:MM, giờ hiện tại, N/A), NHẬP NHANH SỐ / CHỮ theo nhóm; Total Bags nhập riêng số kiện và kg. Mẫu 54 hỗ trợ √ / X / NA / trống, BBBT có checklist. TOTAL và ARR DELAY tính theo công thức gốc. Chọn thu phóng 100–200%. Bấm CẬP NHẬT BIỂU MẪU rồi LƯU NHÁP. Bản thử nghiệm chưa thay thế quy trình xác nhận của E-REPORT đang khai thác.
