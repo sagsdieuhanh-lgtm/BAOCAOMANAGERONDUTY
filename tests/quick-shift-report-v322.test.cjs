@@ -11,8 +11,8 @@ for(const id of ['companyLogo','date','shift','reporter','items','criteria','pro
 for(const tab of ['editor','preview','history'])assert.ok(html.includes('data-tab="'+tab+'"'));
 assert.ok(html.includes('data:image/png;base64,'));
 assert.ok(html.includes('class="disk-settings"'));
-assert.ok(workspace.includes("data-v300-command=\"quick-shift-report\""));
-assert.ok(workspace.includes("window.open('./bao-cao-nhanh-ca-truc.html','_blank','noopener,noreferrer')"));
+assert.ok(workspace.includes('quickContext'));assert.ok(workspace.includes('v368QuickFrame'));
+assert.ok(html.includes('ops_shift_report_latest'));assert.ok(html.includes('ops_shift_report_history'));assert.ok(!workspace.includes("window.open('./bao-cao-nhanh-ca-truc.html'"));
 assert.ok(workspace.includes("const shiftColumn="),'Detailed PVSĐ staffing must be preserved');
 assert.ok(fs.readFileSync('.github/workflows/pages.yml','utf8').includes('cp index.html bao-cao-nhanh-ca-truc.html'));
 console.log('Quick shift report: source, controls, logo, route, publish staging passed');

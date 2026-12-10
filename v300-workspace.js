@@ -43,6 +43,7 @@
   ['QA_IT','QA / IT','shield-check','Ngoại lệ an toàn','qa_it'],
   ['analysis','Phân tích nguy cơ','activity','Radar khai thác D+1','radar'],
   ['report','Báo cáo TGĐ','file-text','Xem, duyệt và xuất Word/PDF','report'],
+  ['quick-shift-report','Báo cáo nhanh ca trực','file-text','Dữ liệu dùng chung · Word/PNG'],
   ['norms','Cấu hình định mức','settings-2','Chỉnh khi có thay đổi','norms'],
   ['shuttle','Xe giao ca','bus-front','Nhập số người và xuất bảng xe','shuttle-report'],
   ['admin','Quản lý tài khoản','shield','ADMIN','admin']
@@ -56,6 +57,7 @@
  let mounted=false,view='overview',state=null,loading=false, saving=false,serial=0, initialized=false,stateDay='';
  function canOpen(k){
    if(k==='overview'||k==='analysis'||k==='report'||k==='shuttle')return !!user();
+   if(k==='quick-shift-report')return !!user()&&['DH','ADMIN'].includes(role());
    if(k==='sources')return ['DH','ADMIN'].includes(role());
    if(k==='norms')return ['DH','ADMIN','KTS','PVHK','KHO'].includes(role());
    if(k==='admin')return role()==='ADMIN';
@@ -77,7 +79,7 @@
        const departments=['DH','KTS','PVHK','KHO','QA_IT'].filter(canOpen).map(k=>button(main[k])).join('');
        return ['overview','sources'].filter(canOpen).map(k=>button(main[k])).join('')+
        (departments?'<details class="v300-nav-folder" open><summary>◎ &nbsp; CÁC PHÒNG</summary><div>'+departments+'</div></details>':'')+
-       ['analysis','report','shuttle'].filter(canOpen).map(k=>(k==='shuttle'?(['DH','ADMIN'].includes(role())?'<button type="button" data-v300-command="quick-shift-report" aria-label="Báo cáo nhanh ca trực – mở tab mới"><span class="v300-nav-icon">▤</span><span><strong>Báo cáo nhanh ca trực</strong><small>V1.0 · PNG / Excel / PDF / JSON ↗</small></span></button>':''):'')+button(main[k])).join('')+
+       ['analysis','report','quick-shift-report','shuttle'].filter(canOpen).map(k=>button(main[k])).join('')+
        (canOpen('admin')?button(main.admin):'')+
        (canOpen('norms')?'<details class="v300-nav-folder v300-nav-tools"><summary>⚙ &nbsp; CÔNG CỤ PHỤ</summary><div>'+button(main.norms)+'</div></details>':'');
       })()+
@@ -89,7 +91,7 @@
  '<div><small>SAGS CXR · GROUND SERVICES</small><h2>MANAGER ON DUTY · <span id="sagsPremiumGreeting">Merry Christmas</span></h2>'+
  '<p>Chủ động dự báo · Phối hợp khai thác · An toàn phục vụ</p></div></section>'+
  '<div id="v300Busy" class="v300-loading" hidden>Đang đối chiếu nguồn dữ liệu đã xác nhận…</div>'+
-      '<div id="v300Page"></div><div id="v300LegacyDock" hidden inert aria-hidden="true" style="display:none!important"></div><div class="v300-foot"><span id="v300Status" role="status" aria-live="polite"></span>'+
+      '<div id="v300Page"></div><div id="v368QuickHost" hidden style="display:none"></div><div id="v300LegacyDock" hidden inert aria-hidden="true" style="display:none!important"></div><div class="v300-foot"><span id="v300Status" role="status" aria-live="polite"></span>'+
       '<span>Chưa đủ căn cứ = CHỜ XÁC NHẬN · Không tự kết luận đủ</span></div></div></div>';
  }
  function mount(){
@@ -119,9 +121,10 @@
    root.SagsFestiveThemeV337?.refresh?.();
    try{const saved=localStorage.getItem('sags.manager.route.'+user().id);if(saved&&canOpen(saved))view=saved;}catch{}
    if(location.hash==='#shuttle'&&canOpen('shuttle'))view='shuttle';
+   if(location.hash==='#quick-shift-report'&&canOpen('quick-shift-report'))view='quick-shift-report';
    if(!canOpen(view))view='overview';
    // Native tools are usable even while forecast data is loading; no old shell fallback.
-   if(['shuttle','sources','norms','admin'].includes(view)){render();}
+   if(['shuttle','sources','norms','admin','quick-shift-report'].includes(view)){render();}
    else if(state&&stateDay===date())render();
    else $('v300Page').innerHTML=wrapPanel('Đang đồng bộ dữ liệu','','<p class="v300-empty">Chọn chức năng từ menu MANAGER hoặc bấm Đồng bộ nếu chưa có dữ liệu.</p>');
    refresh();return true;
@@ -686,6 +689,7 @@
  }
  async function refresh(){
    if(!mounted||!user())return false;
+   if(view==='quick-shift-report'){render();try{await $('v368QuickFrame')?.contentWindow?.SagsQuickShiftCloud?.sync();}catch{}return true;}
    const ticket=++serial,day=date();
    loading=true;showLoading(true);
    try{
@@ -701,6 +705,8 @@
    const page=$('v300Page'),dock=$('v300LegacyDock');if(!page||!dock)return;
    for(const node of [...page.querySelectorAll(':scope > [id^="tab-"]')]){node.classList.add('hidden');dock.appendChild(node)}
  }
+ function quickContext(){return canOpen('quick-shift-report')&&db()?{db:db(),userId:user().id,beginWrite:()=>typeof managerBeginWrite==='function'?managerBeginWrite():()=>{}}:null;}
+ function renderQuick(){const host=$('v368QuickHost');if(!host||!quickContext())return;let f=$('v368QuickFrame');if(!f||f.dataset.owner!==user().id){host.replaceChildren();f=document.createElement('iframe');f.id='v368QuickFrame';f.dataset.owner=user().id;f.title='Báo cáo nhanh ca trực';f.src='./bao-cao-nhanh-ca-truc.html?v=1.2&embedded=1';f.style.cssText='width:100%;height:calc(100dvh - 145px);min-height:540px;border:0;background:#fff;border-radius:12px;display:block';host.append(f)}else{try{f.contentWindow.SagsQuickShiftCloud?.sync()}catch{}}}
  function render(){
    if(!mounted)return;
    if(view!=='shuttle')root.SagsShuttleFestiveV349?.leave?.();
@@ -710,6 +716,7 @@
    const obj=NAV.find(x=>x[0]===view)||NAV[0];
    $('v300Heading').textContent=obj[1];
    $('v300Subheading').textContent=obj[3];
+   const quick=view==='quick-shift-report'&&canOpen(view),host=$('v368QuickHost'),page=$('v300Page');if(host){host.hidden=!quick;host.style.display=quick?'block':'none';if(!canOpen('quick-shift-report'))host.replaceChildren();}if(page)page.hidden=quick;if(quick)return renderQuick();
    if(!state||stateDay!==date()){
      if(['sources','norms','shuttle','admin'].includes(view))return attachLegacy(view);
      $('v300Page').innerHTML=wrapPanel('Chưa đồng bộ dữ liệu','','<p class="v300-empty">Bấm Đồng bộ để tải dữ liệu đúng ngày khai thác.</p>');return;
@@ -1020,7 +1027,7 @@
    const cmd=command.dataset.v300Command;
    if(cmd==='quick-shift-report'){
      if(!user()||!['DH','ADMIN'].includes(role()))return;
-     window.open('./bao-cao-nhanh-ca-truc.html','_blank','noopener,noreferrer');
+     go('quick-shift-report');
      return;
    }
    if(cmd==='add-cargo'){
@@ -1062,10 +1069,12 @@
  function go(k){
    if(!canOpen(k))return;
    if(saving)return status('Đang lưu dữ liệu phòng. Chưa chuyển màn hình.',true);
+   const f=$('v368QuickFrame');if(view==='quick-shift-report'&&k!==view&&f?.contentWindow?.SagsQuickShiftCloud?.busy())return status('Đang lưu báo cáo ca trực. Chưa chuyển màn hình.',true);
    view=k;try{localStorage.setItem('sags.manager.route.'+user().id,k);}catch{}
    $('v300Root')?.classList.remove('v348-menu-open');$('v300Root')?.querySelector('.v348-mobile-menu')?.setAttribute('aria-expanded','false');
+   if(k==='quick-shift-report'&&location.hash!=='#quick-shift-report')history.replaceState(null,'','#quick-shift-report');else if(k!=='quick-shift-report'&&location.hash==='#quick-shift-report')history.replaceState(null,'',location.pathname+location.search);
    render();
    $('v300Root')?.scrollIntoView({behavior:'smooth',block:'start'});
  }
- root.SagsWorkspaceV300={mount,refresh,go,forecast,highlights,_test:{zone,clock,canOpen}};
+ root.SagsWorkspaceV300={mount,refresh,go,forecast,highlights,quickContext,_test:{zone,clock,canOpen}};
 })(window);
