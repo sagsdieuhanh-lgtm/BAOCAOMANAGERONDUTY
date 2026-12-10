@@ -16,3 +16,5 @@ jobs:
       - run: node --check ereport-form.js && node --check v300-workspace.js
       - run: node tests/ereport-form-pilot.test.cjs
       - run: node tests/v301-unified-sidebar.test.cjs && node tests/v304-shuttle-input.test.cjs && node tests/v362-production.test.cjs && node tests/quick-shift-report-v322.test.cjs
+      - run: npm install --no-save --ignore-scripts --no-audit --no-fund --package-lock=false playwright-core@1.55.0
+      - run: node tests/ereport-form-browser.test.cjs

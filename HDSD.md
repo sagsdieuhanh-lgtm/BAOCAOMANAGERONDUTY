@@ -450,3 +450,6 @@ Menu bên trái chỉ còn 4 nhóm nghiệp vụ chính theo quyền: Báo cáo 
 
 ## E-REPORT FORM 0.1 — nhánh thử nghiệm, chưa phát hành
 Tên hệ thống: MANAGERONDUTY-CXR. E-REPORT mới không dùng Firebase. ADMIN mở mục E-REPORT, chọn ngày và cặp chuyến từ lịch MANAGER, chọn mẫu, chạm ô hoặc nhập qua danh sách ô, chuyển trang, zoom, lưu bản nháp. Mỗi lần lưu thêm một revision, không ghi đè; chỉ dùng sau khi chạy SQL server/ereport-form-pilot.sql và kiểm tra quyền. Không tự tạo chuyến, không điền giờ thực tế từ lịch dự kiến, không tự tick checklist. Sáu mẫu kế thừa 774 trường và 9 ảnh nền chính xác từ commit bd4e3a0. Mẫu 54/94 lọc theo cấu hình hãng gốc. Đây chỉ là pilot ADMIN: chữ ký, công thức tính nghiệp vụ ngoài route CXR, xuất chính thức, phân công theo vai trò, khôi phục Firebase cũ và A/C LIMITS chưa triển khai/kiểm duyệt. Không dùng thay form chính thức. Bốn module hiện hành giữ nguyên trên main.
+
+## V3.71 – MANAGERONDUTY-CXR
+E-REPORT FORM 0.1 chỉ cho ADMIN thử nghiệm trên cùng hệ thống. Bảng lưu nháp riêng đã được tạo trên Supabase; không dùng thay mẫu chính thức. Không mở rộng quyền cho các bộ phận khác cho tới khi kiểm tra nghiệp vụ.

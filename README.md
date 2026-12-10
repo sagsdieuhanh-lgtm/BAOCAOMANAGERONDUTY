@@ -1,3 +1,7 @@
+## V3.71 – MANAGERONDUTY-CXR và E-REPORT FORM pilot ADMIN
+
+Đổi tên repository, giữ bốn nhóm nghiệp vụ bên trái và bổ sung E-REPORT thử nghiệm chỉ cho ADMIN. Dùng chung Supabase, lưu nháp riêng theo phiên bản, không dùng Firebase, không phát hành chính thức hoặc ký xác nhận ở bản này. Chưa di chuyển dữ liệu cũ.
+
 ## V3.70 – 4 nhóm nghiệp vụ MANAGER
 
 Menu bên trái chỉ còn 4 nhóm nghiệp vụ chính theo quyền: Báo cáo BTGĐ, Báo cáo Viber, Báo cáo nhanh, Xe giao ca. Trong Báo cáo BTGĐ có điều hướng nội bộ Tổng quan, Lịch bay, Nhập liệu từng phòng (hiện trạng xác nhận), Phân tích, Báo cáo và Cài đặt/quản trị theo quyền. Form nhập được thu gọn khoảng cách, giữ trường, quy trình lưu và nguồn dữ liệu. Không nhập trùng lịch bay; không thay đổi mẫu xuất hoặc Supabase. Báo cáo Viber giữ ảnh PNG và câu gửi kèm; Báo cáo nhanh và Xe giao ca giữ nghiệp vụ hiện có.
