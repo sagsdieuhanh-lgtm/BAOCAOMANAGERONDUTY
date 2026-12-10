@@ -1,3 +1,7 @@
+## V3.72 – E-REPORT OFFLINE
+
+Chỉ thay đổi E-REPORT. Tải lịch bay từ Supabase, lưu lịch theo tài khoản/ngày và lưu biểu mẫu trên thiết bị bằng IndexedDB. Menu bên trái (sidebar) và các chức năng báo cáo khác giữ nguyên. Không xóa lịch sử Supabase cũ. MỞ E-REPORT OFFLINE chuẩn bị trang riêng có Service Worker giới hạn phạm vi; lưu địa chỉ để mở lại offline. Hướng dẫn: [E-REPORT OFFLINE](docs/V372_EREPORT_OFFLINE.md). Build nội bộ V3.72; nhãn công khai V1.0 giữ nguyên.
+
 ## V3.71 PREVIEW – E-REPORT và sao lưu nguồn
 - Giữ nguyên 4 nghiệp vụ Manager, thêm E-REPORT cho DH/ADMIN. Dùng chung tài khoản Supabase. 5 mẫu 42.1, 42.3, 55.1, 54, BBBT: sử dụng nền và registry gốc, nhập ô, ký nháp, lưu từng lần và in bản nháp. 94/208 không có trong module.
 - Đây là bản thử nghiệm hồ sơ nháp, chưa thay thế luồng E-REPORT đang khai thác: chưa triển khai đầy đủ tính tự động, crosscheck, xác nhận nghiệp vụ và phân quyền riêng từng chức danh.
