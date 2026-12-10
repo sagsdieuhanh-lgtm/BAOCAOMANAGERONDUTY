@@ -438,3 +438,7 @@ Mở BÁO CÁO NHANH CA TRỰC. Nhập ngày/ca/người báo cáo, 8 mục xác
 
 ## V3.68 – Báo cáo nhanh V1.2 dùng chung dữ liệu
 Truy cập https://sagsdieuhanh-lgtm.github.io/BAOCAOMANAGERONDUTY/ và đăng nhập tài khoản MANAGER. Hai mục Báo cáo TGĐ và Báo cáo nhanh ca trực nằm cùng menu, không mở tab riêng. Báo cáo nhanh: nhập đủ dữ liệu, bấm LƯU LÊN HỆ THỐNG, chờ xác nhận ĐÃ LƯU MÁY CHỦ. Máy khác đăng nhập quyền DH/ADMIN, mở Lịch sử hoặc bấm Đồng bộ dữ liệu để xem bản mới nhất. Một ngày/ca có lịch sử phiên bản bất biến; nếu máy khác đã lưu bản mới, đối chiếu trước khi lưu lại, không ghi đè. Dữ liệu dùng chung Supabase với TGĐ nhưng lưu bảng riêng để bảo toàn nghiệp vụ. Bản nháp chỉ ở màn hình đang nhập; xuất JSON để giữ. IMPORT báo cáo JSON hoàn chỉnh cũ lên máy chủ; bản trùng yêu cầu xác nhận. Word/PNG và sao lưu JSON giữ nguyên. Không tự chuyển dữ liệu từ máy cũ nếu chưa IMPORT.
+
+
+## V3.69 – Báo cáo Viber
+Báo cáo Viber là mục riêng trên menu bên trái MANAGER, dành cho DH/ADMIN. Chọn ngày lịch bay, xuất ảnh kế hoạch sản lượng PNG và sao chép câu gửi kèm để gửi Viber. Hai chức năng được chuyển khỏi Báo cáo TGĐ; không thay đổi mẫu ảnh, câu báo cáo, nguồn lịch bay hay dữ liệu Supabase. Báo cáo TGĐ Word/PDF và Báo cáo nhanh ca trực giữ nguyên.

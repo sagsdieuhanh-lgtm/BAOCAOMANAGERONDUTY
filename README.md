@@ -1,3 +1,7 @@
+## V3.69 – Báo cáo Viber riêng
+
+Báo cáo Viber là mục riêng trên menu bên trái MANAGER, dành cho DH/ADMIN. Chọn ngày lịch bay, xuất ảnh kế hoạch sản lượng PNG và sao chép câu gửi kèm để gửi Viber. Hai chức năng được chuyển khỏi Báo cáo TGĐ; không thay đổi mẫu ảnh, câu báo cáo, nguồn lịch bay hay dữ liệu Supabase. Báo cáo TGĐ Word/PDF và Báo cáo nhanh ca trực giữ nguyên.
+
 ## V3.68 – Báo cáo nhanh ca trực dùng chung kho dữ liệu
 
 Mở MANAGER, đăng nhập một lần; chọn Báo cáo TGĐ hoặc Báo cáo nhanh ca trực từ menu bên trái. Báo cáo nhanh V1.2 lưu lên cùng dự án Supabase, bảng riêng theo ngày/ca/phiên bản, chỉ DH và ADMIN được đọc/lưu. Bản hoàn chỉnh đã lưu có thể xem từ máy khác; Đồng bộ/Lịch sử để tải mới nhất. Xung đột phiên bản không tự ghi đè; giữ Word, PNG, JSON và IMPORT. Dữ liệu cũ ở máy cá nhân cần IMPORT JSON.

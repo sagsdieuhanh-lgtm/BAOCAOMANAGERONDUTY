@@ -11,3 +11,16 @@ const seq=Array.from({length:11},(_,i)=>api.planningBooking(api.dateshift('2026-
 assert.equal(api.movementText({d:39},{d:26},'2026-12-09'),'- Tổng số chuyến bay tăng 13 chuyến so với hôm nay 08/12.');assert.equal(api.movementText({d:26},{d:39},'2026-12-09'),'- Tổng số chuyến bay giảm 13 chuyến so với hôm nay 08/12.');assert.ok(api.bookingText({...a,paxAvg:null},'2026-12-10').includes('— khách/chuyến'));assert.ok(!api.bookingText(a,'2026-12-10').includes('giả định'));
 
 assert.equal(api.message('2026-12-10'),'BÁO CÁO BAN TGĐ VÀ THỦ TRƯỞNG CÁC ĐƠN VỊ, ĐIỀU HÀNH XIN GỬI LỊCH BAY DỰ KIẾN NGÀY MAI 10/12/2026 TẠI CXR SO SÁNH VỚI LỊCH BAY HÔM NAY 09/12/2026:');assert.ok(api.message('2027-01-01').endsWith('31/12/2026:'));assert.ok(api.message('2028-03-01').endsWith('29/02/2028:'));assert.throws(()=>api.message('2026-02-31'));
+
+// V3.69: image + message live exclusively in dedicated navigation panel.
+{
+ const fs=require('node:fs'), src=fs.readFileSync('v300-workspace.js','utf8');
+ const main=src.slice(src.indexOf('async function renderReport(){'),src.indexOf('function renderViberReport(){'));
+ const viber=src.slice(src.indexOf('function renderViberReport(){'),src.indexOf('async function loadReportHistory(){'));
+ assert.ok(src.includes("['viber-report','Báo cáo Viber'"));
+ assert.ok(!main.includes('production-image')&&!main.includes('copy-production-message'));
+ assert.ok(main.includes('archive-report')&&main.includes('command="word"')&&main.includes('command="pdf"'));
+ assert.ok(viber.includes('production-image')&&viber.includes('copy-production-message')&&viber.includes('api.message(day)'));
+ assert.ok(src.includes("if(view==='viber-report'&&canOpen(view))return renderViberReport()"));
+ console.log('PASS V3.69 separate Viber report navigation, same production source and retained TGĐ exports');
+}
