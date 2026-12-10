@@ -21,7 +21,7 @@ function initialValues(form,f,day){
  const vals={};const prefix={fsags421:'f421_',fsags423:'',fsags551:'f551_'}[form.id];
  const add=(k,v)=>{if(v!=null&&v!==''&&form.fields.some(x=>x.key===k))vals[k]=String(v)};
  if(prefix!==undefined){
-  const fields={date:day,fltBefore:f.arrival,fltAfter:f.departure,acType:f.aircraft_type,regn:f.aircraft_reg,bayBefore:f.bay,bay:f.bay};
+  const fields={date:day,fltBefore:f.arrival,fltAfter:f.departure,acType:f.aircraft_type,regn:f.aircraft_reg,bay:f.bay};
   for(const [k,v] of Object.entries(fields))add(prefix+k,v);
   for(const [k,n] of [['sta',f.sta_min],['std',f.std_min]]){const ff=form.fields.find(x=>x.key===prefix+k);if(ff)add(ff.key,clock(n,ff.type))}
   add(prefix+'route2','CXR');
@@ -64,14 +64,14 @@ function mount(host,ctx){
  const msg=(s,bad=false)=>{status.textContent=s;status.classList.toggle('bad',bad)};
  const leave=()=>!busy&&(!dirty||confirm('Bản nháp đang có thay đổi chưa lưu. Bỏ thay đổi?'));
  const invalidate=()=>{ticket++;form=null;flight=null;values={};revision=0;dirty=false;work.replaceChildren();formsBox.replaceChildren()};
- instance={host,owner:ctx.userId,leave,busy:()=>busy,dirty:()=>dirty};
+ instance={host,owner:ctx.userId,leave,busy:()=>busy,dirty:()=>dirty,dispose:()=>{ticket++;host.replaceChildren();}};
  const chooseDay=()=>{if(!leave()){dateInput.value=day;return}day=dateInput.value;invalidate();loadFlights()};
  dateInput.onchange=chooseDay;query.oninput=renderFlights;
  toolbar.append(dateInput,query,button('Tải lịch',()=>{if(!leave())return;invalidate();loadFlights()}));
  const warning=el('div','er-pilot','BẢN THỬ NGHIỆM — chỉ nhập và lưu NHÁP. Chưa được dùng thay biểu mẫu chính thức. Chữ ký, công thức nghiệp vụ và xuất bản chính thức chưa kích hoạt.');
  host.replaceChildren(el('h2','er-heading','E-REPORT FORM'),warning,toolbar,status,list,formsBox,work,dialog);
  async function loadFlights(){
-  const req=++ticket;list.replaceChildren();msg('Đang lấy lịch bay MANAGER ngày '+day+'…');
+  const req=++ticket;flights=[];list.replaceChildren();msg('Đang lấy lịch bay MANAGER ngày '+day+'…');
   try{reg=await registry();const {data,error}=await ctx.db.from('ops_flights').select('id,service_date,arrival,departure,aircraft_type,aircraft_reg,airline,sta_min,std_min,bay,arrival_route,departure_route').eq('service_date',day).order('sta_min',{ascending:true}).limit(1000);if(req!==ticket)return;if(error)throw Error(error.message);flights=data||[];renderFlights();msg(flights.length+' cặp chuyến từ lịch bay đã lưu. Không tạo chuyến giả.')}
   catch(e){if(req===ticket)msg(e.message,true)}
  }
@@ -139,5 +139,5 @@ function mount(host,ctx){
  }
  loadFlights();
 }
-root.SagsEreportForm={mount,leave:()=>!instance||instance.leave(),busy:()=>!!instance?.busy(),dirty:()=>!!instance?.dirty(),_test:{keyOf,eligible,initialValues,checkRegistry,cleanValues,persist,latest}};
+root.SagsEreportForm={mount,unmount:()=>{instance?.dispose();instance=null},leave:()=>!instance||instance.leave(),busy:()=>!!instance?.busy(),dirty:()=>!!instance?.dirty(),_test:{keyOf,eligible,initialValues,checkRegistry,cleanValues,persist,latest}};
 })(typeof window==='undefined'?globalThis:window);

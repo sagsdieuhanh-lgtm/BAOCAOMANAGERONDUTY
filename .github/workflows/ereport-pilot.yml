@@ -1,0 +1,18 @@
+name: E-REPORT FORM pilot verification
+on:
+  push:
+    branches: [ereport-form-rebuild]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check ereport-form.js && node --check v300-workspace.js
+      - run: node tests/ereport-form-pilot.test.cjs
+      - run: node tests/v301-unified-sidebar.test.cjs && node tests/v304-shuttle-input.test.cjs && node tests/v362-production.test.cjs && node tests/quick-shift-report-v322.test.cjs
