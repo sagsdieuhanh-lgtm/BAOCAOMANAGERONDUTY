@@ -10,7 +10,7 @@ try{browser=await chromium.launch({executablePath:cmd,headless:true,args:['--no-
  const ctx=await browser.newContext({viewport,acceptDownloads:true,locale:'vi-VN',timezoneId:'Asia/Ho_Chi_Minh'});
  const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));
  await p.goto('http://127.0.0.1:'+server.address().port+'/bao-cao-nhanh-ca-truc.html');
- assert.ok((await p.locator('header').innerText()).includes('V1.0'));
+ assert.ok((await p.locator('header').innerText()).includes('V1.1'));
  await p.evaluate(()=>{let r=blank();r.date='2026-12-09';r.reporter='QA - DỮ LIỆU MÔ PHỎNG';load(r)});
  assert.equal(await p.evaluate(()=>current.items.filter(x=>x.status).length+current.criteria.filter(x=>x.result).length),0,'No automatic positive confirmation');
  await p.locator('[data-fast-kind="item"][data-fast-index="1"] .fast-option.exception').click();
@@ -28,6 +28,10 @@ try{browser=await chromium.launch({executablePath:cmd,headless:true,args:['--no-
  await p.locator('[data-fast-kind="criterion"][data-fast-index="1"] .fast-option:not(.exception)').click();
  assert.equal(await p.evaluate(()=>validate(current).length),0);
  assert.equal(await p.evaluate(()=>conclusion(current).status),'Không phù hợp');
+ assert.ok(await p.locator('#editor').isVisible());assert.ok(await p.locator('#forecast').isVisible());
+ assert.equal(await p.locator('[data-tab="forecast"]').count(),0);assert.equal(await p.locator('#pdfFile').count(),0);
+ const wordDownload=await Promise.all([p.waitForEvent('download',{timeout:15000}),p.locator('#word').click()]).then(x=>x[0]);
+ assert.ok(wordDownload.suggestedFilename().endsWith('.docx'));assert.equal(fs.readFileSync(await wordDownload.path()).subarray(0,4).toString('hex'),'504b0304');await p.waitForFunction(()=>!exportBusy);
  assert.ok(await p.locator('#n1').isVisible());assert.ok(!(await p.locator('#n0').isVisible()));
  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3),'Mobile layout must not overflow horizontally');
  for(const full of [false,true]){
@@ -44,5 +48,5 @@ try{browser=await chromium.launch({executablePath:cmd,headless:true,args:['--no-
  assert.deepEqual(errors,[]);
  await ctx.close();
  }
- console.log('V1.0 actual Chromium PNG download and preview: desktop and mobile PASS');
+ console.log('V1.1 actual Chromium Word and PNG download and preview: desktop and mobile PASS');
 }finally{if(browser)await browser.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});

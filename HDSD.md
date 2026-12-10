@@ -430,3 +430,7 @@ Trong báo cáo TGĐ, PVHK và PVSĐ có dòng cộng theo nhóm ở mỗi ca. P
 
 ## V3.67 – Nội dung gửi kèm ảnh
 Mở Báo cáo TGĐ, chọn ngày lịch bay rồi xuất ảnh sản lượng. Bấm SAO CHÉP NỘI DUNG GỬI để sao chép câu theo mẫu, tự cập nhật ngày trên lịch bay và ngày liền trước, gửi cùng PNG qua Zalo. Không tự gửi.
+
+
+## Báo cáo nhanh ca trực V1.1 (10/12/2026)
+Mở BÁO CÁO NHANH CA TRỰC. Nhập ngày/ca/người báo cáo, 8 mục xác nhận và 10 tiêu chí trên cùng màn hình (hai cột trên PC rộng, một cột trên điện thoại). Mục 8 **Đánh giá / Dự báo khai thác** tự tổng hợp từ 10 tiêu chí; giữ yêu cầu nhận xét cho mọi tiêu chí Không phù hợp. Xuất Word (.docx) đủ 9 mục + 10 tiêu chí, hoặc PNG nhanh/đầy đủ. Không xuất PDF, Excel hoặc TXT báo cáo ca trực; JSON sao lưu/IMPORT và CSV lịch sử vẫn giữ nguyên. Thư mục WORD, ANH_BAO_CAO, JSON được tạo khi có quyền; nếu không có quyền, tải file và dùng liên kết Tải lại. Header thống nhất nền trắng và chữ xanh đậm. Không thay đổi dữ liệu Supabase hoặc các module khác. Repository phát triển: `sagsdieuhanh-lgtm/BAOCAOMANAGERONDUTY`.
