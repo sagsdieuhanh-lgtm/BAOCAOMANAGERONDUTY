@@ -1,5 +1,5 @@
 ## V3.71 PREVIEW – E-REPORT và sao lưu nguồn
-- Giữ nguyên 4 nghiệp vụ Manager, thêm E-REPORT cho DH/ADMIN. Dùng chung tài khoản Supabase. 5 mẫu 42.1, 42.3, 55.1, 54, BBBT: sử dụng nền và registry gốc, nhập ô, ký nháp, lưu từng lần và in bản nháp. 94/208 không có trong module.
+- Giữ nguyên 4 nghiệp vụ Manager, thêm E-REPORT cho DH/ADMIN. Dùng chung tài khoản Supabase. 6 mẫu 42.1, 42.3, 55.1, 54, BBBT, TVJ-GOF-035: sử dụng nền và registry gốc, nhập ô, ký nháp, lưu từng lần và in bản nháp. 94/208 không có trong module.
 - Đây là bản thử nghiệm hồ sơ nháp, chưa thay thế luồng E-REPORT đang khai thác: chưa triển khai đầy đủ tính tự động, crosscheck, xác nhận nghiệp vụ và phân quyền riêng từng chức danh.
 - Sao lưu / Xem lịch sử: chọn ngày khai thác, tạo snapshot dữ liệu nguồn 27 nhóm, xuất JSON hoặc nhập lại chỉ đọc. Không ghi đè cơ sở dữ liệu. AD chỉnh giờ tự động (mặc định 08:15 giờ Việt Nam của ngày hôm sau). Cron Supabase lưu phiên bản ngay cả khi web đóng. Không xuất thông tin xác thực.
 - Chrome/Edge PC: chọn thư mục bằng hộp thoại, cấp quyền đọc/ghi. Khi mở web và đăng nhập DH/ADMIN, tự đồng bộ bản sao lưu đã có về thư mục này. Tắt máy/trình duyệt thì không ghi trực tiếp ổ D; lần mở sau đồng bộ lại nếu còn quyền. Tệp đính kèm ngoài DB chỉ được lưu tham chiếu nếu có trong dữ liệu nguồn. 

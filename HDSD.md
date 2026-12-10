@@ -457,3 +457,8 @@ Menu bên trái chỉ còn 4 nhóm nghiệp vụ chính theo quyền: Báo cáo 
 
 ## V3.72 – 5 biểu mẫu E-REPORT
 Giữ nguyên 622 khóa, trang, tọa độ. Chạm ô hoặc chọn NHẬP NHANH GIỜ (HHMM/HH:MM, giờ hiện tại, N/A), NHẬP NHANH SỐ / CHỮ theo nhóm; Total Bags nhập riêng số kiện và kg. Mẫu 54 hỗ trợ √ / X / NA / trống, BBBT có checklist. TOTAL và ARR DELAY tính theo công thức gốc. Chọn thu phóng 100–200%. Bấm CẬP NHẬT BIỂU MẪU rồi LƯU NHÁP. Bản thử nghiệm chưa thay thế quy trình xác nhận của E-REPORT đang khai thác.
+
+### Bổ sung TVJ-GOF-035 (VZ) và tìm nhanh chuyến
+- 6 mẫu, 754 vị trí dữ liệu. TVJ Rev06 dùng ảnh và registry gốc: 132 ô, 13 khu nhập nhanh chính và nhóm FOD/NAME/STAFF ID chờ đối chiếu theo nguồn gốc. Giữ độc lập ô CHECK/TIME, NIL, / và NOTOC YES/NO. Chưa đồng bộ tự động NAME/STAFF ID; nhập thủ công theo nguồn xác nhận.
+- Ô tìm chuyến lọc ngay danh sách theo số hiệu đến/đi, đăng bạ, bãi, chặng; bỏ qua khoảng trắng, dấu gạch và hoa thường; Enter chọn khi chỉ có 1 kết quả. Gõ tìm không tự đổi hồ sơ đang mở.
+- Trước triển khai cần chạy SQL mở rộng constraint form_code trong sql/v372-tvJ-form-code.sql và nghiệm thu lưu/mở lại trên môi trường thử nghiệm.

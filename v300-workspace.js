@@ -47,7 +47,7 @@
   ['quick-shift-report','Báo cáo nhanh','file-text','Ca trực · Word/PNG'],
   ['norms','Cấu hình định mức','settings-2','Chỉnh khi có thay đổi','norms'],
   ['shuttle','Xe giao ca','bus-front','Nhập số người và xuất bảng xe','shuttle-report'],
-  ['ereport','E-REPORT','file-text','5 biểu mẫu · Sao lưu / lịch sử'],
+  ['ereport','E-REPORT','file-text','6 biểu mẫu · Sao lưu / lịch sử'],
   ['admin','Quản lý tài khoản','shield','ADMIN','admin']
  ];
  const keyCode=n=>({'layout-dashboard':'◫','calendar-days':'▦',headset:'◉',truck:'▣',

@@ -1257,3 +1257,6 @@ button.er371-cell:hover,button.er371-cell:focus{background:#d7edff99!important;o
 .er372-quick-body{max-height:55dvh;overflow:auto}
 .er372-quick-field{display:block;padding:8px 0;border-bottom:1px solid #d6e1e6;font-weight:700}
 .er372-error{color:#b42318;font-weight:700}
+
+.er372-flight-search{min-width:240px;max-width:100%;font-size:16px!important}.er372-flight-count{font-size:12px;color:#475569;align-self:center}
+@media(max-width:600px){.er372-flight-search{width:100%;min-width:0}.er371 .er371-row>label:has(.er372-flight-search){width:100%;min-width:0}}
