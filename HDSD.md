@@ -589,3 +589,5 @@ Menu bên trái chỉ còn 4 nhóm nghiệp vụ chính theo quyền: Báo cáo 
 - Sao lưu / Xem lịch sử: chọn ngày khai thác, tạo snapshot dữ liệu nguồn 27 nhóm, xuất JSON hoặc nhập lại chỉ đọc. Không ghi đè cơ sở dữ liệu. AD chỉnh giờ tự động (mặc định 08:15 giờ Việt Nam của ngày hôm sau). Cron Supabase lưu phiên bản ngay cả khi web đóng. Không xuất thông tin xác thực.
 - Chrome/Edge PC: chọn thư mục bằng hộp thoại, cấp quyền đọc/ghi. Khi mở web và đăng nhập DH/ADMIN, tự đồng bộ bản sao lưu đã có về thư mục này. Tắt máy/trình duyệt thì không ghi trực tiếp ổ D; lần mở sau đồng bộ lại nếu còn quyền. Tệp đính kèm ngoài DB chỉ được lưu tham chiếu nếu có trong dữ liệu nguồn. 
 - Build nội bộ V3.71; nhãn công khai V1.0 giữ nguyên theo quy ước hiện tại.
+
+- 42.1/42.3: cuối bảng nhập nhanh giờ có ba cột The 1st, The 2nd, The 3rd trên một hàng ngang (giờ kết sổ lần 1–3, không phải Boarding). Chạm ô tích trực tiếp trên giấy để tích, chạm lần nữa để xóa dấu tích; giữ lựa chọn NIL trong nhóm nhập số liệu. Tự lưu cục bộ, giữ lịch sử.

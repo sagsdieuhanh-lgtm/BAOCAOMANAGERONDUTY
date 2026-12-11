@@ -31,3 +31,5 @@ assert.match(js,/function tickLocalBackup\(/);assert.match(js,/owner_uid:uid/);a
 const slotSource=js.slice(js.indexOf(' function dueSlot('),js.indexOf(' const validBackupTime='));const slot=vm.runInNewContext(slotSource+';dueSlot');assert.equal(slot('08:00',new Date('2026-12-11T00:59:00Z')),'2026-12-10T08:00');assert.equal(slot('08:00',new Date('2026-12-11T01:00:00Z')),'2026-12-11T08:00');console.log('PASS scheduled backup Vietnam time and no per-save export');
 
 assert.match(js,/ops_manager_full_backup/);assert.match(js,/FULL_BACKUP_SCHEMA/);assert.match(js,/function validateCloudBackup/);assert.match(js,/function renderFullTrace/);const fullSQL=fs.readFileSync('server/v395-manager-full-backup.sql','utf8');assert.match(fullSQL,/NOT_AUTHORIZED/);assert.match(fullSQL,/from public,anon/);assert.doesNotMatch(fullSQL,/auth\.users|service_role/);console.log('PASS full backup scope, auth guard and read-only trace');
+
+assert.match(js,/er395-closeout-row/);assert.match(js,/The 1st.*The 2nd.*The 3rd/);assert.doesNotMatch(js,/Boarding: the/);assert.match(js,/def.type==='checkbox'.*aria-pressed/);assert.match(js,/const top=el\('div',null,'er392-head'\)/);

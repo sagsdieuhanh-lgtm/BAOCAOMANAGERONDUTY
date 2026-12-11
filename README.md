@@ -709,3 +709,5 @@ Trong **Kho hàng → 01 · Booking hàng hóa**, mỗi dòng ở bảng **Chuy�
 - Giữ lời nhận định V3.21, đưa bảng 10 nội dung trở lại 3 cột gọn, tương tự cách trình bày cũ; thu nhỏ khoảng cách và tối ưu PDF/Word A4 dọc, không cắt dữ liệu để ép số trang.
 - `##` chỉ xác định charter: các chuyến vẫn phục vụ bình thường, không phát cảnh báo hay mặc định ferry do ký hiệu này.
 - [HDSD_MANAGER_V3.22.md](HDSD_MANAGER_V3.22.md).
+
+- V3.95: The 1st / The 2nd / The 3rd là giờ kết sổ, hiển thị chung một hàng ngang. Chạm trực tiếp checkbox trên biểu mẫu để tích/bỏ tích. Header nhập nhanh tách khỏi CSS header hệ thống.
