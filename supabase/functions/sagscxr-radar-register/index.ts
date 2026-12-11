@@ -119,6 +119,10 @@ Deno.serve(withManagerCors(async(req:Request)=>{
         const confirmedEmail=String(body.confirm_email||"").trim().toLowerCase();
         if(confirmedEmail!==String(target.email||"").toLowerCase())
           return fail("EMAIL_CONFIRMATION_MISMATCH",400,"Phải nhập chính xác email tài khoản cần xóa.");
+        // Older UI describes a different deletion policy; never apply the
+        // new irreversible action unless the updated UI explicitly requests it.
+        if(body.preserve_history!==true)return fail("UPDATE_REQUIRED",409,
+          "Hãy cập nhật Manager V3.91 để xóa tài khoản đăng nhập và giữ nguyên lịch sử.");
         // Revoke memberships before removing credentials so existing JWTs cannot
         // continue exercising application permissions. Retain user UUID for historical FKs.
         if(manager?.active===true){

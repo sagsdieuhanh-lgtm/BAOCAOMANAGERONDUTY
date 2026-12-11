@@ -24,11 +24,11 @@ async function simulate(opts={}){
   let id,updating=false;const q={select(){if(updating)return Promise.resolve({data:opts.disableFail?[]:[{user_id:id}],error:null});return q},eq(_,v){id=v;return q},neq(){return q},update(p){updating=true;calls.push(['disable',table,p.active]);return q},maybeSingle:async()=>({data:id===uid?(table==='ops_members'?{unit:opts.nonAdmin?'DH':'ADMIN',active:true}:{role:opts.singleAdmin?'viewer':'admin',active:true}):(table==='ops_members'?{unit:opts.protected?'ADMIN':'DH',active:true}:{role:'viewer',active:true}),error:null})};return q}};
  const context={Deno:{env:{get:()=> 'fixture'},serve:f=>handler=f},createClient:()=>client,Response,Headers,Request,console:{info(){},error(){}},JSON,Set,Map,Promise,crypto,TextEncoder};
  vm.runInNewContext(stripped,context);
- const body={action:'delete_account',user_id:opts.self?uid:tid,confirm:true,confirm_email:opts.badEmail?'wrong@example.invalid':target.email};
+ const body={action:'delete_account',user_id:opts.self?uid:tid,confirm:true,preserve_history:!opts.legacy,confirm_email:opts.badEmail?'wrong@example.invalid':target.email};
  const res=await handler(new Request('https://fixture.invalid',{method:'POST',headers:{Authorization:'Bearer fixture','Content-Type':'application/json'},body:JSON.stringify(body)}));
  return {status:res.status,body:await res.json(),calls}
 }
-(async()=>{for(const flag of ['nonAdmin','singleAdmin','protected','self','badEmail','deleted','disableFail']){const r=await simulate({[flag]:true});assert.notEqual(r.status,200,flag);assert.ok(!r.calls.some(x=>x[0]==='delete'),flag)}
+(async()=>{for(const flag of ['nonAdmin','singleAdmin','protected','self','badEmail','deleted','disableFail','legacy']){const r=await simulate({[flag]:true});assert.notEqual(r.status,200,flag);assert.ok(!r.calls.some(x=>x[0]==='delete'),flag)}
  const ok=await simulate();assert.equal(ok.status,200);assert.equal(ok.body.deleted,true);assert.deepEqual(ok.calls.map(x=>Array.from(x)),[['disable','ops_members',false],['disable','sags_docs_members',false],['delete',tid,true]]);
  const fail=await simulate({deleteFail:true});assert.equal(fail.status,409);assert.equal(fail.body.success,false);console.log('PASS simulated Auth deletion, dual roles, confirmation, protected targets and partial failure');
 })().catch(e=>{console.error(e);process.exitCode=1});

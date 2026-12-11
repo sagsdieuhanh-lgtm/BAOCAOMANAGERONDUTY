@@ -310,7 +310,7 @@
    controls.forEach(b=>b.disabled=true);
    setStatus('Đang xóa tài khoản đăng nhập...');
    try{
-     const result=await invoke('delete_account',{user_id:x.id,confirm:true,confirm_email:typed.trim().toLowerCase()});
+     const result=await invoke('delete_account',{user_id:x.id,confirm:true,confirm_email:typed.trim().toLowerCase(),preserve_history:true});
      if(result.deleted!==true)throw Error('Máy chủ chưa xác nhận xóa.');
      accounts=accounts.filter(a=>a.id!==x.id);if(picked===x.id)deselect();filter();
      if(modal){sharedTarget=null;$('sharedAccessOverlay')?.classList.add('hidden')}

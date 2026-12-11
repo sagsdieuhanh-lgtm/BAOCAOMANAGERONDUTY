@@ -806,11 +806,12 @@ async function release(){
 function downloadReport(){if(!window.SagsRoleAccessV225?.canExport(unit))return;let html=`<!doctype html><html lang="vi"><meta charset="utf-8"><title>Báo cáo CXR</title><style>body{font:13px Arial;margin:20px;color:#193049}table{width:100%;border-collapse:collapse}td,th{border:1px solid #bbb;padding:6px}textarea{border:0;font:inherit;width:100%}</style><h1>BÁO CÁO DỰ BÁO ĐIỀU HÀNH SAGS-CXR</h1><p>Ngày ${h(E('day').value)} · ${snapshots.some(x=>x.revision===2)?'DỰ BÁO LẦN 2':snapshots.some(x=>x.revision===1)?'DỰ BÁO LẦN 1':'DỰ THẢO'} · ${h(dayStatus?.report_status||'DRAFT')}</p>${E('comparisonTable').innerHTML}${E('reportOverview').innerHTML}${E('doorcloseReportPanel').outerHTML}${E('reportPeaks').innerHTML}${E('controlsTable').innerHTML}</html>`;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));a.download='Bao_cao_dieu_hanh_'+E('day').value+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 async function loadAssignedMembers(){
  if(unit!=='ADMIN')return;
+ await window.RnsRadarAdmin?.loadShared?.();
  const {data,error}=await sb.rpc('ops_list_assigned_accounts');
  if(error){E('memberMessage').textContent='Không đọc được danh sách quyền: '+error.message;return}
  E('membersTable').innerHTML='<table><thead><tr><th>EMAIL</th><th>HỌ TÊN</th><th>QUYỀN MANAGER</th><th>TRẠNG THÁI</th><th>THAO TÁC</th></tr></thead><tbody>'+
  (data||[]).filter(x=>window.RnsRadarAdmin?.hasActiveAuth?.(x.user_id)!==false).map(x=>'<tr><td>'+h(x.email)+'</td><td>'+h(x.display_name||'—')+'</td><td>'+h(({ADMIN:'ADMIN',DH:'ĐIỀU HÀNH',KTS:'PVSĐ',PVHK:'PVHK',KHO:'KHO HÀNG',QA:'QA',IT:'IT',VIEWER:'CHỈ XEM'})[x.unit]||x.unit)+'</td><td>'+(x.active?'ĐANG CẤP QUYỀN':'ĐÃ KHÓA QUYỀN')+'</td><td>'+(x.unit==='ADMIN'?'—':(x.active?'<button data-disable-radar-email="'+h(x.email)+'">KHÓA QUYỀN MANAGER</button>':'Nhập email bên trên để cấp lại')+' <button class="rnsDeleteButton" data-delete-shared-id="'+h(x.user_id)+'">XÓA TÀI KHOẢN</button>')+'</td></tr>').join('')+'</tbody></table>';
- if(window.RnsRadarAdmin?.loadShared && activeTab==='admin')window.RnsRadarAdmin.loadShared();
+
 }
 async function saveMember(){
  if(unit!=='ADMIN')return;
