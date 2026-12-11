@@ -1,3 +1,9 @@
+# V3.96 — PDF theo bản hiển thị
+
+- Viber: CHT +/− = số chuyến charter đi của ngày dự kiến trừ ngày liền trước, tách QN/QT, dùng ký hiệu ##/cờ charter nguồn. Không suy đoán charter với mã hãng chưa phân loại; thiếu thông tin để đếm thì hiển thị —.
+
+- XUẤT PDF (và nút In/PDF cũ) lấy bố cục thực tế của toàn bộ trang biểu mẫu đang mở, không dùng tọa độ/font vẽ độc lập. Không in viền ô tương tác, nền hover, nút chức năng hoặc dấu BẢN NHÁP không hiển thị trên giấy; trạng thái nháp/hoàn tất vẫn có trong tên file và hồ sơ local. Giữ nguyên dữ liệu, thứ tự trang, hướng giấy và chữ ký. Không cần Internet sau khi tài nguyên đã tải.
+
 # V3.95 — Sao lưu toàn bộ để truy soát
 
 - Khi có mạng vào EREPORT → SAO LƯU TOÀN BỘ → đặt lịch hoặc XUẤT JSON NGAY. File `BAO_CAO_MANAGER_FULL_...json` chứa nguồn và toàn bộ lịch sử đang có từ 29 bảng Manager, nhật ký xe giao ca, dữ liệu nguồn Viber, BTGĐ, ca trực, EREPORT legacy trên server và EREPORT local của UID trên thiết bị. Có schema, thời điểm trích xuất và số bản ghi từng bảng. Không cắt ngầm dữ liệu; nếu thiếu bảng/lỗi mạng thì báo chưa xuất FULL, lần sau thử lại. File giới hạn 100 MB, không ghi đè. Lịch FULL và lịch LOCAL độc lập.
@@ -591,3 +597,7 @@ Menu bên trái chỉ còn 4 nhóm nghiệp vụ chính theo quyền: Báo cáo 
 - Build nội bộ V3.71; nhãn công khai V1.0 giữ nguyên theo quy ước hiện tại.
 
 - 42.1/42.3: cuối bảng nhập nhanh giờ có ba cột The 1st, The 2nd, The 3rd trên một hàng ngang (giờ kết sổ lần 1–3, không phải Boarding). Chạm ô tích trực tiếp trên giấy để tích, chạm lần nữa để xóa dấu tích; giữ lựa chọn NIL trong nhóm nhập số liệu. Tự lưu cục bộ, giữ lịch sử.
+
+- CHT QN nếu DEST chuyến đi (hoặc ORIG chuyến đến) thuộc danh mục sân bay Việt Nam: HAN SGN HPH CXR VDO DLI DIN BMV THD PXU VII TBB VDH UIH HUI VCA DAD PQC VCL VKG VCS CAH LTH SQH VTG PHA. DEST ngoài danh mục, mã hợp lệ về hình thức, phân loại QT. Thiếu chặng hoặc cờ charter chưa xác nhận thì không tự đoán. TQO là Mexico.
+
+- Cơ chế PDF dùng chung bitmap với màn hình: trang hiển thị và ảnh trang PDF cùng nguồn. Dữ liệu nhập/tích/ký được cập nhật vào ảnh; lớp ô tương tác vẫn chạm được và không xuất vào PDF. Chờ dựng đủ trang mới xuất; không tự dùng bố cục khác nếu lỗi.

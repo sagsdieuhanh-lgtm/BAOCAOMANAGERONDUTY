@@ -24,3 +24,34 @@ assert.equal(api.message('2026-12-12'),"BÁO CÁO BAN TỔNG GIÁM ĐỐC VÀ TH
  assert.ok(src.includes("if(view==='viber-report'&&canOpen(view))return renderViberReport()"));
  console.log('PASS V3.69 separate Viber report navigation, same production source and retained TGĐ exports');
 }
+
+ // Regression: explicit ## charter counts survive unrelated non-charter carrier.
+ const flight=(no,route,raw=no)=>({departure:no,departure_route:route,departure_raw_no:raw});
+ const day11=api.summarize({flights:[flight('N43542','CXR-LED'),flight('VJ782','CXR-HAN')]});
+ const day12=api.summarize({flights:[flight('N43530','CXR-KZN'),flight('JA525C','CXR-DMK','##JA525C'),flight('VJ782','CXR-HAN')]});
+ assert.equal(day11.table.CHT[3],0);assert.equal(day12.table.CHT[3],1);
+ assert.deepEqual(api.compareDepartures(day12,day11).filter(([k])=>k==='CHT:'),[['CHT:',0],['CHT:',1]]);
+ assert.deepEqual(api.compareDepartures(day11,day12).filter(([k])=>k==='CHT:'),[['CHT:',0],['CHT:',-1]]);
+ assert.deepEqual(api.compareDepartures(day12,null).filter(([k])=>k==='CHT:'),[['CHT:',null],['CHT:',null]]);
+ assert.equal(api.summarize({flights:[{departure:'N43530',departure_route:'CXR-KZN'}]}).table.CHT[3],null);
+ assert.equal(api.summarize({flights:[flight('JA525C','', '##JA525C')]}).table.CHT[3],null);
+ assert.equal(api.summarize({flights:[flight('VJ123','CXR-SGN','##VJ123')]}).table.CHT[1],1);
+ console.log('PASS CHT independent source counts and signed departure deltas');
+
+ // Domestic means destination/origin in Vietnam, not the airport's international designation.
+ for(const airport of 'HAN SGN HPH CXR VDO DLI DIN BMV THD PXU VII TBB VDH UIH HUI VCA DAD PQC VCL VKG VCS CAH LTH SQH VTG PHA'.split(' ')){
+  if(airport==='CXR')continue;
+  assert.equal(api.region('CXR-'+airport),'QN',airport);
+  assert.equal(api.region(airport+'-CXR'),'QN',airport);
+ }
+ for(const airport of ['DMK','BKK','ICN','TQO','SIN','CRK'])assert.equal(api.region('CXR-'+airport),'QT');
+ assert.equal(api.region(' CXR - HAN '),'QN');assert.equal(api.region('CXR-'),null);
+ const mk=(no,route,flag=true)=>({departure:no,departure_route:route,departure_raw_no:no,departure_charter:flag});
+ const previous=api.summarize({flights:[mk('TEST1','CXR-DMK'),mk('TEST2','CXR-ICN')]});
+ const next=api.summarize({flights:[mk('TEST3','CXR-DMK')]});
+ assert.deepEqual(api.compareDepartures(next,previous).filter(([k])=>k==='CHT:'),[['CHT:',0],['CHT:',-1]]);
+ const domestic=api.summarize({flights:[mk('TEST4','CXR-HAN'),mk('TEST5','CXR-SGN')]});
+ assert.deepEqual(api.compareDepartures(next,domestic).filter(([k])=>k==='CHT:'),[['CHT:',-2],['CHT:',1]]);
+ assert.equal(api.summarize({flights:[{departure:'##TEST6',departure_route:'CXR-LTH'}]}).table.CHT[1],1);
+ assert.equal(api.summarize({flights:[{departure:'TEST7',departure_route:'CXR-VTG',departure_raw_no:'TEST7'}],source_detail:{departures:[{flight:'TEST7',raw_no:'TEST7',charter:true,route:'CXR-VTG'}]}}).table.CHT[1],1);
+ console.log('PASS verified Vietnam airports, independent per-leg charter classification and 2→1 regression');

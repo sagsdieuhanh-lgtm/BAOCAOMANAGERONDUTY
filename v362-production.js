@@ -5,14 +5,15 @@
  function message(day){if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||dateshift(day,0)!==day)throw Error('Ngày khai thác không hợp lệ.');const weekdays=['CHỦ NHẬT','THỨ HAI','THỨ BA','THỨ TƯ','THỨ NĂM','THỨ SÁU','THỨ BẢY'];const weekday=d=>weekdays[new Date(d+'T00:00:00Z').getUTCDay()];const today=dateshift(day,-1),priorWeek=dateshift(day,-7);return 'BÁO CÁO BAN TỔNG GIÁM ĐỐC VÀ THỦ TRƯỞNG CÁC ĐƠN VỊ, TRỰC BAN ĐIỀU HÀNH SAGS CXR XIN GỬI LỊCH BAY DỰ KIẾN NGÀY MAI '+fmt(day)+' ('+weekday(day)+'), SO SÁNH VỚI HÔM NAY '+fmt(today)+' ('+weekday(today)+') VÀ CÙNG KỲ TUẦN TRƯỚC NGÀY '+fmt(priorWeek)+' ('+weekday(priorWeek)+'):';}
  const days=['CHỦ NHẬT','THỨ HAI','THỨ BA','THỨ TƯ','THỨ NĂM','THỨ SÁU','THỨ BẢY'];
  const INT=new Set('AK FD BX LJ TW KE DV 3U N4 EO WE RF HY TR VZ B2 KA C6'.split(' '));
- const VN=new Set('CXR SGN HAN PQC HPH DAD HUI DLI VII VDH VCA UIH VCS VCL BMV VDO THD DIN TBB VKG CAH PXU SQH TQO'.split(' '));
+ // 22 Vietnamese civil airports plus verified special-use / future airport codes; TQO is Tulum, Mexico.
+ const VN=new Set('HAN SGN HPH CXR VDO DLI DIN BMV THD PXU VII TBB VDH UIH HUI VCA DAD PQC VCL VKG VCS CAH LTH SQH VTG PHA'.split(' '));
  const n=x=>Number.isInteger(x)&&x>=0;
  const known=x=>typeof x==='string'&&x.trim()!=='';
  const clean=x=>String(x??'').trim().toUpperCase();
  const sign=x=>x==null?'—':x>0?'+'+x:String(x);
  const diff=(a,b)=>n(a)&&n(b)?a-b:null;
  const sum=a=>a.every(n)?a.reduce((x,y)=>x+y,0):null;
- const region=route=>{const a=clean(route).split('-');return a.length===2&&a.includes('CXR')&&a.every(x=>/^[A-Z]{3}$/.test(x))?(a.every(x=>VN.has(x))?'QN':'QT'):null};
+ const region=route=>{const a=clean(route).split(/\s*[-–—]\s*/);return a.length===2&&a.includes('CXR')&&a.every(x=>/^[A-Z]{3}$/.test(x))?(a.every(x=>VN.has(x))?'QN':'QT'):null};
  function legs(p,side){
   const key=side==='a'?'arrival':'departure',field=side==='a'?'sta_min':'std_min';
   const raw=p.source_detail?.[side==='a'?'arrivals':'departures']||[],map=new Map(raw.map(x=>[clean(x.no||x.flight).replace(/^##/,''),x]));
@@ -21,7 +22,7 @@
    const no=clean(f[key]);if(!no)continue;
    const id=no.replace(/^##/,'');if(seen.has(id))throw Error('Trùng chuyến '+id+' trong lịch đã lưu.');seen.add(id);
    const x=map.get(id)||{},rawNo=clean(x.raw_no||f[key+'_raw_no']||'');
-   const charter=rawNo?rawNo.startsWith('##'):typeof x.charter==='boolean'?x.charter:null;
+   const charter=(rawNo.startsWith('##')||no.startsWith('##')||x.charter===true||f[key+'_charter']===true)?true:typeof x.charter==='boolean'?x.charter:typeof f[key+'_charter']==='boolean'?f[key+'_charter']:rawNo?false:null;
    const rt=clean(x.route||f[key+'_route']),type=clean(x.type||f[key+'_aircraft_type']||f.aircraft_type),nature=clean(x.flight_type||f[key+'_flight_type']),extra=clean(x.nature||f[key+'_nature'])+' '+clean(x.ssr||f[key+'_ssr']);
    const cargo=/^(CGO|CARGO|FREIGHTER)$/.test(nature)||/\b(CARGO|FREIGHTER)\b/.test(extra);
    const ferry=/\bFERRY\b/.test(nature+' '+extra);
@@ -70,6 +71,15 @@
   const totals=[a.every(x=>x.region)?cols[0].length:null,d.every(x=>x.region)?cols[1].length:null,a.every(x=>x.region)?cols[2].length:null,d.every(x=>x.region)?cols[3].length:null];
   const invalid=cols.map((xs,i)=>xs.some(x=>category(x)===null)||totals[i]===null);
   const table=Object.fromEntries(categories.map(k=>[k,cols.map((xs,i)=>invalid[i]?null:xs.filter(x=>category(x)===k).length)]));
+  // CHT has its own source evidence (## / explicit charter flag).
+  // An unclassified *non-charter* carrier must not erase confirmed CHT counts.
+  // Unknown charter flags or unknown routes of possible charter flights stay unknown.
+  table.CHT=cols.map((xs,i)=>{
+   const side=i%2===0?a:d;
+   if(side.some(x=>!x.region&&!x.cargo&&x.charter!==false))return null;
+   if(xs.some(x=>!x.cargo&&x.charter===null))return null;
+   return xs.filter(x=>!x.cargo&&x.charter===true).length;
+  });
   const wideCounts=cols.map((xs,i)=>totals[i]!==null&&xs.every(x=>known(x.type))?xs.filter(wide).length:null);
   const extrema=xs=>xs.length&&xs.every(x=>x.time!==null)?[...xs].sort((a,b)=>a.time-b.time):[];
   const aa=extrema(a),dd=extrema(d),dom=cols[1];
@@ -88,6 +98,7 @@
   if(!result[2].stats)throw Error('Chưa có lịch bay đã lưu ngày '+fmt(day)+'. Nhập Excel trước khi xuất ảnh.');
   return {day,history:result,previous:result[1].stats,current:result[2].stats};
  }
+ function compareDepartures(now,prev){return [['*Quốc nội:',diff(now.totals[1],prev?.totals[1])],...['VJ','QH','VU','9G','CHT'].map(k=>[k+':',diff(now.table[k][1],prev?.table[k][1])]),['*Quốc tế:',diff(now.totals[3],prev?.totals[3])],...['CGO','PAXQT','CHT'].map(k=>[(k==='PAXQT'?'PAX':k)+':',diff(now.table[k][3],prev?.table[k][3])])]}
  function draw(report){
   const W=887,H=963,cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;
   const c=cv.getContext('2d');c.scale(2,2);
@@ -142,7 +153,7 @@
   }
   c.strokeStyle='#999';c.lineWidth=2.7;c.beginPath();points.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();
   for(const [x,py,v] of points){c.fillStyle='#999';c.beginPath();c.arc(x,py,3.5,0,Math.PI*2);c.fill();text(v,x+5,py-14,14,false,'center','#333');}
-  const comparisons=[['*Quốc nội:',diff(now.totals[1],prev?.totals[1])],...['VJ','QH','VU','9G','CHT'].map(k=>[k+':',diff(now.table[k][1],prev?.table[k][1])]),['*Quốc tế:',diff(now.totals[3],prev?.totals[3])],...['CGO','PAXQT','CHT'].map(k=>[(k==='PAXQT'?'PAX':k)+':',diff(now.table[k][3],prev?.table[k][3])])];
+  const comparisons=compareDepartures(now,prev);
   rect(766,y+12,119,176,'#fff','#aaa',.7);comparisons.forEach(([k,v],i)=>text(k+' '+sign(v),776,y+24+i*14,12,false));
   [[299,P.blue,'QUỐC NỘI'],[403,P.orange,'QUỐC TẾ'],[510,'#999','TỔNG CỘNG']].forEach(([x,col,label],i)=>{rect(x,y+235,26,6,col,null);if(i===2){c.fillStyle=col;c.beginPath();c.arc(x+13,y+238,4,0,Math.PI*2);c.fill();}text(label,x+29,y+238,12,false,'left','#555');});
   y+=chartH+7;
@@ -172,5 +183,5 @@
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='KẾ HOẠCH SẢN LƯỢNG CXR NGÀY '+fmt(day).replaceAll('/','.')+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
   return {filename:a.download,message:message(day),missing:report.history.filter(x=>!x.stats).map(x=>x.date),unknown:report.current.unknown};
  }
- root.SagsProductionV362={load,summarize,draw,exportImage,dateshift,planningBooking,bookingText,bookingNote,movementText,message};
+ root.SagsProductionV362={load,summarize,compareDepartures,region,draw,exportImage,dateshift,planningBooking,bookingText,bookingNote,movementText,message};
 })(typeof window!=='undefined'?window:globalThis);
