@@ -59,7 +59,7 @@
  body #v300Root #v300Page :is(h3,h4):not(.v19-report-sheet *){font-size:18px!important}
  body #v300Root :is(.v300-stat span,.v300-stat small,.v300-step small,.v300-step strong,.v300-source-banner strong,.v300-source-banner p){font-size:15px!important;line-height:1.45!important}
  body #v300Root .v300-stat strong{font-size:28px!important;line-height:1.25!important;overflow-wrap:anywhere}
- body #v300Root #v300Page button:not(.v19-report-sheet *),
+ body #v300Root #v300Page button:not(.v19-report-sheet *):not(.er371-cell),
  body #v300Root .v300-tools button{font-size:16px!important;line-height:1.35!important;min-height:44px!important;white-space:normal;overflow-wrap:anywhere}
  body #v300Root #v300Page :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),textarea,select):not(.v19-report-sheet *),
  body #v300Root #v300DaySlot input{
@@ -75,7 +75,7 @@
  }
  body #v300Root #v300Page :is(input,select,textarea):focus-visible{outline:2px solid #2781b3!important;outline-offset:1px}
  body #v300Root #v300Page :is(.muted,.note,.v300-hint,.v300-card-head p):not(.v19-report-sheet *){color:#465e70}
- html[data-sags-season] body #v300Root .v300-main:has(.v300-stats) :is(.v300-card-head p,.v300-hint,.v300-step small,.v300-empty){color:#d8e4ef!important}
+ html[data-sags-season] body #v300Root .v300-main :is(.v300-card-head p,.v300-hint,.v300-step small,.v300-empty):not(.sags-premium-hero *){color:#465e70!important}
  body #v300Root .v300-stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
  /* Shuttle counts remain larger than ordinary inputs. */
  body #v300Root #v300Page .v24-table .v24-time b{font-size:24px!important}
@@ -94,7 +94,7 @@
    html body #authpanel.loginbox{padding:20px 18px!important}
    html body #authpanel h2{font-size:25px!important}
    body #v300Root .v300-top h1{font-size:27px!important}
-   body #v300Root #v300Page button:not(.v19-report-sheet *){min-height:44px!important}
+   body #v300Root #v300Page button:not(.v19-report-sheet *):not(.er371-cell){min-height:44px!important}
    body #v300Root .v300-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
    body #v300Root .v300-stat strong{font-size:23px!important}
    body #v300Root .v300-stat{min-width:0;padding:12px!important}

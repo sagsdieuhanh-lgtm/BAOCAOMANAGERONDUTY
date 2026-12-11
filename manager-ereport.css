@@ -1,0 +1,43 @@
+/* V3.86 E-REPORT, native workflow on Manager and standalone offline page. */
+@media screen{
+ .er386{min-width:0;max-width:100%;color:#162b40;box-sizing:border-box}
+ .er386 .er371-row{min-width:0;align-items:end;gap:8px;flex-wrap:wrap}
+ .er386 .er371-row label{flex:1 1 155px;min-width:0;max-width:100%}
+ .er386 input,.er386 select{width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+ .er386 .er386-flight-block{background:#f4f8fb;border:1px solid #cfdee7;border-radius:12px;padding:13px;margin:12px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px;box-sizing:border-box}
+ .er386 .er386-flight-block h3{grid-column:1/-1;margin:0;color:#16374d;font-size:15px}
+ .er386 .er386-flight-block label{display:block;min-width:0;font-weight:700;color:#31566d}
+ .er386 .er386-flight-block select,.er386 .er386-flight-block input{display:block;min-height:44px;margin-top:5px}
+ .er386 .er386-forms{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:12px 0}
+ .er386 .er386-forms button{font-weight:850;min-height:48px;color:#164660;background:#f5fafc;border:1px solid #b7cbd8;border-radius:9px;min-width:0;padding:8px 4px}
+ .er386 .er386-forms button[aria-pressed=true]{background:#0c344b!important;color:#fff!important;border-color:#0c344b!important}
+ .er386 .er386-current{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#e7f3f6;color:#16374d;border:1px solid #bad4df;padding:12px;border-radius:10px;margin:12px 0}
+ .er386 .er386-current strong{font-size:17px}.er386 .er386-current span{flex:1 1 150px;overflow-wrap:anywhere}.er386 .er386-current small{color:#465e70}
+ .er386 .er386-actions .er386-primary{background:#0c344b!important;color:#fff!important;border-color:#0c344b!important}
+ .er386 .er386-quick{margin:12px 0;padding:12px;border:1px solid #cbdbe5;border-radius:10px;background:#fff;color:#15324b}
+ .er386 .er386-quick summary{font-weight:800;cursor:pointer;color:#164660}
+ .er386 .er386-quick input{margin:9px 0}
+ .er386 .er386-field-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:48svh;overflow:auto}
+ .er386 .er386-field-list button{text-align:left;min-width:0;overflow-wrap:anywhere;background:#f5f8fa;color:#15324b;font-size:13px!important}
+ .er386 .er386-field-list small{display:block;color:#465e70;overflow-wrap:anywhere;margin-top:4px}
+ .er386 .er386-paper-tools label{max-width:250px}
+ .er386 .er386-paper-tools input[type=range]{min-height:26px!important;background:transparent!important}
+ .er386 .er371-paper-wrap{--er386-zoom:1;display:block;overflow-x:auto;max-width:100%;padding:3px;box-sizing:border-box}
+ .er386 .er371-paper{width:calc(min(100%,930px) * var(--er386-zoom));min-width:0!important;max-width:none;margin:0 auto 14px;aspect-ratio:var(--none,auto)}
+ .er386 .er371-paper-wrap[data-zoom]:not([data-zoom="100"]) .er371-paper{margin-left:0}
+ .er386 .er371-paper .er371-cell{line-height:1.03!important;overflow-wrap:normal!important}
+ .er371-dialog{box-sizing:border-box;max-width:calc(100% - 20px);max-height:85svh;overflow:auto}
+ .er371-dialog .er371-row{display:flex;gap:7px;flex-wrap:wrap}
+ .er371-dialog .er371-row button{min-height:44px;padding:8px 10px;color:#15324b;background:#f5f8fb}
+ .er371-dialog .er371-row button:first-child{background:#0c344b;color:#fff}
+ @media(max-width:650px){
+  .er386 .er386-flight-block{grid-template-columns:1fr;padding:10px}
+  .er386 .er386-forms{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .er386 .er386-actions{align-items:stretch}
+  .er386 .er386-actions label{flex:1 1 100%}
+  .er386 .er386-actions button{flex:1 1 120px;font-size:13px!important}
+  .er386 .er386-field-list{grid-template-columns:1fr}
+  .er386 .er386-dates label{flex:1 1 100%}
+  .er386 .er386-dates button{flex:1 1 auto;font-size:13px!important}
+ }
+}

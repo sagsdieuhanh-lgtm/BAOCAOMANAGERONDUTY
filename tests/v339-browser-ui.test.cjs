@@ -147,6 +147,18 @@ const dir=path.join(root,'tests','ui-artifacts');fs.mkdirSync(dir,{recursive:tru
      if(simulated.heroOldBrand!=='none'||simulated.headlineRepeat!=='none')
        problems.push('Duplicate SAGS/holiday text still overlaid on image');
      assert.equal(await page.locator('#v300Root .v300-logo img').count(),0,'Sidebar must not duplicate logo');
+     // Test the production screen in both theme states, not only the preview fixture.
+     for(const expected of [true,false,true]){
+       await page.evaluate(on=>{if(!!window.SagsFestiveThemeV337.enabled()!==on)window.SagsFestiveThemeV337.toggle();},expected);
+       const check=await page.evaluate(()=>{
+         const color=v=>(v.match(/[\d.]+/g)||[]).slice(0,3).map(Number);
+         const lum=arr=>arr.map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4}).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);
+         const ratio=(fg,bg)=>{const a=lum(color(fg)),b=lum(color(bg));return (Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
+         const header=document.querySelector('body>header'),main=document.querySelector('#v300Root .v300-main'),title=header.querySelector('h1'),label=header.querySelector('#sessionLabel'),heading=main.querySelector('.v300-top h1');
+         return {active:document.documentElement.hasAttribute('data-sags-season'),header:ratio(getComputedStyle(title).color,getComputedStyle(header).backgroundColor),account:ratio(getComputedStyle(label).color,getComputedStyle(header).backgroundColor),heading:ratio(getComputedStyle(heading).color,getComputedStyle(main).backgroundColor),overflow:document.documentElement.scrollWidth-window.innerWidth};
+       });
+       if(check.active!==expected||check.header<4.5||check.account<4.5||check.heading<4.5||check.overflow>3)problems.push('Production contrast / width '+JSON.stringify(check));
+     }
      await page.screenshot({path:path.join(dir,label+'-real-workspace.png'),fullPage:true});
      if(label==='desktop'){await page.getByRole('button',{name:'E-REPORT',exact:true}).click();await page.getByRole('button',{name:'Tải lịch bay',exact:true}).waitFor();assert.ok(await page.locator('#v300Page').getByLabel('Ngày khai thác',{exact:true}).isVisible(),'Actual Manager E-REPORT must mount');await page.getByRole('button',{name:'TRA CỨU VĂN BẢN',exact:true}).click();await page.locator('#managerRnsAccess').waitFor();await page.getByRole('button',{name:'Báo cáo BTGĐ',exact:true}).first().click();}
      const returned=await page.evaluate(()=>{

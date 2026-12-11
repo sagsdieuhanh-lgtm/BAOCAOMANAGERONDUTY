@@ -1,3 +1,9 @@
+## V3.86 – Mobile, tương phản màu và E-REPORT
+
+- Header nền tối/chữ sáng, sidebar và nút được ghép màu theo nền, vùng thao tác nền sáng/chữ tối ở cả hai chế độ. Khung đăng nhập nền trắng ổn định; mobile header xuống dòng và tôn trọng safe area. Tách CSS màn hình khỏi nội dung báo cáo in/xuất.
+- EREPORT: tìm chuyến theo số hiệu, đăng bạ, chặng, bãi; chọn chuyến một lần, tự mở bản lưu mới nhất hoặc bản mới của mẫu; chuyển 7 mẫu nhanh; nhập theo danh sách trường hoặc chạm trực tiếp lên biểu mẫu; lưu ô và mở ô tiếp; phóng to mẫu. Không thay đổi tọa độ ảnh mẫu, dữ liệu IndexedDB hay xác thực. Chưa chuyển nguyên vẹn engine tính toán, CROSSCHECK hoặc AI của EREPORT độc lập. Cache offline V3.86 gồm CSS mới. Lịch bay vẫn đọc từ Supabase, hồ sơ biểu mẫu chỉ lưu trên thiết bị.
+- QA: kiểm thử màu chữ/nền và tràn ngang trên giao diện thật khi đổi theme; kiểm thử mở mẫu tự động, tìm trường và offline. Không tuyên bố đã kiểm thử trực tiếp trên iPhone/Android thực tế.
+
 ## V3.85 – Mẫu câu gửi lịch bay thống nhất
 
 BÁO CÁO BAN TỔNG GIÁM ĐỐC VÀ THỦ TRƯỞNG CÁC ĐƠN VỊ, TRỰC BAN ĐIỀU HÀNH SAGS CXR XIN GỬI LỊCH BAY DỰ KIẾN NGÀY MAI 12/12/2026 (THỨ BẢY), SO SÁNH VỚI HÔM NAY 11/12/2026 (THỨ SÁU) VÀ CÙNG KỲ TUẦN TRƯỚC NGÀY 05/12/2026 (THỨ BẢY):

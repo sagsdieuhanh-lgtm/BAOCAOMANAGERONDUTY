@@ -97,7 +97,7 @@ html[data-sags-season] body.v300-ready>header .v23-site-brand img{
 }
 html[data-sags-season] body.v300-ready>header h1{color:#fff6e8!important}
 html[data-sags-season] body.v300-ready>header .v220-company-name{color:#e6cca1!important}
-html[data-sags-season] body.v300-ready .subtitle{color:#c9d8e1!important}
+html[data-sags-season] body.v300-ready>header .subtitle{color:#c9d8e1!important}
 html[data-sags-season] body.v300-ready #v300Root{
  /* Keep the original dark-on-white semantic tokens for operational inputs.
     Dark colors are scoped to the overview only, not inherited by data forms. */
@@ -476,7 +476,7 @@ html[data-sags-season] #v300Root .v300-main #v300Page .v300-step{background:#f4f
 html[data-sags-season] #v300Root .v300-main #v300Page .v300-step b{background:#dceaf0!important;color:#164c57!important}
 html[data-sags-season] #v300Root .v300-main #v300Page .v300-step small{color:#526a80!important}
 html[data-sags-season] #v300Root .v300-main .v300-foot{color:#526a80!important}
-html[data-sags-season] #v300Root .v300-main #v300Page :is(input,select,textarea):not([type=checkbox]):not([type=radio]){color:#162b40!important;-webkit-text-fill-color:#162b40!important;background:#fff!important}
+html[data-sags-season] #v300Root .v300-main #v300Page :is(input,select,textarea):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]){color:#162b40!important;-webkit-text-fill-color:#162b40!important;background:#fff!important}
 html[data-sags-season] #v300Root .v300-main #v300Page :is(input,textarea)::placeholder{color:#526a80!important;-webkit-text-fill-color:#526a80!important}
 html[data-sags-season] body #authpanel :is(#authErr,#managerSignupStatus,#managerRecoverStatus,#managerEmailResetStatus,#managerPasswordError){color:#fff0cc!important}
 html[data-sags-season] body #authpanel .managerAuthLinks button{background:#f5e5c6!important;color:#142136!important;-webkit-text-fill-color:#142136!important;border-color:#d8b675!important}
