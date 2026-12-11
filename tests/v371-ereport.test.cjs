@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const sandbox={window:{}};vm.runInNewContext(fs.readFileSync('v371-ereport-forms.js','utf8'),sandbox);
 const forms=sandbox.window.SagsEreportFormsV371;assert.equal(forms.length,7);assert.deepEqual(Array.from(forms,f=>f.id).sort(),['bbbt','fsags421','fsags423','fsags54','fsags551','fsags94','tvj_gof_035']);
-const expected={fsags421:163,fsags423:206,fsags551:162,fsags54:44,bbbt:47,fsags94:28,tvj_gof_035:132};
+const expected={fsags421:163,fsags423:206,fsags551:162,fsags54:44,bbbt:59,fsags94:28,tvj_gof_035:132};
 for(const f of forms){assert.equal(f.fields.length,expected[f.id]);assert.equal(new Set(f.fields.map(x=>x.key)).size,f.fields.length);for(const p of f.pages){const b=fs.readFileSync(p.image);assert.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a')}}
 const ws=fs.readFileSync('v300-workspace.js','utf8'),html=fs.readFileSync('index.html','utf8'),js=fs.readFileSync('v371-ereport.js','utf8');assert.match(ws,/if\(k==='ereport'\)return !!user\(\)&&\['DH','ADMIN'\]/);assert.match(html,/v371-ereport-forms\.js/);assert.match(js,/ops_manager_archive_now/);assert.match(js,/validArchive/);assert.match(js,/status:options\.complete\|\|completedAt\?'COMPLETED':'DRAFT'/);assert.match(js,/showDirectoryPicker/);console.log('PASS 7 original form registries and images; Manager preview wiring');
 
@@ -37,3 +37,5 @@ assert.match(js,/function rasterVisiblePage/);assert.match(js,/range.getBounding
 
 assert.match(js,/function installSharedPage/);assert.match(js,/sheet\.erSharedPage\.flush\(\)/);assert.match(js,/surface\.getContext\('2d'\)\.drawImage/);assert.match(js,/function stopSharedPages/);
 assert.match(js,/function renderBbbtQuick/);assert.match(js,/function openMiniCalculator/);assert.match(js,/er397-paper-check/);const calcSource=js.slice(js.indexOf(' function calcValue('),js.indexOf(' let calcExpr='));const calc=vm.runInNewContext(calcSource+';calcValue');assert.equal(calc('2+3×4'),14);assert.equal(calc('100×15%'),15);assert.throws(()=>calc('1÷0'));assert.throws(()=>calc('alert(1)'));console.log('PASS BBBT and safe offline calculator');
+
+assert.equal(forms.find(f=>f.id==='bbbt').pages.length,2);assert.equal(forms.find(f=>f.id==='bbbt').fields.filter(d=>d.type==='photo').length,12);assert.match(js,/function visiblePages/);assert.match(js,/function photoValue/);

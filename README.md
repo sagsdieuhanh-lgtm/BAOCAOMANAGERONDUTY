@@ -725,3 +725,5 @@ Trong **Kho hàng → 01 · Booking hàng hóa**, mỗi dòng ở bảng **Chuy�
 - V3.96 CHT: danh mục 22 sân bay dân dụng VN + LTH/SQH/VTG/PHA; bỏ TQO (Mexico). CHT theo chặng đến/đi riêng và ưu tiên cờ charter xác nhận kể cả raw_no không có ##. Không sửa dữ liệu lịch bay nguồn.
 
 - V3.96 PDF/preview: cùng một bitmap của từng trang biểu mẫu đang hiển thị, xuất PDF từ chính bitmap đó. Không dựng chữ lại lúc xuất. Ô tương tác trong suốt, cập nhật lại bitmap khi nhập/sửa/zoom. Kiểm thử so sánh bytes ảnh trang PDF với canvas đang hiển thị.
+
+- BBBT có tối đa 12 ảnh minh chứng local, trang ảnh tùy chọn theo mẫu tham chiếu; không thêm trang trắng khi không có ảnh. Ảnh nén tại máy và lưu chung hồ sơ/JSON/PDF.
