@@ -1,3 +1,8 @@
+# V3.95 — Sao lưu toàn bộ để truy soát
+
+- Khi có mạng vào EREPORT → SAO LƯU TOÀN BỘ → đặt lịch hoặc XUẤT JSON NGAY. File `BAO_CAO_MANAGER_FULL_...json` chứa nguồn và toàn bộ lịch sử đang có từ 29 bảng Manager, nhật ký xe giao ca, dữ liệu nguồn Viber, BTGĐ, ca trực, EREPORT legacy trên server và EREPORT local của UID trên thiết bị. Có schema, thời điểm trích xuất và số bản ghi từng bảng. Không cắt ngầm dữ liệu; nếu thiếu bảng/lỗi mạng thì báo chưa xuất FULL, lần sau thử lại. File giới hạn 100 MB, không ghi đè. Lịch FULL và lịch LOCAL độc lập.
+- TRUY SOÁT JSON ĐÃ SAO LƯU: mở file của cùng UID, chọn nhóm, lọc ngày, tìm nội dung, mở chi tiết bản ghi chỉ đọc. KHÔI PHỤC JSON chỉ bổ sung hồ sơ EREPORT local chưa tồn tại; không nhập lại Supabase. File không chứa mật khẩu/token, tệp văn bản RNS, EREPORT ở thiết bị khác hoặc nội dung gửi Viber bên ngoài không được lưu trong hệ thống. Chưa có cơ chế sao lưu nền khi đóng trình duyệt.
+
 # V3.95 — Sao lưu EREPORT theo lịch
 
 - SAO LƯU LOCAL → bật lịch → chọn giờ Việt Nam → LƯU LỊCH. Lịch mặc định tắt, thời gian gợi ý 08:00; lần đầu chạy ở mốc tiếp theo sau khi lưu. Chọn thư mục nếu trình duyệt hỗ trợ; nếu không, tự yêu cầu tải JSON (có thể bị chặn, kiểm tra thư mục tải xuống). Khi app đóng hoặc bị hệ điều hành treo, không chạy nền; mở lại sẽ sao lưu bù mốc gần nhất. Không tự xuất file mỗi lần nhập, lưu nháp, hoàn tất hay PDF. Một bản JSON chứa lịch đã tải, nháp, phiên bản, chữ ký và trạng thái của UID. Khôi phục cùng UID; chỉ bổ sung các khóa chưa có, bỏ qua khóa trùng, không ghi đè. Không đưa dữ liệu lên Supabase.

@@ -1,3 +1,7 @@
+## V3.95 — Full Manager backup
+
+- SAO LƯU TOÀN BỘ: JSON mọi lịch sử và nguồn nghiệp vụ hiện có (29 bảng, gồm archive), EREPORT local của UID hiện tại. Đặt lịch riêng, xem JSON chỉ đọc để truy soát. Cần triển khai `server/v395-manager-full-backup.sql` trước frontend; không xuất FULL nếu thiếu nhóm nguồn. Không gồm Auth/token, RNS file, thiết bị khác hoặc ảnh/tin gửi ngoài hệ thống không lưu. Không thay đổi sidebar bên trái.
+
 ## V3.95
 
 - Sao lưu EREPORT LOCAL theo lịch đặt hằng ngày, tách riêng UID, chọn thư mục hoặc tải JSON, sao lưu bù khi mở lại; không tự xuất theo từng lần lưu/PDF. Khôi phục cùng tài khoản, không ghi đè dữ liệu hiện có. Sidebar bên trái và backend giữ nguyên.

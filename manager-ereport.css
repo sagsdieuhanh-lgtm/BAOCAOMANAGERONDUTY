@@ -130,3 +130,5 @@
 @media screen{.er394-history{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:12px 0}.er394-flight{display:flex;flex-direction:column;gap:6px;padding:12px;background:#fff;color:#15324b;border:1px solid #c8dce6;border-radius:12px}.er394-flight strong{font-size:18px}.er394-flight span,.er394-flight small{overflow-wrap:anywhere;font-size:13px}.er394-flight button{min-height:44px!important;background:#0c344b!important;color:white!important;border-radius:9px!important}}
 
 @media screen{.er395-backup-status{padding:10px;background:#e7f3f6;border:1px solid #bad4df;border-radius:8px;color:#15324b;overflow-wrap:anywhere}}
+
+@media screen{.er395-trace{margin:16px 0;padding:12px;border:1px solid #bad4df;border-radius:10px;background:#fff}.er395-trace-list details{padding:8px;border-bottom:1px solid #dce5ec}.er395-trace-list summary{cursor:pointer;font-weight:700}.er395-trace-list pre{max-height:50dvh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}}
