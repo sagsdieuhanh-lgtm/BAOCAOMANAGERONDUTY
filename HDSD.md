@@ -597,3 +597,5 @@ Menu bên trái chỉ còn 4 nhóm nghiệp vụ chính theo quyền: Báo cáo 
 - Build nội bộ V3.71; nhãn công khai V1.0 giữ nguyên theo quy ước hiện tại.
 
 - 42.1/42.3: cuối bảng nhập nhanh giờ có ba cột The 1st, The 2nd, The 3rd trên một hàng ngang (giờ kết sổ lần 1–3, không phải Boarding). Chạm ô tích trực tiếp trên giấy để tích, chạm lần nữa để xóa dấu tích; giữ lựa chọn NIL trong nhóm nhập số liệu. Tự lưu cục bộ, giữ lịch sử.
+
+- CHT QN nếu DEST chuyến đi (hoặc ORIG chuyến đến) thuộc danh mục sân bay Việt Nam: HAN SGN HPH CXR VDO DLI DIN BMV THD PXU VII TBB VDH UIH HUI VCA DAD PQC VCL VKG VCS CAH LTH SQH VTG PHA. DEST ngoài danh mục, mã hợp lệ về hình thức, phân loại QT. Thiếu chặng hoặc cờ charter chưa xác nhận thì không tự đoán. TQO là Mexico.

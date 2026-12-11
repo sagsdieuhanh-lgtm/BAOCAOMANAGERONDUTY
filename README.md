@@ -717,3 +717,5 @@ Trong **Kho hàng → 01 · Booking hàng hóa**, mỗi dòng ở bảng **Chuy�
 - [HDSD_MANAGER_V3.22.md](HDSD_MANAGER_V3.22.md).
 
 - V3.95: The 1st / The 2nd / The 3rd là giờ kết sổ, hiển thị chung một hàng ngang. Chạm trực tiếp checkbox trên biểu mẫu để tích/bỏ tích. Header nhập nhanh tách khỏi CSS header hệ thống.
+
+- V3.96 CHT: danh mục 22 sân bay dân dụng VN + LTH/SQH/VTG/PHA; bỏ TQO (Mexico). CHT theo chặng đến/đi riêng và ưu tiên cờ charter xác nhận kể cả raw_no không có ##. Không sửa dữ liệu lịch bay nguồn.

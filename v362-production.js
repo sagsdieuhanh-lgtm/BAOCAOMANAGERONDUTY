@@ -5,14 +5,15 @@
  function message(day){if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||dateshift(day,0)!==day)throw Error('Ngày khai thác không hợp lệ.');const weekdays=['CHỦ NHẬT','THỨ HAI','THỨ BA','THỨ TƯ','THỨ NĂM','THỨ SÁU','THỨ BẢY'];const weekday=d=>weekdays[new Date(d+'T00:00:00Z').getUTCDay()];const today=dateshift(day,-1),priorWeek=dateshift(day,-7);return 'BÁO CÁO BAN TỔNG GIÁM ĐỐC VÀ THỦ TRƯỞNG CÁC ĐƠN VỊ, TRỰC BAN ĐIỀU HÀNH SAGS CXR XIN GỬI LỊCH BAY DỰ KIẾN NGÀY MAI '+fmt(day)+' ('+weekday(day)+'), SO SÁNH VỚI HÔM NAY '+fmt(today)+' ('+weekday(today)+') VÀ CÙNG KỲ TUẦN TRƯỚC NGÀY '+fmt(priorWeek)+' ('+weekday(priorWeek)+'):';}
  const days=['CHỦ NHẬT','THỨ HAI','THỨ BA','THỨ TƯ','THỨ NĂM','THỨ SÁU','THỨ BẢY'];
  const INT=new Set('AK FD BX LJ TW KE DV 3U N4 EO WE RF HY TR VZ B2 KA C6'.split(' '));
- const VN=new Set('CXR SGN HAN PQC HPH DAD HUI DLI VII VDH VCA UIH VCS VCL BMV VDO THD DIN TBB VKG CAH PXU SQH TQO'.split(' '));
+ // 22 Vietnamese civil airports plus verified special-use / future airport codes; TQO is Tulum, Mexico.
+ const VN=new Set('HAN SGN HPH CXR VDO DLI DIN BMV THD PXU VII TBB VDH UIH HUI VCA DAD PQC VCL VKG VCS CAH LTH SQH VTG PHA'.split(' '));
  const n=x=>Number.isInteger(x)&&x>=0;
  const known=x=>typeof x==='string'&&x.trim()!=='';
  const clean=x=>String(x??'').trim().toUpperCase();
  const sign=x=>x==null?'—':x>0?'+'+x:String(x);
  const diff=(a,b)=>n(a)&&n(b)?a-b:null;
  const sum=a=>a.every(n)?a.reduce((x,y)=>x+y,0):null;
- const region=route=>{const a=clean(route).split('-');return a.length===2&&a.includes('CXR')&&a.every(x=>/^[A-Z]{3}$/.test(x))?(a.every(x=>VN.has(x))?'QN':'QT'):null};
+ const region=route=>{const a=clean(route).split(/\s*[-–—]\s*/);return a.length===2&&a.includes('CXR')&&a.every(x=>/^[A-Z]{3}$/.test(x))?(a.every(x=>VN.has(x))?'QN':'QT'):null};
  function legs(p,side){
   const key=side==='a'?'arrival':'departure',field=side==='a'?'sta_min':'std_min';
   const raw=p.source_detail?.[side==='a'?'arrivals':'departures']||[],map=new Map(raw.map(x=>[clean(x.no||x.flight).replace(/^##/,''),x]));
@@ -21,7 +22,7 @@
    const no=clean(f[key]);if(!no)continue;
    const id=no.replace(/^##/,'');if(seen.has(id))throw Error('Trùng chuyến '+id+' trong lịch đã lưu.');seen.add(id);
    const x=map.get(id)||{},rawNo=clean(x.raw_no||f[key+'_raw_no']||'');
-   const charter=rawNo?rawNo.startsWith('##'):typeof x.charter==='boolean'?x.charter:null;
+   const charter=(rawNo.startsWith('##')||no.startsWith('##')||x.charter===true||f[key+'_charter']===true)?true:typeof x.charter==='boolean'?x.charter:typeof f[key+'_charter']==='boolean'?f[key+'_charter']:rawNo?false:null;
    const rt=clean(x.route||f[key+'_route']),type=clean(x.type||f[key+'_aircraft_type']||f.aircraft_type),nature=clean(x.flight_type||f[key+'_flight_type']),extra=clean(x.nature||f[key+'_nature'])+' '+clean(x.ssr||f[key+'_ssr']);
    const cargo=/^(CGO|CARGO|FREIGHTER)$/.test(nature)||/\b(CARGO|FREIGHTER)\b/.test(extra);
    const ferry=/\bFERRY\b/.test(nature+' '+extra);
@@ -182,5 +183,5 @@
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='KẾ HOẠCH SẢN LƯỢNG CXR NGÀY '+fmt(day).replaceAll('/','.')+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
   return {filename:a.download,message:message(day),missing:report.history.filter(x=>!x.stats).map(x=>x.date),unknown:report.current.unknown};
  }
- root.SagsProductionV362={load,summarize,compareDepartures,draw,exportImage,dateshift,planningBooking,bookingText,bookingNote,movementText,message};
+ root.SagsProductionV362={load,summarize,compareDepartures,region,draw,exportImage,dateshift,planningBooking,bookingText,bookingNote,movementText,message};
 })(typeof window!=='undefined'?window:globalThis);
