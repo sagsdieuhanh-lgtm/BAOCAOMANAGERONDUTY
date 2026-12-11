@@ -1,3 +1,9 @@
+# V4.1 – Giao diện mobile
+
+- Menu thu gọn hiển thị module hiện tại; chạm để chọn chức năng. Ngày và đồng bộ nằm cùng thanh thao tác khi module sử dụng lịch bay chung.
+- EREPORT: Biểu mẫu / Chuyến của tôi / Sao lưu / Lịch sử máy chủ. Ngày riêng, Hôm nay / Ngày mai, Tải lịch bay / Mở EREPORT offline. Tạo chuyến thủ công nổi bật ngay ở khu chọn chuyến; các mẫu và thanh thao tác theo lưới cố định, không tự xuống hàng theo độ dài nút.
+- BTGĐ, Viber, xe giao ca, quản trị, RNS và báo cáo nhanh: bố cục một cột; nhóm nút có lưới, bảng rộng cuộn riêng; dữ liệu và bản xuất giữ nguyên.
+
 # V4.0 — Nhập nhanh tập trung
 
 - Chọn chuyến hoặc TẠO CHUYẾN THỦ CÔNG, mở mẫu. Bấm duy nhất nút NHẬP NHANH trên thanh thao tác. Với 42.1/42.3, mặc định mở mốc giờ; dùng Chọn nhóm nghiệp vụ ngay phía trên để đổi qua thông tin chuyến, số liệu khách/hành lý, các nhóm kiểm tra, chữ ký hoặc trở lại mốc giờ. Không cần đóng bảng. Các nhóm lưu tự động trên máy; nếu giờ sai định dạng phải sửa trước khi đổi nhóm. BBBT vẫn nhập nhanh theo một bảng riêng. Nút BBBT, máy tính và PDF giữ nguyên.

@@ -17,7 +17,7 @@ await panel.getByRole('button',{name:'Xóa bộ lọc'}).click();assert.equal(aw
 await panel.locator('#format').selectOption('excel');assert.equal(await panel.locator('.library-document').count(),1);
 assert.ok(calls.includes('/rest/v1/sags_docs_members'));assert.ok(!calls.some(x=>x.includes('/auth/v1/token')||x.includes('readsign')));
 role='admin';await p.reload();await panel.getByText('Quản lý nguồn văn bản · ADMIN',{exact:true}).waitFor();
-await p.setViewportSize({width:390,height:844});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));
+for(const width of [390,320]){await p.setViewportSize({width,height:844});assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+2));assert.ok(await p.evaluate(()=>[...document.querySelectorAll('.library-actions .btn')].every(x=>x.getBoundingClientRect().height>=43)));}
 active=false;await p.reload();await panel.getByText('Tài khoản chưa được ADMIN cấp quyền tra cứu văn bản.',{exact:true}).waitFor();assert.equal(await panel.locator('#query').count(),0);
 console.log('PASS document-only search, filters, direct open, detail, mobile, admin and denied access');
 }finally{if(browser)await browser.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1});

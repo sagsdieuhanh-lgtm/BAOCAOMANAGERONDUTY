@@ -172,6 +172,20 @@ const dir=path.join(root,'tests','ui-artifacts');fs.mkdirSync(dir,{recursive:tru
      }
      await page.screenshot({path:path.join(dir,label+'-real-workspace.png'),fullPage:true});
      if(label==='desktop'){await page.getByRole('button',{name:'E-REPORT',exact:true}).click();await page.getByRole('button',{name:'Tải lịch bay',exact:true}).waitFor();assert.ok(await page.locator('#v300Page').getByLabel('Ngày khai thác',{exact:true}).isVisible(),'Actual Manager E-REPORT must mount');await page.getByRole('button',{name:'TRA CỨU VĂN BẢN',exact:true}).click();await page.locator('#managerRnsAccess').waitFor();await page.getByRole('button',{name:'Báo cáo BTGĐ',exact:true}).first().click();}
+     if(width<=767){
+       for(const route of ['ereport','viber-report','quick-shift-report','shuttle','read-sign','admin','report']){
+         const menu=page.locator('.v348-mobile-menu');if(await menu.getAttribute('aria-expanded')!=='true')await menu.click();
+         const link=page.locator('#v300Nav [data-v300-route="'+route+'"]');await link.click();
+         await page.waitForFunction(r=>document.querySelector('.v300-main')?.dataset.v380View===r,route); 
+         if(route==='ereport'){
+           await page.getByRole('button',{name:'＋ TẠO CHUYẾN THỦ CÔNG',exact:true}).waitFor();
+           const layout=await page.evaluate(()=>{const panel=document.querySelector('.er386'),nav=panel.querySelector('.er401-nav'),dates=panel.querySelector('.er401-date-tools'),b=[...nav.querySelectorAll('button')].map(n=>n.getBoundingClientRect()),p=panel.getBoundingClientRect();return {duplicate:getComputedStyle(document.querySelector('.v300-tools')).display,columns:getComputedStyle(nav).gridTemplateColumns.split(' ').length,dates:getComputedStyle(dates).gridTemplateColumns.split(' ').length,fit:b.every(r=>r.left>=p.left-1&&r.right<=p.right+1&&r.height>=43),sameRow:Math.abs(b[0].top-b[1].top)<2,width:document.documentElement.scrollWidth,win:innerWidth}});assert.equal(layout.duplicate,'none');assert.equal(layout.columns,2);assert.equal(layout.dates,2);assert.ok(layout.fit&&layout.sameRow&&layout.width<=layout.win+3,'Mobile EREPORT grid '+JSON.stringify(layout));
+         }
+         if(route==='quick-shift-report')await page.locator('#v368QuickFrame').waitFor();
+         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);assert.ok(overflow<=3,'Mobile route overflow '+route+' '+overflow);
+       }
+       console.log('PASS mobile actual routes at '+width+'px: EREPORT, Viber, quick shift, shuttle, RNS, admin, BTGD');
+     }
      const returned=await page.evaluate(()=>{
        me=null;
        showLoginScreen();

@@ -6,7 +6,7 @@ const html=fs.readFileSync('bao-cao-nhanh-ca-truc.html');
 const server=http.createServer((req,res)=>{if(req.url!=='/bao-cao-nhanh-ca-truc.html'){res.writeHead(404);res.end();return}res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});res.end(html)});
 (async()=>{await new Promise(ok=>server.listen(0,'127.0.0.1',ok));let browser;
 try{browser=await chromium.launch({executablePath:cmd,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
- for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+ for(const viewport of [{width:1440,height:900},{width:390,height:844},{width:320,height:640}]){
  const ctx=await browser.newContext({viewport,acceptDownloads:true,locale:'vi-VN',timezoneId:'Asia/Ho_Chi_Minh'});
  const p=await ctx.newPage(),errors=[];p.on('pageerror',e=>errors.push(String(e)));
  await p.goto('http://127.0.0.1:'+server.address().port+'/bao-cao-nhanh-ca-truc.html');
