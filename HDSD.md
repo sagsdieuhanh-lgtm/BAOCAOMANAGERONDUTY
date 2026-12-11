@@ -1,3 +1,7 @@
+# V3.95 — Sao lưu EREPORT theo lịch
+
+- SAO LƯU LOCAL → bật lịch → chọn giờ Việt Nam → LƯU LỊCH. Lịch mặc định tắt, thời gian gợi ý 08:00; lần đầu chạy ở mốc tiếp theo sau khi lưu. Chọn thư mục nếu trình duyệt hỗ trợ; nếu không, tự yêu cầu tải JSON (có thể bị chặn, kiểm tra thư mục tải xuống). Khi app đóng hoặc bị hệ điều hành treo, không chạy nền; mở lại sẽ sao lưu bù mốc gần nhất. Không tự xuất file mỗi lần nhập, lưu nháp, hoàn tất hay PDF. Một bản JSON chứa lịch đã tải, nháp, phiên bản, chữ ký và trạng thái của UID. Khôi phục cùng UID; chỉ bổ sung các khóa chưa có, bỏ qua khóa trùng, không ghi đè. Không đưa dữ liệu lên Supabase.
+
 # V3.94 — Hồ sơ chuyến bay cục bộ
 
 - CHUYẾN BAY CỦA TÔI liệt kê các biểu mẫu của UID đang đăng nhập trên thiết bị; lọc ngày, tìm chuyến, trạng thái. MỞ / CHỈNH SỬA mở bản mới nhất hoặc bản tự lưu. LƯU NHÁP lưu revision. HOÀN TẤT là xác nhận thủ công, không khóa hồ sơ; sửa dữ liệu chuyển về nháp. XUẤT PDF tạo bản lưu có mốc xuất và số lần; giữ nguyên bản cũ. PDF hoàn tất không có dấu BẢN NHÁP. Hồ sơ lưu trên máy, không chuyển giữa thiết bị hoặc tài khoản. Tài khoản offline là UID đã xác thực khi chuẩn bị offline, không phải mật khẩu local mới.

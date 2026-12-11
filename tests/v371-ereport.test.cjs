@@ -12,7 +12,7 @@ assert.doesNotMatch(saveBody,/\.db\.|ops_ereport_revisions/);assert.doesNotMatch
 assert.match(js,/ops_flights/);assert.match(js,/localKey\('flights',c\.userId,d\)/);
 assert.match(js,/if\(standalone\)return loadCachedFlights/);
 assert.match(js,/ops_daily_archive/);assert.match(js,/ops_archive_settings/);
-assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v394/);
+assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v395/);
 console.log('PASS E-REPORT local revisions / flight cache and independent Manager archive');
 
 assert.ok(ws.includes("./rns/native.js?v=3.79"));assert.match(ws,/from\('sags_docs_members'\)\.select\('role,active'\)/);assert.match(ws,/data\?\.active!==true/);assert.match(html,/SagsManagerRnsSession/);assert.ok(!fs.existsSync('rns/readsign.js'));console.log('PASS integrated READ & SIGN and independent RNS membership');
@@ -26,3 +26,6 @@ const groupMap=JSON.parse(js.match(/const QUICK_GROUPS=(\{.*\});const quickGroup
 assert.match(js,/const TIMELINE_ROWS=/);assert.match(js,/quick\.showModal\(\)/);assert.match(js,/er392-time/);
 
 assert.match(js,/localHistory\(userId\)/);assert.match(js,/k\[1\]===userId/);assert.match(js,/save\(\{exported:true\}\)/);assert.match(js,/CHUYẾN BAY CỦA TÔI/);assert.match(js,/function markEdited\(\)/);
+
+assert.match(js,/function tickLocalBackup\(/);assert.match(js,/owner_uid:uid/);assert.match(js,/function restoreLocalBackup/);assert.doesNotMatch(saveBody,/exportLocalBackup/);
+const slotSource=js.slice(js.indexOf(' function dueSlot('),js.indexOf(' const validBackupTime='));const slot=vm.runInNewContext(slotSource+';dueSlot');assert.equal(slot('08:00',new Date('2026-12-11T00:59:00Z')),'2026-12-10T08:00');assert.equal(slot('08:00',new Date('2026-12-11T01:00:00Z')),'2026-12-11T08:00');console.log('PASS scheduled backup Vietnam time and no per-save export');

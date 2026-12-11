@@ -128,3 +128,5 @@
 }
 
 @media screen{.er394-history{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:12px 0}.er394-flight{display:flex;flex-direction:column;gap:6px;padding:12px;background:#fff;color:#15324b;border:1px solid #c8dce6;border-radius:12px}.er394-flight strong{font-size:18px}.er394-flight span,.er394-flight small{overflow-wrap:anywhere;font-size:13px}.er394-flight button{min-height:44px!important;background:#0c344b!important;color:white!important;border-radius:9px!important}}
+
+@media screen{.er395-backup-status{padding:10px;background:#e7f3f6;border:1px solid #bad4df;border-radius:8px;color:#15324b;overflow-wrap:anywhere}}

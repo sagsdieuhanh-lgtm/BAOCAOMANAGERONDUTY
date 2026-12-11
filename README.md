@@ -1,3 +1,7 @@
+## V3.95
+
+- Sao lưu EREPORT LOCAL theo lịch đặt hằng ngày, tách riêng UID, chọn thư mục hoặc tải JSON, sao lưu bù khi mở lại; không tự xuất theo từng lần lưu/PDF. Khôi phục cùng tài khoản, không ghi đè dữ liệu hiện có. Sidebar bên trái và backend giữ nguyên.
+
 ## V3.94
 
 - CHUYẾN BAY CỦA TÔI: hồ sơ IndexedDB theo UID, xem tất cả ngày, mở lại nháp/hoàn tất/đã xuất PDF. Lưu snapshot chuyến để mở lại nếu lịch bay thay đổi; sửa sau hoàn tất trở về nháp, xuất PDF lưu revision và không khóa hồ sơ. Không đổi backend, sidebar bên trái giữ nguyên.
