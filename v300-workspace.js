@@ -47,7 +47,7 @@
   ['quick-shift-report','Báo cáo nhanh','file-text','Ca trực · Word/PNG'],
   ['norms','Cấu hình định mức','settings-2','Chỉnh khi có thay đổi','norms'],
   ['shuttle','Xe giao ca','bus-front','Nhập số người và xuất bảng xe','shuttle-report'],
-  ['ereport','E-REPORT','file-text','5 biểu mẫu · Sao lưu / lịch sử'],
+  ['ereport','E-REPORT','file-text','7 biểu mẫu · Sao lưu / lịch sử'],
   ['read-sign','TRA CỨU VĂN BẢN','file-text','Tìm kiếm · Văn bản gốc · Tệp đính kèm'],
   ['admin','QUẢN TRỊ HỆ THỐNG','shield','Tài khoản · Phân quyền · Nhật ký','admin']
  ];
@@ -80,7 +80,7 @@
  }
  function layout(){
    return '<div class="v300-shell"><aside class="v300-sidebar">'+
-      '<button type="button" class="v348-mobile-menu" data-v300-command="mobile-menu" aria-controls="v300Nav" aria-expanded="false">☰ MENU</button><nav id="v300Nav" aria-label="Các nhóm nghiệp vụ">'+
+      '<button type="button" class="v348-mobile-menu" data-v300-command="mobile-menu" aria-controls="v300Nav" aria-expanded="false"><span>☰ MENU</span><span id="v401MobileRoute" aria-hidden="true"></span></button><nav id="v300Nav" aria-label="Các nhóm nghiệp vụ">'+
       (()=>{const button=([k,label,ico,sub])=>'<button type="button" data-v300-route="'+k+'" aria-label="'+H(label)+'">'+
        '<span class="v300-nav-icon">'+keyCode(ico)+'</span><span><strong>'+H(label)+'</strong><small>'+H(sub)+'</small></span></button>';
        const main=Object.fromEntries(NAV.map(x=>[x[0],x]));
@@ -714,7 +714,7 @@
    for(const node of [...page.querySelectorAll(':scope > [id^="tab-"]')]){node.classList.add('hidden');dock.appendChild(node)}
  }
  function quickContext(){return canOpen('quick-shift-report')&&db()?{db:db(),userId:user().id,beginWrite:()=>typeof managerBeginWrite==='function'?managerBeginWrite():()=>{}}:null;}
- function renderQuick(){const host=$('v368QuickHost');if(!host||!quickContext())return;let f=$('v368QuickFrame');if(!f||f.dataset.owner!==user().id){host.replaceChildren();f=document.createElement('iframe');f.id='v368QuickFrame';f.dataset.owner=user().id;f.title='Báo cáo nhanh ca trực';f.src='./bao-cao-nhanh-ca-truc.html?v=1.2&embedded=1';f.style.cssText='width:100%;height:calc(100dvh - 145px);min-height:540px;border:0;background:#fff;border-radius:12px;display:block';host.append(f)}else{try{f.contentWindow.SagsQuickShiftCloud?.sync()}catch{}}}
+ function renderQuick(){const host=$('v368QuickHost');if(!host||!quickContext())return;let f=$('v368QuickFrame');if(!f||f.dataset.owner!==user().id){host.replaceChildren();f=document.createElement('iframe');f.id='v368QuickFrame';f.dataset.owner=user().id;f.title='Báo cáo nhanh ca trực';f.src='./bao-cao-nhanh-ca-truc.html?v=1.2&r=4.1&embedded=1';f.style.cssText='width:100%;height:calc(100dvh - 145px);min-height:540px;border:0;background:#fff;border-radius:12px;display:block';host.append(f)}else{try{f.contentWindow.SagsQuickShiftCloud?.sync()}catch{}}}
  function renderReadSign(){
    const host=$('v300Page'),uid=user()?.id;if(!host||!uid)return;
    const prior=$('managerRnsNative');if(prior?.dataset.owner===uid&&host.contains(prior))return;
@@ -761,7 +761,7 @@
    const kicker=$('v370Kicker');if(kicker)kicker.textContent=group==='report'?'BÁO CÁO BTGĐ · D+1':group==='viber-report'?'BÁO CÁO VIBER':group==='quick-shift-report'?'BÁO CÁO NHANH CA TRỰC':group==='ereport'?'E-REPORT · OFFLINE':group==='read-sign'?'THƯ VIỆN · TRA CỨU VĂN BẢN':group==='admin'?'QUẢN TRỊ · ADMIN':'XE GIAO CA';
    renderReportNav();
    const obj=NAV.find(x=>x[0]===view)||NAV[0];
-   $('v300Heading').textContent=obj[1];
+   $('v300Heading').textContent=obj[1];const mobileRoute=$('v401MobileRoute');if(mobileRoute)mobileRoute.textContent=(NAV.find(x=>x[0]===group)||obj)[1];
    $('v300Subheading').textContent=obj[3];
    const quick=view==='quick-shift-report'&&canOpen(view),host=$('v368QuickHost'),page=$('v300Page');if(host){host.hidden=!quick;host.style.display=quick?'block':'none';if(!canOpen('quick-shift-report'))host.replaceChildren();}if(page){page.hidden=quick;page.closest('.v300-main')?.setAttribute('data-v380-view',view);page.dataset.v370Mode=Object.keys(tagUnit).includes(view)?'input':BTGD_ROUTES.includes(view)?'btgd':view;}if(quick)return renderQuick();
    if(view==='ereport'&&canOpen(view)){if(!root.SagsEreportV371){page.textContent='Không tải được module EREPORT. Tải lại trang để nhận phiên bản mới.';return}try{return root.SagsEreportV371.render()}catch(e){page.textContent='Không mở được EREPORT: '+e.message;return}}

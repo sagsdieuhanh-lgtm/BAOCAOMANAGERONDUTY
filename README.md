@@ -1,3 +1,7 @@
+## V4.1
+
+- Mobile-first: thống nhất layout và cỡ chữ/nút trên điện thoại, menu gọn có tên module, ngày và đồng bộ cùng hàng; EREPORT dùng ngày riêng (không lặp ngày forecast), tab 2×2, tạo chuyến nổi bật, mẫu 4 cột, toolbar 2 hàng. Shared stylesheet Manager + offline. BTGĐ, Viber, xe giao ca, quản trị, RNS và báo cáo nhanh ca trực áp dụng layout responsive; bảng rộng cuộn trong vùng riêng. Giữ nghiệp vụ, phân quyền, local và xuất báo cáo. QA Chromium kiểm tra các route thực tế và màn hình 320/390/768 px; kiểm tra desktop giữ nguyên.
+
 ## V4.0
 
 - EREPORT: duy nhất một nút NHẬP NHANH trong mỗi biểu mẫu. Mốc giờ và toàn bộ nhóm số liệu dùng chung bảng nhập, đổi nhóm tại danh sách Chọn nhóm nghiệp vụ. Giữ Start/Finish, nút giờ hiện tại, các trường, BBBT, máy tính, offline và PDF. Thanh thao tác điện thoại gọn hai hàng, ưu tiên nhập nhanh, BBBT và máy tính.
