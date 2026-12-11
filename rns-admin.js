@@ -419,5 +419,6 @@
    };
  }
  init();
- window.RnsRadarAdmin={loadShared,filter,mountControlCenter};
+ async function deleteById(id){await loadShared();if(!loaded)return alert('Chưa tải được danh sách tài khoản xác thực.');const target=accounts.find(a=>a.id===id);if(!target)return alert('Không tìm thấy tài khoản đang sử dụng.');return deleteSharedAccount(id)}
+ window.RnsRadarAdmin={loadShared,filter,mountControlCenter,deleteById,hasActiveAuth:id=>loaded?accounts.some(a=>a.id===id):true};
 })();

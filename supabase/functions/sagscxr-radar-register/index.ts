@@ -194,7 +194,7 @@ Deno.serve(withManagerCors(async(req:Request)=>{
       if(!UUID.test(targetId)||(body.action==="update"&&targetId===requester.id))return fail("INVALID_TARGET",403);
       if(body.confirm!==true)return fail("CONFIRMATION_REQUIRED",400);
       const {data:target,error:targetErr}=await admin.auth.admin.getUserById(targetId);
-      if(targetErr||!target?.user)return fail("USER_NOT_FOUND",404);
+      if(targetErr||!target?.user||target.user.deleted_at)return fail("USER_NOT_FOUND",404);
       const {data:existing,error:memberErr}=await admin.from("ops_members")
         .select("unit,active,display_name").eq("user_id",targetId).maybeSingle();
       const {data:rnsAccount,error:rnsErr}=await admin.from("sags_docs_members")
