@@ -2,7 +2,7 @@
 (function(root){
  const dateshift=(d,n)=>{const x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
  const fmt=d=>d.split('-').reverse().join('/');
- function message(day){if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||dateshift(day,0)!==day)throw Error('Ngày khai thác không hợp lệ.');return 'BÁO CÁO BAN TGĐ VÀ THỦ TRƯỞNG CÁC ĐƠN VỊ, ĐIỀU HÀNH XIN GỬI LỊCH BAY DỰ KIẾN NGÀY MAI '+fmt(day)+' TẠI CXR SO SÁNH VỚI LỊCH BAY HÔM NAY '+fmt(dateshift(day,-1))+':';}
+ function message(day){if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||dateshift(day,0)!==day)throw Error('Ngày khai thác không hợp lệ.');const weekdays=['CHỦ NHẬT','THỨ HAI','THỨ BA','THỨ TƯ','THỨ NĂM','THỨ SÁU','THỨ BẢY'];const weekday=d=>weekdays[new Date(d+'T00:00:00Z').getUTCDay()];const today=dateshift(day,-1),priorWeek=dateshift(day,-7);return 'BÁO CÁO BAN TGĐ VÀ THỦ TRƯỞNG CÁC ĐƠN VỊ, ĐIỀU HÀNH XIN GỬI LỊCH BAY DỰ KIẾN NGÀY MAI '+fmt(day)+' ('+weekday(day)+') TẠI CXR SO SÁNH VỚI LỊCH BAY HÔM NAY '+fmt(today)+' ('+weekday(today)+') VÀ CÙNG '+weekday(priorWeek)+' TUẦN TRƯỚC NGÀY '+fmt(priorWeek)+':';}
  const days=['CHỦ NHẬT','THỨ HAI','THỨ BA','THỨ TƯ','THỨ NĂM','THỨ SÁU','THỨ BẢY'];
  const INT=new Set('AK FD BX LJ TW KE DV 3U N4 EO WE RF HY TR VZ B2 KA C6'.split(' '));
  const VN=new Set('CXR SGN HAN PQC HPH DAD HUI DLI VII VDH VCA UIH VCS VCL BMV VDO THD DIN TBB VKG CAH PXU SQH TQO'.split(' '));

@@ -1,3 +1,7 @@
+## V3.82 – Câu gửi báo cáo lịch bay
+
+Tự thêm thứ của ngày dự kiến, ngày hôm nay và mốc cùng thứ tuần trước. Mốc hôm nay = ngày dự kiến − 1 ngày; mốc tuần trước = ngày dự kiến − 7 ngày (tính ngày lịch, gồm đổi tháng/năm). Ví dụ 12/12/2026 (THỨ BẢY), 11/12/2026 (THỨ SÁU), 05/12/2026 (THỨ BẢY). Không thay đổi số liệu nguồn hoặc tự tạo dữ liệu so sánh thiếu. Giữ sidebar tối giản V3.81.
+
 ## V3.81 – Sidebar tối giản
 
 Bỏ tiêu đề điều hướng, nhóm nghiệp vụ và khẩu hiệu trong sidebar. Chỉ giữ các mục chức năng, nút MENU trên thiết bị nhỏ và số phiên bản. Đồng bộ trang kiểm thử lễ hội với selector Tổng quan V3.80. Không thay đổi EREPORT, dữ liệu hay quyền.
