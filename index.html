@@ -31,10 +31,25 @@
 .v219-rules-table th{background:#e3f2f7}.v219-rules-table input{width:100%!important;min-width:65px;font-size:13px;min-height:39px;box-sizing:border-box}
 .v219-rules-table input[type=text]{min-width:180px}
 @media(max-width:700px){.v219-peak-panel{padding:8px!important}.v219-peak-chart svg{min-width:720px}}
-</style><link rel="stylesheet" href="./v222-shuttle-layout.css?v=2.22"><link rel="stylesheet" href="./v224-staff-ui.css?v=2.24"><link rel="stylesheet" href="./v225-role-access.css?v=2.25"><link rel="stylesheet" href="./v300-workspace.css?v=3.76"><link rel="stylesheet" href="./v339-festive.css?v=3.39"><link rel="stylesheet" href="./v361-readability.css?v=3.61"><link rel="stylesheet" href="./rns/native.css?v=3.76"></head>
+</style><link rel="stylesheet" href="./v222-shuttle-layout.css?v=2.22"><link rel="stylesheet" href="./v224-staff-ui.css?v=2.24"><link rel="stylesheet" href="./v225-role-access.css?v=2.25"><link rel="stylesheet" href="./v300-workspace.css?v=3.77"><link rel="stylesheet" href="./v339-festive.css?v=3.39"><link rel="stylesheet" href="./v361-readability.css?v=3.61"><link rel="stylesheet" href="./rns/native.css?v=3.76"><style>.managerAuthLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.managerAuthLinks button{flex:1 1 140px;min-height:42px;font-weight:750}#authpanel form:not(.hidden){display:block}#authpanel form label{display:block;margin:10px 0}</style></head>
 <body><header><div class="v23-site-brand"><img src="./assets/logo-sags.png" alt="Logo SAGS" width="65" height="65" /><div><h1>MANAGER ON DUTY · SAGS CXR</h1><div class="subtitle v220-company-name">CÔNG TY CỔ PHẦN PHỤC VỤ MẶT ĐẤT SÀI GÒN CAM RANH</div></div></div><div class="row" id="accountVersionRow"><span class="subtitle" id="sessionLabel">Chưa đăng nhập</span><span id="appVersion" class="status gray hidden" aria-label="Phiên bản ứng dụng">V1.0</span><button id="signout" class="hidden">Đăng xuất</button></div></header>
 <main class="layout">
-<section id="authpanel" class="panel loginbox"><div id="managerLoginFields"><h2>Đăng nhập</h2><p class="muted small">Dùng chung email và mật khẩu RNS. Quản trị chỉ cấp thêm quyền Radar cho tài khoản đã có; không phải đăng ký lại. READ &amp; SIGN dùng chung màn hình đăng nhập; quyền nghiệp vụ độc lập.</p><label>Email<input id="email" type="email" autocomplete="username" placeholder="Email công ty" /></label><label>Mật khẩu<input id="password" type="password" autocomplete="current-password" placeholder="Mật khẩu" /></label><div class="row" style="margin-top:12px"><button class="primary" id="signin">ĐĂNG NHẬP</button><span class="small badtext" id="authErr"></span></div></div>
+<section id="authpanel" class="panel loginbox"><div id="managerLoginFields"><h2>Đăng nhập</h2><p class="muted small">Dùng chung email và mật khẩu RNS. Quản trị chỉ cấp thêm quyền Radar cho tài khoản đã có; không phải đăng ký lại. READ &amp; SIGN dùng chung màn hình đăng nhập; quyền nghiệp vụ độc lập.</p><label>Email<input id="email" type="email" autocomplete="username" placeholder="Email công ty" /></label><label>Mật khẩu<input id="password" type="password" autocomplete="current-password" placeholder="Mật khẩu" /></label><div class="row" style="margin-top:12px"><button class="primary" id="signin">ĐĂNG NHẬP</button><span class="small badtext" id="authErr" role="status" aria-live="polite"></span></div><div class="managerAuthLinks"><button type="button" id="managerOpenSignup">ĐĂNG KÝ TÀI KHOẢN</button><button type="button" id="managerOpenRecovery">QUÊN MẬT KHẨU</button></div></div>
+<form id="managerSignup" class="hidden" autocomplete="on">
+<h2>Đăng ký tài khoản</h2><p class="small muted">Dùng email cá nhân được phép sử dụng trong công việc. Xác minh email và chờ ADMIN cấp quyền nghiệp vụ.</p>
+<label>Họ và tên<input id="managerSignupName" maxlength="120" autocomplete="name" required></label>
+<label>Email<input id="managerSignupEmail" type="email" maxlength="254" autocomplete="email" required></label>
+<label>Mật khẩu<input id="managerSignupPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
+<label>Nhập lại mật khẩu<input id="managerSignupConfirm" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
+<div class="row managerAuthLinks"><button id="managerSignupSubmit" type="submit" class="primary">ĐĂNG KÝ</button><button type="button" data-manager-auth-back>QUAY LẠI</button></div>
+<p id="managerSignupStatus" class="small" role="status" aria-live="polite"></p></form>
+<form id="managerRecover" class="hidden"><h2>Quên mật khẩu</h2><p class="small muted">Nhập email đã đăng ký để nhận liên kết đặt mật khẩu mới.</p>
+<label>Email<input id="managerRecoverEmail" type="email" maxlength="254" autocomplete="email" required></label>
+<div class="row managerAuthLinks"><button id="managerRecoverSubmit" type="submit" class="primary">GỬI EMAIL ĐẶT LẠI</button><button type="button" data-manager-auth-back>QUAY LẠI</button></div>
+<p id="managerRecoverStatus" class="small" role="status" aria-live="polite"></p></form>
+<form id="managerEmailReset" class="hidden" autocomplete="off"><h2>Đặt mật khẩu mới</h2><p class="small muted">Đặt mật khẩu cho tài khoản đã xác thực qua liên kết email.</p>
+<p id="managerEmailResetIdentity" class="small"></p><label>Mật khẩu mới<input id="managerEmailResetPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label><label>Nhập lại mật khẩu<input id="managerEmailResetConfirm" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
+<div class="row managerAuthLinks"><button id="managerEmailResetSubmit" type="submit" class="primary">LƯU MẬT KHẨU MỚI</button><button type="button" id="managerEmailResetCancel">HỦY</button></div><p id="managerEmailResetStatus" class="small" role="status" aria-live="polite"></p></form>
 <form id="managerPasswordChange" class="hidden" autocomplete="off">
 <h2>ĐỔI MẬT KHẨU TẠM</h2><p class="small muted">Tài khoản vừa được tạo hoặc đặt lại mật khẩu. Đổi mật khẩu ngay tại Manager để tiếp tục.</p>
 <p id="managerPasswordEmail" class="small"></p>
@@ -230,18 +245,28 @@
 <p class="small muted">Chọn tài khoản từ danh sách RNS ở trên hoặc nhập email đã tồn tại. Thao tác này chỉ thay đổi quyền Radar; không đổi thông tin đăng nhập và quyền RNS.</p><div class="formrow"><label>Email tài khoản RNS<input id="memberEmail" type="email" autocomplete="off" placeholder="nhanvien@congty.com" /></label><label>Quyền sử dụng Radar<select id="memberUnit"><option value="VIEWER">CHỈ XEM</option><option value="DH">ĐIỀU HÀNH – lập và phát hành báo cáo</option><option value="KTS">PVSĐ – nhân sự, xe hỏng, SKYONE</option><option value="PVHK">PVHK – đội đến / đội đi</option><option value="KHO">KHO HÀNG – kế hoạch cargo</option><option value="QA">QA – chung cột QA / IT</option><option value="IT">IT – chung cột QA / IT</option></select></label><label>Họ tên (không bắt buộc)<input id="memberName" placeholder="Tên nhân viên" maxlength="120" /></label></div><div class="row" style="margin-top:12px"><button class="primary" id="saveMember">CẤP / CẬP NHẬT QUYỀN RADAR</button><button id="refreshMembers">↻ XEM TÀI KHOẢN ĐÃ CẤP</button></div><div id="memberMessage" class="small muted" style="margin-top:10px">Chỉ ADMIN được phân quyền. Quyền RNS không thay đổi.</div><div class="tablewrap" id="membersTable" style="margin-top:12px"></div></div></section>
 <div class="small muted" id="appNote">Bản tin sơ bộ vẫn xuất được khi còn dữ liệu chờ xác nhận; không được kết luận đủ nguồn lực khi chưa được đơn vị xác nhận.</div>
 </div></section></main>
-<script src="./vendor/supabase.js?v=3.76"></script>
+<script src="./vendor/supabase.js?v=3.77"></script>
 <script>
 'use strict';
-const APP_VERSION='V3.76';
+const APP_VERSION='V3.77';
 const DISPLAY_VERSION='V1.0';
 const ENDPOINT='https://ivixjhwghprfxdtaupxc.supabase.co', PUBKEY='sb_publishable_St8XpAnKgrRm9ItpWmwQXQ_micQk6zm';
 const E=id=>document.getElementById(id), h=s=>String(s??'').replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]));
 let sb=null,sdkPromise=null;
+let managerRecoverySession=null,managerAuthRedirectError='';
+const managerInitialAuthHash=new URLSearchParams(location.hash.slice(1));
+const managerInitialAuthType=managerInitialAuthHash.get('type');
+if(managerInitialAuthHash.get('error')||managerInitialAuthHash.get('error_code'))managerAuthRedirectError='Liên kết email không hợp lệ hoặc đã hết hạn. Vui lòng yêu cầu liên kết mới.';
+const managerAuthRedirect=()=>new URL('./',location.href).href.split('#')[0].split('?')[0];
+
 function createManagerClient(){
  if(sb)return sb;
  if(typeof window.supabase?.createClient!=='function')return null;
- sb=window.supabase.createClient(ENDPOINT,PUBKEY,{auth:{persistSession:true,autoRefreshToken:true}});return sb;
+ sb=window.supabase.createClient(ENDPOINT,PUBKEY,{auth:{persistSession:true,autoRefreshToken:true}});
+ if(typeof sb.auth.onAuthStateChange==='function')sb.auth.onAuthStateChange((event,session)=>{
+   if(event==='PASSWORD_RECOVERY'&&session?.user?.id){managerRecoverySession=session;setTimeout(()=>{if(document.getElementById('managerEmailReset'))managerShowEmailReset(session);},0);}
+ });
+ return sb;
 }
 try{createManagerClient();}catch(e){console.warn('Auth SDK initialization:',e.message);}
 function loadManagerSdk(src){
@@ -323,10 +348,66 @@ function showLoginScreen(){
  E('authpanel').classList.remove('hidden');
  E('managerLoginFields').classList.remove('hidden');
  E('managerPasswordChange').classList.add('hidden');
+ for(const id of ['managerSignup','managerRecover','managerEmailReset'])E(id).classList.add('hidden');
+ E('managerSignupPassword').value='';E('managerSignupConfirm').value='';E('managerEmailResetPassword').value='';E('managerEmailResetConfirm').value='';
  E('managerNewPassword').value=''; E('managerConfirmPassword').value='';
  E('signout').classList.add('hidden');
  window.SagsFestiveThemeV337?.refresh?.();
 }
+function managerAuthPanel(id){
+ showLoginScreen();E('managerLoginFields').classList.add('hidden');E(id).classList.remove('hidden');
+}
+function managerAuthMessage(id,text,bad=false){const n=E(id);n.textContent=text;n.style.color=bad?'#b42318':'#18764f';}
+const managerEmailValid=email=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)&&email.length<=254;
+function managerShowEmailReset(session){
+ if(!session?.user?.id)return;managerRecoverySession=session;
+ managerAuthPanel('managerEmailReset');E('managerEmailResetIdentity').textContent=session.user.email||'';E('managerEmailResetStatus').textContent='';
+}
+async function managerSignup(event){
+ event.preventDefault();const btn=E('managerSignupSubmit');if(btn.disabled)return;
+ const name=E('managerSignupName').value.trim(),email=E('managerSignupEmail').value.trim().toLowerCase(),password=E('managerSignupPassword').value;
+ if(!name||name.length>120||!managerEmailValid(email)||password.length<8||password.length>128||password!==E('managerSignupConfirm').value)return managerAuthMessage('managerSignupStatus','Kiểm tra họ tên, email và hai mật khẩu (tối thiểu 8 ký tự).',true);
+ btn.disabled=true;managerAuthMessage('managerSignupStatus','Đang gửi yêu cầu…');
+ try{
+  await ensureManagerClient();const {data,error}=await sb.auth.signUp({email,password,options:{emailRedirectTo:managerAuthRedirect(),data:{display_name:name}}});
+  if(error)throw error;
+  if(data?.session)await sb.auth.signOut({scope:'local'});
+  E('managerSignupPassword').value='';E('managerSignupConfirm').value='';
+  managerAuthMessage('managerSignupStatus','Đã tiếp nhận yêu cầu. Nếu cần xác minh, kiểm tra email và mở liên kết mới nhất. Sau khi xác minh, chờ ADMIN cấp quyền; không tự cấp quyền nghiệp vụ.');
+ }catch(e){managerAuthMessage('managerSignupStatus',/rate|limit|429/i.test(e.message)?'Đang giới hạn số yêu cầu. Vui lòng thử lại sau.':'Chưa hoàn tất đăng ký. Kiểm tra email hoặc liên hệ ADMIN.',true)}
+ finally{btn.disabled=false;}
+}
+async function managerRecover(event){
+ event.preventDefault();const btn=E('managerRecoverSubmit'),email=E('managerRecoverEmail').value.trim().toLowerCase();if(btn.disabled)return;
+ if(!managerEmailValid(email))return managerAuthMessage('managerRecoverStatus','Vui lòng nhập email hợp lệ.',true);
+ btn.disabled=true;managerAuthMessage('managerRecoverStatus','Đang gửi yêu cầu…');
+ try{await ensureManagerClient();const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:managerAuthRedirect()});if(error)throw error;
+  managerAuthMessage('managerRecoverStatus','Nếu email đã đăng ký, hệ thống tiếp nhận yêu cầu gửi liên kết đặt lại mật khẩu. Kiểm tra Hộp thư đến và Spam, chỉ mở liên kết mới nhất.');
+ }catch(e){managerAuthMessage('managerRecoverStatus',/rate|limit|429/i.test(e.message)?'Đang giới hạn số yêu cầu. Vui lòng thử lại sau.':'Chưa gửi được yêu cầu. Kiểm tra mạng hoặc liên hệ ADMIN.',true)}finally{btn.disabled=false;}
+}
+async function managerFinishEmailReset(event){
+ event.preventDefault();const btn=E('managerEmailResetSubmit');if(btn.disabled)return;
+ const password=E('managerEmailResetPassword').value,confirmation=E('managerEmailResetConfirm').value;
+ if(!managerRecoverySession?.user?.id||password.length<8||password.length>128||password!==confirmation)return managerAuthMessage('managerEmailResetStatus','Kiểm tra liên kết xác thực và hai mật khẩu (tối thiểu 8 ký tự).',true);
+ btn.disabled=true;managerAuthMessage('managerEmailResetStatus','Đang lưu…');
+ try{
+  const {data:{user},error:userError}=await sb.auth.getUser();
+  if(userError||user?.id!==managerRecoverySession.user.id)throw Error('Phiên xác thực đã hết hạn.');
+  if(user.app_metadata?.rns_must_change_password===true){
+   const {data,error}=await sb.functions.invoke('sagscxr-rns-password',{body:{action:'change',password,password_confirm:confirmation}});
+   if(error||data?.success!==true)throw Error('Chưa xác nhận đổi mật khẩu. Hãy thử liên kết mới hoặc liên hệ ADMIN.');
+  }else{const {error}=await sb.auth.updateUser({password});if(error)throw error;}
+  await sb.auth.signOut({scope:'local'});managerRecoverySession=null;me=null;showLoginScreen();E('password').value='';E('authErr').textContent='Đã lưu mật khẩu mới. Vui lòng đăng nhập lại.';
+ }catch(e){managerAuthMessage('managerEmailResetStatus','Chưa đặt được mật khẩu: '+e.message,true)}finally{btn.disabled=false;}
+}
+async function managerCancelEmailReset(){try{await sb.auth.signOut({scope:'local'})}catch{}managerRecoverySession=null;me=null;showLoginScreen();}
+function managerBindSelfService(){
+ E('managerOpenSignup').onclick=()=>{managerAuthPanel('managerSignup');E('managerSignupEmail').value=E('email').value;E('managerSignupStatus').textContent='';};
+ E('managerOpenRecovery').onclick=()=>{managerAuthPanel('managerRecover');E('managerRecoverEmail').value=E('email').value;E('managerRecoverStatus').textContent='';};
+ document.querySelectorAll('[data-manager-auth-back]').forEach(b=>b.onclick=()=>showLoginScreen());
+ E('managerSignup').onsubmit=managerSignup;E('managerRecover').onsubmit=managerRecover;E('managerEmailReset').onsubmit=managerFinishEmailReset;E('managerEmailResetCancel').onclick=managerCancelEmailReset;
+}
+managerBindSelfService();
 async function signIn(){
  const button=E('signin');if(button.disabled)return;
  E('authErr').textContent='';
@@ -396,12 +477,22 @@ window.SagsManagerRnsSession=async function(){
  return {access_token:data.session.access_token,userId:uid};
 };
 
-async function init(){if(!sb)return E('authErr').textContent='Cần có kết nối Internet.';const {data:{user}}=await sb.auth.getUser();me=user;if(!me){showLoginScreen();return}if(me.app_metadata?.rns_must_change_password===true){
+async function init(){if(!sb)return E('authErr').textContent='Cần có kết nối Internet.';
+ if(managerAuthRedirectError){showLoginScreen();E('authErr').textContent=managerAuthRedirectError;managerAuthRedirectError='';history.replaceState(null,'',location.pathname+location.search);return;}
+ if(managerRecoverySession?.user?.id){managerShowEmailReset(managerRecoverySession);return;}
+ if(managerInitialAuthType==='recovery'){
+  const {data}=await sb.auth.getSession();
+  if(managerRecoverySession?.user?.id){managerShowEmailReset(managerRecoverySession);return;}
+  // Do not allow an unhandled recovery callback to enter business pages.
+  if(data?.session?.access_token===managerInitialAuthHash.get('access_token')&&data.session.user?.id){managerShowEmailReset(data.session);return;}
+  showLoginScreen();E('authErr').textContent='Chưa xác thực được liên kết đặt lại mật khẩu. Vui lòng yêu cầu liên kết mới.';return;
+ }
+ const {data:{user}}=await sb.auth.getUser();me=user;if(!me){showLoginScreen();return}if(me.app_metadata?.rns_must_change_password===true){
    showManagerPasswordChange(me);
    return;
  }const {data:member,error}=await sb.from('ops_members').select('unit,display_name,active').eq('user_id',me.id).maybeSingle();if(error||!member?.active){
    const r=await sb.from('sags_docs_members').select('role,active,display_name').eq('user_id',me.id).maybeSingle();
-   if(r.error||r.data?.active!==true||!['viewer','editor','admin'].includes(r.data.role)){showLoginScreen();E('authErr').textContent='Tài khoản chưa được cấp quyền Manager hoặc READ & SIGN. Liên hệ ADMIN.';return;}
+   if(r.error||r.data?.active!==true||!['viewer','editor','admin'].includes(r.data.role)){showLoginScreen();E('authErr').textContent='Tài khoản chưa được cấp quyền nghiệp vụ hoặc đã bị thu hồi quyền. Liên hệ ADMIN.';return;}
    unit='RNS_ONLY';E('signout').classList.remove('hidden');E('sessionLabel').textContent=(r.data.display_name||me.email)+' – RNS '+r.data.role.toUpperCase();E('appVersion').textContent=DISPLAY_VERSION;E('appVersion').classList.remove('hidden');
    E('v300Root')?.remove();E('app').classList.remove('hidden');E('authpanel').classList.add('hidden');
    if(window.SagsWorkspaceV300?.mountRnsOnly()!==true){showLoginScreen();E('authErr').textContent='Không tải được READ & SIGN. Vui lòng tải lại trang.';return;}
@@ -731,7 +822,7 @@ const get=k=>+parts.find(x=>x.type===k).value;E('day').value=new Date(Date.UTC(g
 catch(e){E('day').value=new Date(Date.now()+86400000).toISOString().slice(0,10);}
 // Authentication starts only after all operational modules below have loaded.
 </script>
-<script src="./excel-import.js"></script><script src="./sags-schedule.js?v=3.28&r=3.62"></script><script src="./excel-ui.js"></script><script src="./v217-second-forecast.js?v=3.22"></script><script src="./v217-second-ui.js?v=3.16&r=3.48"></script><script src="./sags-auto.js?v=3.28&r=3.48"></script><script src="./v212-personnel.js?v=3.15"></script><script src="./v211-unit-input.js?v=2.25"></script><script src="./v211-report-insights.js?v=3.16"></script><script src="./v320-staff-roster.js?v=3.20&r=3.66"></script><script src="./v320-cargo-booking.js?v=3.20"></script><script src="./v319-report-editorial.js?v=3.22"></script><script src="./v321-executive-editorial.js?v=3.23"></script><script src="./v329-unit-report.js?v=3.29"></script><script src="./v219-ops-forecast.js?v=2.19.2"></script><script src="./v223-l2-brief.js?v=3.22"></script><script src="./v231-min-service.js?v=2.31"></script><script src="./v354-report-history.js?v=3.54&r=2"></script><script src="./v19-report.js?v=3.66"></script><script src="./v19-ui.js?v=2.20"></script><script src="./v21-shuttle-model.js?v=3.11&r=3.51"></script><script src="./v337-festive.js?v=3.39"></script><script src="./v349-shuttle-festive.js?v=3.56"></script><script src="./v21-shuttle-export.js?v=3.39&r=3.59"></script><script src="./v20-departments.js?v=2.25"></script><script src="./v24-shuttle-grid.js?v=3.59"></script><script src="./v27-report-alerts.js?v=2.11"></script><script src="./rns-admin.js?v=3.42"></script><script src="./office-export-v29.js?v=3.46"></script><script src="./radar-report-v28.js?v=2.20"></script><script src="./report-export-v29.js?v=3.47&r=3.54"></script><script src="./v219-peak-ui.js?v=2.19"></script><script src="./v219-contract-input.js?v=2.19"></script><script src="./v225-role-access.js?v=2.30"></script><script src="./v362-production.js?v=3.67"></script><script src="./v371-ereport-forms.js?v=3.71"></script><script src="./v371-ereport.js?v=3.74"></script><script src="./v300-workspace.js?v=3.76&compact=1&shift=120&r=20261210"></script><script>
+<script src="./excel-import.js"></script><script src="./sags-schedule.js?v=3.28&r=3.62"></script><script src="./excel-ui.js"></script><script src="./v217-second-forecast.js?v=3.22"></script><script src="./v217-second-ui.js?v=3.16&r=3.48"></script><script src="./sags-auto.js?v=3.28&r=3.48"></script><script src="./v212-personnel.js?v=3.15"></script><script src="./v211-unit-input.js?v=2.25"></script><script src="./v211-report-insights.js?v=3.16"></script><script src="./v320-staff-roster.js?v=3.20&r=3.66"></script><script src="./v320-cargo-booking.js?v=3.20"></script><script src="./v319-report-editorial.js?v=3.22"></script><script src="./v321-executive-editorial.js?v=3.23"></script><script src="./v329-unit-report.js?v=3.29"></script><script src="./v219-ops-forecast.js?v=2.19.2"></script><script src="./v223-l2-brief.js?v=3.22"></script><script src="./v231-min-service.js?v=2.31"></script><script src="./v354-report-history.js?v=3.54&r=2"></script><script src="./v19-report.js?v=3.66"></script><script src="./v19-ui.js?v=2.20"></script><script src="./v21-shuttle-model.js?v=3.11&r=3.51"></script><script src="./v337-festive.js?v=3.39"></script><script src="./v349-shuttle-festive.js?v=3.56"></script><script src="./v21-shuttle-export.js?v=3.39&r=3.59"></script><script src="./v20-departments.js?v=2.25"></script><script src="./v24-shuttle-grid.js?v=3.59"></script><script src="./v27-report-alerts.js?v=2.11"></script><script src="./rns-admin.js?v=3.42"></script><script src="./office-export-v29.js?v=3.46"></script><script src="./radar-report-v28.js?v=2.20"></script><script src="./report-export-v29.js?v=3.47&r=3.54"></script><script src="./v219-peak-ui.js?v=2.19"></script><script src="./v219-contract-input.js?v=2.19"></script><script src="./v225-role-access.js?v=2.30"></script><script src="./v362-production.js?v=3.67"></script><script src="./v371-ereport-forms.js?v=3.71"></script><script src="./v371-ereport.js?v=3.74"></script><script src="./v300-workspace.js?v=3.77&compact=1&shift=120&r=20261210"></script><script>
 async function startManager(){
  const button=E('signin');button.disabled=true;
  try{if(!sb){E('authErr').textContent='Đang khôi phục thư viện đăng nhập…';await ensureManagerClient();E('authErr').textContent='';}await init();}

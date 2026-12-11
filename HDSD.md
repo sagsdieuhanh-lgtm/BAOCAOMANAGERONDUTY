@@ -1,3 +1,9 @@
+## V3.77 – Tự đăng ký và khôi phục mật khẩu qua email
+
+Màn hình đăng nhập chung bổ sung ĐĂNG KÝ TÀI KHOẢN và QUÊN MẬT KHẨU. Người dùng nhập họ tên, email, mật khẩu cá nhân; đăng ký qua Supabase Auth, xác minh email nếu cấu hình yêu cầu, chờ ADMIN cấp quyền ops_members / sags_docs_members. Tự đăng ký không tạo quyền nghiệp vụ và không đặt cờ đổi mật khẩu tạm. Không dùng metadata tự nhập làm quyền. ADMIN tra danh sách tài khoản chung để duyệt/cấp quyền như trước.
+
+Quên mật khẩu: gửi yêu cầu resetPasswordForEmail, mở liên kết mới nhất từ email, đặt mật khẩu mới tại Manager bằng phiên PASSWORD_RECOVERY và đăng nhập lại. Không gửi mật khẩu qua email. Thông báo không tiết lộ email có tồn tại hay không; xác nhận tiếp nhận không phải xác nhận thư đến. Cấu hình cần kiểm tra tại Supabase Auth: bật Email signup, email confirmations, Redirect URLs có https://sagsdieuhanh-lgtm.github.io/MANAGERONDUTY-CXR/ và SMTP gửi tới email nhân viên. Chưa kiểm thử gửi thư thật. Không sửa quyền, dữ liệu nghiệp vụ hoặc cơ chế EREPORT offline. Cơ chế bắt buộc đổi mật khẩu tạm của tài khoản cũ do ADMIN cấp/reset chưa được thay đổi trong đợt này.
+
 ## V3.76 – RnS giao diện native, chỉ nghiệp vụ
 
 - RnS nằm trực tiếp trong vùng nội dung Manager, không còn iframe, header/banner, điều hướng ứng dụng riêng, trang quản lý tài khoản RnS hay đăng xuất riêng. Hai tab nghiệp vụ: TRA CỨU VĂN BẢN và READ & SIGN. Màu, card, nút và bố cục PC/điện thoại đồng bộ Manager. Tài khoản chỉ có RnS vào cùng đường dẫn và chỉ thấy nghiệp vụ RnS.
