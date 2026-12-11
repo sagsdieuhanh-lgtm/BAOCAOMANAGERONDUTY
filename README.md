@@ -1,3 +1,7 @@
+## V3.91
+
+- Quản trị tài khoản: XÓA TÀI KHOẢN ngay cửa sổ phân quyền, tách khỏi thu hồi quyền. Xóa Auth theo chế độ giữ UUID lịch sử, khóa quyền cả hai ứng dụng, loại tài khoản đã xóa khỏi danh sách. Bảo vệ ADMIN và xác nhận email. Sidebar bên trái và EREPORT giữ nguyên.
+
 ## V3.90
 
 - Nhập nhanh EREPORT theo nhóm nghiệp vụ bản cũ, đồng hồ giờ hiện tại, checklist và bảng nhập liên quan; giữ sidebar bên trái và tài nguyên offline.

@@ -243,13 +243,15 @@
      '<label for="sharedRnsRole">Quyền tra cứu</label><select id="sharedRnsRole"><option value="viewer">VIEWER</option><option value="editor">EDITOR</option></select>'+
      '<p class="sharedAccessNotice">Yêu cầu quyền ADMIN phù hợp. Không thể sửa hoặc xóa tài khoản ADMIN.</p>'+
      '<div class="sharedAccessActions"><button type="button" id="sharedAccessSave">LƯU PHÂN QUYỀN</button>'+
-     '<button type="button" id="sharedAccessRevoke">THU HỒI CẢ HAI QUYỀN</button></div>'+
+     '<button type="button" id="sharedAccessRevoke">THU HỒI CẢ HAI QUYỀN</button>'+
+     '<button type="button" id="sharedAccessDelete" class="rnsDeleteButton">XÓA TÀI KHOẢN</button></div>'+
      '<p id="sharedAccessFeedback" role="status" aria-live="polite"></p>'+
      '</div>';
    document.body.appendChild(wrapper);
    $('sharedAccessClose').onclick=closeSharedAccess;
    $('sharedAccessSave').onclick=saveSharedAccess;
    $('sharedAccessRevoke').onclick=()=>{if(!sharedTarget)return;$('sharedManagerCheck').checked=false;$('sharedRnsCheck').checked=false;saveSharedAccess();};
+   $('sharedAccessDelete').onclick=()=>{if(sharedTarget&&!sharedBusy&&!accountBusy)deleteSharedAccount(sharedTarget);};
    wrapper.onclick=e=>{if(e.target===wrapper&&!sharedBusy)closeSharedAccess();};
    ['sharedManagerCheck','sharedRnsCheck'].forEach(id=>$(id).onchange=updateAccessControls);
  }
@@ -258,7 +260,7 @@
    $('sharedRnsRole').disabled=!$('sharedRnsCheck').checked;
  }
  function closeSharedAccess(){
-   if(sharedBusy)return;
+   if(sharedBusy||accountBusy)return;
    sharedTarget=null;
    $('sharedAccessOverlay')?.classList.add('hidden');
  }
@@ -282,7 +284,7 @@
    const summary='BÁO CÁO KHAI THÁC: '+(managerActive?roles[managerUnit]||managerUnit:'KHÔNG CHO PHÉP')+
      '\\nRNS: '+(rnsActive?rnsRole.toUpperCase():'KHÔNG CHO PHÉP');
    if(!confirm('XÁC NHẬN PHÂN QUYỀN\\n\\n'+x.email+'\\n\\n'+summary+'\\n\\nKhông thay đổi mật khẩu hoặc tài khoản đăng nhập.'))return;
-   sharedBusy=true;$('sharedAccessSave').disabled=true;$('sharedAccessRevoke').disabled=true;
+   sharedBusy=true;$('sharedAccessSave').disabled=true;$('sharedAccessRevoke').disabled=true;$('sharedAccessDelete').disabled=true;
    $('sharedAccessFeedback').textContent='Đang ghi quyền trên Supabase...';
    try{
      const result=await invoke('set_app_access',{user_id:x.id,confirm:true,
@@ -291,34 +293,32 @@
      $('sharedAccessFeedback').textContent=result.message||'Đã cập nhật quyền hai ứng dụng.';
      mark('rnsSharedStatus','ĐÃ LƯU: '+x.email+' · Báo cáo '+(managerActive?'ĐƯỢC PHÉP':'KHÓA')+' · RNS '+(rnsActive?'ĐƯỢC PHÉP':'KHÓA'));
    }catch(e){$('sharedAccessFeedback').textContent='Không lưu được: '+e.message;}
-   finally{sharedBusy=false;$('sharedAccessSave').disabled=false;$('sharedAccessRevoke').disabled=false;}
+   finally{sharedBusy=false;$('sharedAccessSave').disabled=false;$('sharedAccessRevoke').disabled=false;$('sharedAccessDelete').disabled=false;}
  }
  async function deleteSharedAccount(id){
    const x=accounts.find(a=>a.id===id);
-   if(!x||x.radar_unit==='ADMIN'||x.rns_role==='admin'||accountBusy)return;
-   const typed=prompt('XÓA TÀI KHOẢN DÙNG CHUNG CẢ HAI DỰ ÁN\\n\\n'+x.email+
-     '\\n\\nNếu tài khoản có lịch sử TRA CỨU VĂN BẢN hoặc Báo cáo, hệ thống sẽ từ chối xóa để bảo toàn dữ liệu.\\n\\nNHẬP CHÍNH XÁC EMAIL TRÊN ĐỂ XÁC NHẬN:');
+   if(!x||x.radar_unit==='ADMIN'||x.rns_role==='admin'||accountBusy||sharedBusy)return;
+   const typed=prompt('XÓA TÀI KHOẢN ĐĂNG NHẬP CHUNG MANAGER + RNS\n\n'+x.email+
+     '\n\nGiữ nguyên báo cáo, văn bản và lịch sử. Tài khoản sẽ mất đăng nhập, không thể cấp quyền lại cho tài khoản đã xóa.\n\nNHẬP CHÍNH XÁC EMAIL TRÊN ĐỂ XÁC NHẬN:');
    if(typed===null)return;
    if(typed.trim().toLowerCase()!==x.email.toLowerCase())return alert('Email xác nhận không trùng. Chưa xóa tài khoản.');
-   if(!confirm('XÁC NHẬN LẦN CUỐI: XÓA VĨNH VIỄN '+x.email+
-     '?\\n\\nNếu thành công, tài khoản sẽ mất đăng nhập RNS và Báo cáo. KHÔNG THỂ HOÀN TÁC.'))return;
+   if(!confirm('XÁC NHẬN LẦN CUỐI: XÓA TÀI KHOẢN '+x.email+'?\n\nKhông thể hoàn tác đăng nhập cũ. Dữ liệu nghiệp vụ vẫn được giữ.'))return;
    accountBusy=true;
-   mark('rnsSharedStatus','Đang kiểm tra lịch sử trước khi xóa tài khoản...');
+   const modal=sharedTarget===id;
+   const setStatus=(m,bad=false)=>{mark('rnsSharedStatus',m,bad);if(modal)mark('sharedAccessFeedback',m,bad)};
+   const controls=['sharedAccessSave','sharedAccessRevoke','sharedAccessDelete','sharedAccessClose'].map($).filter(Boolean);
+   controls.forEach(b=>b.disabled=true);
+   setStatus('Đang xóa tài khoản đăng nhập...');
    try{
-     const result=await invoke('delete_account',{user_id:x.id,confirm:true,confirm_email:x.email});
+     const result=await invoke('delete_account',{user_id:x.id,confirm:true,confirm_email:typed.trim().toLowerCase()});
+     if(result.deleted!==true)throw Error('Máy chủ chưa xác nhận xóa.');
+     accounts=accounts.filter(a=>a.id!==x.id);if(picked===x.id)deselect();filter();
+     if(modal){sharedTarget=null;$('sharedAccessOverlay')?.classList.add('hidden')}
      await loadShared();
+     if(typeof loadAssignedMembers==='function')await loadAssignedMembers();
      mark('rnsSharedStatus',result.message||'Đã xóa tài khoản '+x.email);
-   }catch(e){
-     mark('rnsSharedStatus','KHÔNG XÓA: '+e.message,true);
-     if(/tham chiếu nghiệp vụ|không thể xóa vĩnh viễn/i.test(e.message)&&confirm(
-       'Tài khoản có dữ liệu lịch sử cần giữ lại. THU HỒI QUYỀN vào cả RNS và Báo cáo thay vì xóa?')){
-       try{
-         await invoke('set_app_access',{user_id:x.id,confirm:true,manager_active:false,
-           manager_unit:x.radar_unit||'VIEWER',rns_active:false,rns_role:x.rns_role||'viewer'});
-         await loadShared();mark('rnsSharedStatus','Đã thu hồi quyền cả hai ứng dụng của '+x.email+'; vẫn giữ hồ sơ và lịch sử.');
-       }catch(err){mark('rnsSharedStatus','Không thu hồi được: '+err.message,true);}
-     }
-   }finally{accountBusy=false;}
+   }catch(e){setStatus('CHƯA XÓA: '+e.message,true)}
+   finally{accountBusy=false;controls.forEach(b=>b.disabled=false);}
  }
  function accountStatus(x){
    if(!x.email_confirmed)return 'verify';
@@ -376,7 +376,7 @@
    const filters=document.createElement('div');filters.className='manager-admin-filters';filters.innerHTML='<label>Trạng thái<select id="managerAdminScope"><option value="all">TẤT CẢ</option><option value="active">ĐANG CẤP QUYỀN</option><option value="pending">CHỜ CẤP QUYỀN</option><option value="verify">CHỜ XÁC MINH</option><option value="locked">ĐÃ THU HỒI</option></select></label><label>Phòng / vai trò Manager<select id="managerAdminDept"><option value="all">TẤT CẢ</option>'+Object.entries(roles).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join('')+'</select></label><button id="managerAdminExport" type="button">XUẤT DANH SÁCH CSV / EXCEL</button>';
    shared.querySelector('#rnsSharedStatus').before(filters);$('managerAdminScope').onchange=filter;$('managerAdminDept').onchange=filter;$('managerAdminExport').onclick=exportAccounts;
    const audit=document.createElement('section');audit.className='panel';audit.dataset.adminSection='audit';audit.innerHTML='<h2>NHẬT KÝ QUẢN TRỊ</h2><p class="small muted">Tối đa 200 sự kiện gần nhất đã được lưu. Không ghi mật khẩu; lịch sử trước khi có chức năng ghi nhật ký có thể không đầy đủ.</p><button type="button" id="managerAdminAuditReload">↻ LÀM MỚI</button><div id="managerAdminAuditList"></div>';node.append(audit);$('managerAdminAuditReload').onclick=loadAudit;
-   const sys=document.createElement('section');sys.className='panel';sys.dataset.adminSection='system';sys.innerHTML='<h2>CẤU HÌNH & TRẠNG THÁI HỆ THỐNG</h2><p id="managerAdminHealth" role="status">API quản trị: chưa xác nhận</p><p>Phiên bản nội bộ: V3.83</p><button type="button" id="managerAdminCheck">KIỂM TRA KẾT NỐI</button> <button type="button" data-v300-route="norms">MỞ CẤU HÌNH ĐỊNH MỨC</button><h3>Quyền nghiệp vụ đang áp dụng</h3><div class="tablewrap"><table class="rnsSharedTable"><thead><tr><th>Nhóm</th><th>Quyền hiện tại</th></tr></thead><tbody><tr><td>ADMIN</td><td>Quản trị tài khoản, báo cáo.</td></tr><tr><td>ĐH</td><td>Báo cáo, Viber, báo cáo nhanh, EREPORT, xe giao ca.</td></tr><tr><td>Phòng ban / VIEWER</td><td>Quyền nghiệp vụ theo vai trò hiện hành.</td></tr><tr><td>Tra cứu văn bản</td><td>VIEWER / EDITOR / ADMIN</td></tr></tbody></table></div><p class="small muted">EREPORT lưu cục bộ. Không thể xem hoặc sao lưu dữ liệu EREPORT của máy khác từ ADMIN. Cấu hình quyền từng module độc lập, cảnh báo động và sao lưu/khôi phục toàn hệ thống chưa được triển khai.</p>';node.append(sys);$('managerAdminCheck').onclick=loadShared;
+   const sys=document.createElement('section');sys.className='panel';sys.dataset.adminSection='system';sys.innerHTML='<h2>CẤU HÌNH & TRẠNG THÁI HỆ THỐNG</h2><p id="managerAdminHealth" role="status">API quản trị: chưa xác nhận</p><p>Phiên bản nội bộ: V3.91</p><button type="button" id="managerAdminCheck">KIỂM TRA KẾT NỐI</button> <button type="button" data-v300-route="norms">MỞ CẤU HÌNH ĐỊNH MỨC</button><h3>Quyền nghiệp vụ đang áp dụng</h3><div class="tablewrap"><table class="rnsSharedTable"><thead><tr><th>Nhóm</th><th>Quyền hiện tại</th></tr></thead><tbody><tr><td>ADMIN</td><td>Quản trị tài khoản, báo cáo.</td></tr><tr><td>ĐH</td><td>Báo cáo, Viber, báo cáo nhanh, EREPORT, xe giao ca.</td></tr><tr><td>Phòng ban / VIEWER</td><td>Quyền nghiệp vụ theo vai trò hiện hành.</td></tr><tr><td>Tra cứu văn bản</td><td>VIEWER / EDITOR / ADMIN</td></tr></tbody></table></div><p class="small muted">EREPORT lưu cục bộ. Không thể xem hoặc sao lưu dữ liệu EREPORT của máy khác từ ADMIN. Cấu hình quyền từng module độc lập, cảnh báo động và sao lưu/khôi phục toàn hệ thống chưa được triển khai.</p>';node.append(sys);$('managerAdminCheck').onclick=loadShared;
    nav.onclick=e=>{const tab=e.target.closest('[data-admin-tab]');if(tab){showAdminTab(tab.dataset.adminTab);return}const count=e.target.closest('[data-admin-count]');if(count){showAdminTab('accounts');$('managerAdminScope').value=count.dataset.adminCount==='total'?'all':count.dataset.adminCount;filter();}};
    drawOverview();showAdminTab(adminTab);
  }

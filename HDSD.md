@@ -1,3 +1,8 @@
+# V3.91 — Xóa tài khoản
+
+- ADMIN của cả Manager và RNS chọn tài khoản thường → PHÂN QUYỀN → XÓA TÀI KHOẢN (hoặc nút trong danh sách). Nhập đúng email, xác nhận lần cuối. Xóa đăng nhập bằng Supabase Auth soft delete (không thể khôi phục thông tin đăng nhập cũ); giữ UUID phục vụ lịch sử, khóa cả hai quyền. Không xóa báo cáo, văn bản, nhật ký hoặc dữ liệu EREPORT trên thiết bị. Không xóa ADMIN hoặc chính mình. THU HỒI QUYỀN vẫn là chức năng riêng để cấp lại sau.
+- Nếu máy chủ báo chưa xóa, tải lại kiểm tra; quyền có thể đã bị thu hồi trước khi lỗi. Không tự xóa dữ liệu nghiệp vụ.
+
 # V3.90 — Nhập nhanh theo nghiệp vụ
 
 - 42.1/42.3: nhóm mốc giờ ĐẾN / ĐI / KHÁC, hành khách, booking, boarding từng lần và PCS/KG, special info, delay, offload. 55.1: nhóm hàng, thiết bị, các mốc Planned/Actual. 54/94: checklist theo công đoạn, TVJ theo vùng bản gốc, BBBT theo nội dung biên bản.
