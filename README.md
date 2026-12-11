@@ -1,3 +1,7 @@
+## V3.99
+
+- Nút BBBT trực tiếp trên thanh thao tác, quay lại biểu mẫu trước và giữ bản nháp. BBBT tự lấy chuyến đến/đi, seri cục bộ theo ngày, tài khoản, mã thiết bị ngẫu nhiên 48-bit và số thứ tự cấp bằng giao dịch IndexedDB. Tạo chuyến phát sinh offline, không đổi lịch bay chung. Chuẩn hóa nguồn mã tại Manager, thêm 2 Edge Functions còn thiếu từ bản đang chạy; không thay đổi backend. Xem docs/REPOSITORY-MANAGEMENT.md.
+
 ## V3.98
 
 - Sửa nền ô tích trên giấy EREPORT khi chạy trong Manager: loại bỏ ô giấy khỏi CSS nút đang chọn toàn hệ thống; ưu tiên nền trong suốt, dấu ✓ đậm, giữ màu xanh và bitmap PDF. Không thay đổi nền đen có sẵn của biểu mẫu.

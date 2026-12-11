@@ -1,3 +1,8 @@
+# V3.99
+
+- Chạm BBBT trong biểu mẫu, nhập nhanh rồi Xong; nút VỀ MẪU quay lại đúng bản đang làm. Seri tự cấp khi tạo mới; hồ sơ cũ chưa có seri có thể bấm CẤP SERI BBBT (không sửa revision đã lưu). Seri hiển thị trên mẫu, PDF, lịch sử, JSON. Mã thiết bị 12 ký tự hex để giảm nguy cơ trùng giữa thiết bị; không phải dãy số liên tục toàn đơn vị.
+- TẠO CHUYẾN THỦ CÔNG: nhập ít nhất một số hiệu, các trường còn lại tùy thực tế, chọn mẫu; lưu cùng hồ sơ local, không đẩy Supabase. Nếu dữ liệu thiết bị bị xóa, phục hồi bằng JSON đã sao lưu.
+
 # V3.98 — Dấu tích trên giấy
 
 - Chạm trực tiếp ô tích chỉ hiện dấu ✓ đậm, nền giấy giữ nguyên. Sửa CSS xung đột ở giao diện Manager trực tuyến, đồng thời giữ chế độ offline. Không xóa vùng đen in sẵn trên biểu mẫu.

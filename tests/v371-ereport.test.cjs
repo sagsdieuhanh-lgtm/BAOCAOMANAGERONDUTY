@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const sandbox={window:{}};vm.runInNewContext(fs.readFileSync('v371-ereport-forms.js','utf8'),sandbox);
 const forms=sandbox.window.SagsEreportFormsV371;assert.equal(forms.length,7);assert.deepEqual(Array.from(forms,f=>f.id).sort(),['bbbt','fsags421','fsags423','fsags54','fsags551','fsags94','tvj_gof_035']);
-const expected={fsags421:163,fsags423:206,fsags551:162,fsags54:44,bbbt:59,fsags94:28,tvj_gof_035:132};
+const expected={fsags421:163,fsags423:206,fsags551:162,fsags54:44,bbbt:60,fsags94:28,tvj_gof_035:132};
 for(const f of forms){assert.equal(f.fields.length,expected[f.id]);assert.equal(new Set(f.fields.map(x=>x.key)).size,f.fields.length);for(const p of f.pages){const b=fs.readFileSync(p.image);assert.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a')}}
 const ws=fs.readFileSync('v300-workspace.js','utf8'),html=fs.readFileSync('index.html','utf8'),js=fs.readFileSync('v371-ereport.js','utf8');assert.match(ws,/if\(k==='ereport'\)return !!user\(\)&&\['DH','ADMIN'\]/);assert.match(html,/v371-ereport-forms\.js/);assert.match(js,/ops_manager_archive_now/);assert.match(js,/validArchive/);assert.match(js,/status:options\.complete\|\|completedAt\?'COMPLETED':'DRAFT'/);assert.match(js,/showDirectoryPicker/);console.log('PASS 7 original form registries and images; Manager preview wiring');
 
@@ -12,7 +12,7 @@ assert.doesNotMatch(saveBody,/\.db\.|ops_ereport_revisions/);assert.doesNotMatch
 assert.match(js,/ops_flights/);assert.match(js,/localKey\('flights',c\.userId,d\)/);
 assert.match(js,/if\(standalone\)return loadCachedFlights/);
 assert.match(js,/ops_daily_archive/);assert.match(js,/ops_archive_settings/);
-assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v398/);
+assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v399/);
 console.log('PASS E-REPORT local revisions / flight cache and independent Manager archive');
 
 assert.ok(ws.includes("./rns/native.js?v=3.79"));assert.match(ws,/from\('sags_docs_members'\)\.select\('role,active'\)/);assert.match(ws,/data\?\.active!==true/);assert.match(html,/SagsManagerRnsSession/);assert.ok(!fs.existsSync('rns/readsign.js'));console.log('PASS integrated READ & SIGN and independent RNS membership');
@@ -40,3 +40,7 @@ assert.match(js,/function renderBbbtQuick/);assert.match(js,/function openMiniCa
 
 assert.equal(forms.find(f=>f.id==='bbbt').pages.length,2);assert.equal(forms.find(f=>f.id==='bbbt').fields.filter(d=>d.type==='photo').length,12);assert.match(js,/function visiblePages/);assert.match(js,/function photoValue/);
 assert.ok(html.includes('button[aria-pressed=true]:not(.er371-cell):not(.er397-chip)'));assert.ok(!html.includes('#v300Root .er371 button[aria-pressed=true],'));console.log('PASS paper checkboxes excluded from Manager global selected-button styles');
+
+assert.match(js,/function toggleBbbt/);assert.match(js,/function allocateBbbtSerial/);assert.match(js,/function createManualFlight/);assert.match(js,/bbbtFlight:\[\.\.\.new Set/);assert.equal(forms.find(f=>f.id==='bbbt').fields.filter(d=>d.key==='bbbtSerial').length,1);
+
+for(const slug of ['sagscxr-rns-manage','sagscxr-rns-password','sagscxr-rns-attachments','sagscxr-rns-readsign','sagscxr-rns-sync','sagscxr-radar-register','sags-shuttle-zalo'])assert.ok(fs.existsSync('supabase/functions/'+slug+'/index.ts'));for(const slug of ['sagscxr-radar-register','sagscxr-rns-attachments','sagscxr-rns-readsign','sagscxr-rns-sync'])assert.equal(fs.readFileSync('server/'+slug+'.ts','utf8'),fs.readFileSync('supabase/functions/'+slug+'/index.ts','utf8'));console.log('PASS unified backend inventory and compatible mirrors');

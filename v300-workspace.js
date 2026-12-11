@@ -1142,5 +1142,5 @@
  root.SagsWorkspaceV300={mount,refresh,go,forecast,highlights,_test:{zone,clock,canOpen}};
  root.SagsWorkspaceV300.mountRnsOnly=mountRnsOnly;
  root.SagsWorkspaceV300.quickContext=quickContext;
- root.SagsWorkspaceV300.ereportContext=()=>canOpen('ereport')&&db()?{db:db(),userId:user().id,role:role(),selectedDay:date(),loadedFlights:stateDay===date()&&Array.isArray(state?.flights)?state.flights:null,beginWrite:()=>typeof managerBeginWrite==='function'?managerBeginWrite():()=>{}}:null;
+ root.SagsWorkspaceV300.ereportContext=()=>canOpen('ereport')&&db()?{db:db(),userId:user().id,accountCode:String(user().user_metadata?.username||user().user_metadata?.employee_code||user().email?.split('@')[0]||''),role:role(),selectedDay:date(),loadedFlights:stateDay===date()&&Array.isArray(state?.flights)?state.flights:null,beginWrite:()=>typeof managerBeginWrite==='function'?managerBeginWrite():()=>{}}:null;
 })(window);
