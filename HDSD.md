@@ -1,3 +1,7 @@
+# V3.97
+
+- BBBT → NHẬP NHANH: một bảng gồm thông tin người liên quan, chi tiết bất thường và 5 nhóm checkbox. Tích/bỏ tích trực tiếp; không mặc định ghi nhận bất thường. Chữ ký và trường phụ mở ở mục thông tin khác. Máy tính bỏ túi dùng nút ▦, kéo thanh trên để dời vị trí; không tự điền kết quả. Chạm dấu tích trên giấy chỉ hiện ✓ đậm, không tô nền đen.
+
 # V3.96 — PDF theo bản hiển thị
 
 - Viber: CHT +/− = số chuyến charter đi của ngày dự kiến trừ ngày liền trước, tách QN/QT, dùng ký hiệu ##/cờ charter nguồn. Không suy đoán charter với mã hãng chưa phân loại; thiếu thông tin để đếm thì hiển thị —.
@@ -601,3 +605,5 @@ Menu bên trái chỉ còn 4 nhóm nghiệp vụ chính theo quyền: Báo cáo 
 - CHT QN nếu DEST chuyến đi (hoặc ORIG chuyến đến) thuộc danh mục sân bay Việt Nam: HAN SGN HPH CXR VDO DLI DIN BMV THD PXU VII TBB VDH UIH HUI VCA DAD PQC VCL VKG VCS CAH LTH SQH VTG PHA. DEST ngoài danh mục, mã hợp lệ về hình thức, phân loại QT. Thiếu chặng hoặc cờ charter chưa xác nhận thì không tự đoán. TQO là Mexico.
 
 - Cơ chế PDF dùng chung bitmap với màn hình: trang hiển thị và ảnh trang PDF cùng nguồn. Dữ liệu nhập/tích/ký được cập nhật vào ảnh; lớp ô tương tác vẫn chạm được và không xuất vào PDF. Chờ dựng đủ trang mới xuất; không tự dùng bố cục khác nếu lỗi.
+
+- BBBT: Thêm ảnh minh chứng (tối đa 12), tự thu nhỏ và lưu local. Nếu có ảnh thì PDF thêm trang ảnh đúng layout hiển thị; nếu không có thì giữ một trang gốc. Xóa ảnh chỉ tác động bản đang sửa, không xóa bản lịch sử.
