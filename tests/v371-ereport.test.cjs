@@ -12,7 +12,7 @@ assert.doesNotMatch(saveBody,/\.db\.|ops_ereport_revisions/);assert.doesNotMatch
 assert.match(js,/ops_flights/);assert.match(js,/localKey\('flights',c\.userId,d\)/);
 assert.match(js,/if\(standalone\)return loadCachedFlights/);
 assert.match(js,/ops_daily_archive/);assert.match(js,/ops_archive_settings/);
-assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v399/);
+assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v400/);
 console.log('PASS E-REPORT local revisions / flight cache and independent Manager archive');
 
 assert.ok(ws.includes("./rns/native.js?v=3.79"));assert.match(ws,/from\('sags_docs_members'\)\.select\('role,active'\)/);assert.match(ws,/data\?\.active!==true/);assert.match(html,/SagsManagerRnsSession/);assert.ok(!fs.existsSync('rns/readsign.js'));console.log('PASS integrated READ & SIGN and independent RNS membership');
@@ -44,3 +44,5 @@ assert.ok(html.includes('button[aria-pressed=true]:not(.er371-cell):not(.er397-c
 assert.match(js,/function toggleBbbt/);assert.match(js,/function allocateBbbtSerial/);assert.match(js,/function createManualFlight/);assert.match(js,/bbbtFlight:\[\.\.\.new Set/);assert.equal(forms.find(f=>f.id==='bbbt').fields.filter(d=>d.key==='bbbtSerial').length,1);
 
 for(const slug of ['sagscxr-rns-manage','sagscxr-rns-password','sagscxr-rns-attachments','sagscxr-rns-readsign','sagscxr-rns-sync','sagscxr-radar-register','sags-shuttle-zalo'])assert.ok(fs.existsSync('supabase/functions/'+slug+'/index.ts'));for(const slug of ['sagscxr-radar-register','sagscxr-rns-attachments','sagscxr-rns-readsign','sagscxr-rns-sync'])assert.equal(fs.readFileSync('server/'+slug+'.ts','utf8'),fs.readFileSync('supabase/functions/'+slug+'/index.ts','utf8'));console.log('PASS unified backend inventory and compatible mirrors');
+
+assert.equal((js.match(/button\('⚡ NHẬP NHANH'/g)||[]).length,1);assert.doesNotMatch(js,/button\('(?:NHẬP SỐ LIỆU|⚡ NHẬP NHANH MẪU ĐÃ CHỌN|⚡ NHẬP NHANH NGHIỆP VỤ)'/);assert.match(js,/jump\.hidden=false;columnHead\.hidden=!timeMode/);console.log('PASS one quick entry, shared group selector, full field coverage');

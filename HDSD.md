@@ -1,3 +1,7 @@
+# V4.0 — Nhập nhanh tập trung
+
+- Chọn chuyến hoặc TẠO CHUYẾN THỦ CÔNG, mở mẫu. Bấm duy nhất nút NHẬP NHANH trên thanh thao tác. Với 42.1/42.3, mặc định mở mốc giờ; dùng Chọn nhóm nghiệp vụ ngay phía trên để đổi qua thông tin chuyến, số liệu khách/hành lý, các nhóm kiểm tra, chữ ký hoặc trở lại mốc giờ. Không cần đóng bảng. Các nhóm lưu tự động trên máy; nếu giờ sai định dạng phải sửa trước khi đổi nhóm. BBBT vẫn nhập nhanh theo một bảng riêng. Nút BBBT, máy tính và PDF giữ nguyên.
+
 # V3.99
 
 - Chạm BBBT trong biểu mẫu, nhập nhanh rồi Xong; nút VỀ MẪU quay lại đúng bản đang làm. Seri tự cấp khi tạo mới; hồ sơ cũ chưa có seri có thể bấm CẤP SERI BBBT (không sửa revision đã lưu). Seri hiển thị trên mẫu, PDF, lịch sử, JSON. Mã tài khoản có hậu tố định danh rút gọn để tránh trùng username; mã thiết bị 12 ký tự hex để giảm nguy cơ trùng giữa thiết bị; không phải dãy số liên tục toàn đơn vị.

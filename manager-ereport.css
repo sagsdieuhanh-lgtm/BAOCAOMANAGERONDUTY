@@ -184,3 +184,13 @@
 
 /* V3.99 ramp-friendly navigation and manual flight entry */
 @media screen{.er399-field-tools .er399-bbbt-direct{background:#a42b32!important;color:#fff!important;min-height:44px!important;font-weight:800!important;order:-2}.er399-field-tools .er386-primary{order:-3}.er399-manual-btn{min-height:44px!important;font-weight:800!important}.er399-manual{width:min(96vw,560px);max-height:88dvh;overflow:auto}.er399-manual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.er399-manual-grid label{min-width:0}.er399-manual-grid input{width:100%;box-sizing:border-box;font-size:16px}.er399-serial{font-size:12px!important;color:#1764b6!important;overflow-wrap:anywhere}.er399-flight-no{word-break:break-all!important;overflow-wrap:anywhere!important}.er399-serial-paper{font-weight:700!important}}
+
+/* V4.0: one quick-entry button per form, all groups accessible in one sheet. */
+@media screen{
+.er392-head .er400-group-select{display:block!important;font-size:12px!important;font-weight:700!important;color:#15324b!important;margin:4px 0 5px!important}
+.er392-head .er400-group-select[hidden]{display:none!important}
+.er392-head .er400-group-select .er390-jump{display:block;width:100%;min-height:44px!important;box-sizing:border-box;font-size:16px!important;font-weight:700!important;margin:3px 0 0!important;border:1px solid #a9c2d1!important;border-radius:9px!important}
+.er393-timeline-mode .er392-head{padding-top:12px!important}.er393-timeline-mode .er392-handle{margin-bottom:8px!important}
+.er386-flight-block .er399-manual-btn{width:100%;min-height:44px!important}
+@media(max-width:650px){.er389-toolbar.er399-field-tools{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px!important;align-items:stretch!important}.er399-field-tools>button{grid-column:span 3;min-width:0!important;min-height:44px!important;padding:4px!important;white-space:normal!important;font-size:12px!important;line-height:1.15!important}.er399-field-tools>.er386-primary{grid-column:span 6;font-size:14px!important}.er399-field-tools>.er399-bbbt-direct{grid-column:span 4;font-size:14px!important}.er399-field-tools>.er397-calc-button{grid-column:span 2;font-size:21px!important;min-width:0!important}.er399-field-tools:not(:has(.er399-bbbt-direct))>.er386-primary{grid-column:span 10}}
+}
