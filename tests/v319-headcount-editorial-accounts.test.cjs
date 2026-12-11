@@ -75,7 +75,7 @@ assert.ok(admin.includes("invoke('update'")&&admin.includes("invoke('reset_passw
 assert.ok(admin.includes("closeReset();")&&admin.includes("selected")===false || admin.includes("picked=x.id"));
 assert.ok(edge.includes('membership?.unit!=="ADMIN"')&&edge.includes('existing?.unit==="ADMIN"'));
 assert.ok(edge.includes('targetId===requester.id'));
-assert.ok(edge.includes('rns_must_change_password:true')&&edge.includes('getRandomValues'));
+assert.ok(edge.includes('rns_must_change_password:false')&&edge.includes('getRandomValues'));
 assert.ok(edge.includes('const password = "123456";'),'Reset uses the requested temporary password');
 assert.ok(edge.includes('EMAIL_CONFIRMATION_MISMATCH')&&edge.includes('BOTH_ADMIN_ROLES_REQUIRED'));
 assert.ok(!admin.includes('resetPasswordForEmail('),'Reset is not gated by RNS activation');

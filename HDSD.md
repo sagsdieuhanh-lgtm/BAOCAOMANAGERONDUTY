@@ -1,3 +1,10 @@
+## V3.78 – Quản trị tập trung và sửa CORS RnS
+
+- Quản trị hệ thống là menu chính chỉ ADMIN thấy. Tài khoản và phân quyền: thống kê tổng, đang cấp quyền, chờ ADMIN, chờ xác minh, đã thu hồi; tìm/lọc theo phòng và trạng thái; tạo hoặc cấp quyền hai hệ thống độc lập; xuất CSV mở bằng Excel không chứa mật khẩu; hiển thị lần đăng nhập gần nhất khi nguồn có dữ liệu. ADMIN được bảo vệ; xóa kiểm tra tham chiếu nghiệp vụ; thu hồi quyền là phương án giữ lịch sử. Quyền cấp RnS vẫn yêu cầu dual ADMIN theo máy chủ.
+- Nhật ký đọc tối đa 200 sự kiện thực tế từ sags_rns_credential_events, thêm ghi nhật ký cập nhật hồ sơ/cấp hoặc thu hồi quyền. Không suy diễn lịch sử cũ. Tab cấu hình/hệ thống kiểm tra API tài khoản và mở cấu hình định mức hiện có. Chưa bổ sung CRUD cấu hình module/ngưỡng động, sao lưu/khôi phục tập trung, ma trận quyền độc lập từng module; không tạo nút giả có vẻ lưu quyền.
+- Sửa Edge Function RnS readsign, attachments, sync, radar-register: allowlist hai origin GitHub Pages chính thức, giữ nguyên JWT/kiểm tra membership. Nguồn backend tại server/; không đổi bảng nghiệp vụ. API radar-register phiên bản 9 hỗ trợ nhật ký và danh sách trạng thái, không đặt cờ đổi mật khẩu bắt buộc khi tạo/reset qua Manager. UI reset chấp nhận must_change_password=false. Cơ chế đổi mật khẩu cũ vẫn giữ nếu tài khoản đã có cờ trước đây; API password/RNS cũ chưa đồng bộ vì bước cập nhật bị chặn. Không tự reset tài khoản hiện hữu.
+- Tự đăng ký và khôi phục qua email ở màn hình chung; cấu hình SMTP, redirect URLs và thư nhận thực tế chưa được xác minh. Dữ liệu EREPORT vẫn local, không chuyển lên Supabase.
+
 ## V3.77 – Tự đăng ký và khôi phục mật khẩu qua email
 
 Màn hình đăng nhập chung bổ sung ĐĂNG KÝ TÀI KHOẢN và QUÊN MẬT KHẨU. Người dùng nhập họ tên, email, mật khẩu cá nhân; đăng ký qua Supabase Auth, xác minh email nếu cấu hình yêu cầu, chờ ADMIN cấp quyền ops_members / sags_docs_members. Tự đăng ký không tạo quyền nghiệp vụ và không đặt cờ đổi mật khẩu tạm. Không dùng metadata tự nhập làm quyền. ADMIN tra danh sách tài khoản chung để duyệt/cấp quyền như trước.

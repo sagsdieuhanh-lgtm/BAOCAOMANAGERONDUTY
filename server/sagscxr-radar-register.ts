@@ -21,7 +21,24 @@ const ROLES=new Set(["DH","KTS","PVHK","KHO","QA","IT","VIEWER"]);
 const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-Deno.serve(async(req:Request)=>{
+
+function withManagerCors(handler:(req:Request)=>Response|Promise<Response>){
+ const origins=new Set(["https://sagsdieuhanh-gif.github.io","https://sagsdieuhanh-lgtm.github.io"]);
+ return async(req:Request)=>{
+  const origin=req.headers.get("Origin");
+  if(origin&&!origins.has(origin))return new Response("Origin not allowed",{status:403,headers:{"Vary":"Origin"}});
+  const response=await handler(req);
+  const headers=new Headers(response.headers);
+  if(origin&&origins.has(origin))headers.set("Access-Control-Allow-Origin",origin);
+  headers.set("Vary","Origin");
+  const allowed=new Set((headers.get("Access-Control-Allow-Headers")||"authorization,apikey,content-type").split(",").map(s=>s.trim().toLowerCase()));
+  for(const h of ["x-client-info","x-supabase-api-version"])allowed.add(h);
+  headers.set("Access-Control-Allow-Headers",Array.from(allowed).join(","));
+  return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
+ };
+}
+
+Deno.serve(withManagerCors(async(req:Request)=>{
   if(req.method==="OPTIONS")return new Response(null,{status:204,headers:HEADERS});
   if(req.method!=="POST")return fail("METHOD_NOT_ALLOWED",405);
   if(!URL||!SECRET)return fail("BACKEND_NOT_CONFIGURED",503);
@@ -47,9 +64,14 @@ Deno.serve(async(req:Request)=>{
       return fail("RADAR_ADMIN_ONLY",403);
 
     const body=await req.json().catch(()=>null);
-    if(!body||!["invite","list","create","update","reset_password","set_app_access","delete_account"].includes(body.action))return fail("INVALID_ACTION",400);
+    if(!body||!["invite","list","audit","create","update","reset_password","set_app_access","delete_account"].includes(body.action))return fail("INVALID_ACTION",400);
+    if(body.action==="audit"){
+      const {data,error}=await admin.from("sags_rns_credential_events").select("id,target_user_id,admin_user_id,created_at,event_type").order("created_at",{ascending:false}).limit(200);
+      if(error)return fail("AUDIT_READ_FAILED",500);
+      return reply({success:true,events:data||[]});
+    }
     if(body.action==="list"){
-      const authUsers: Array<{id:string;email?:string;created_at?:string;email_confirmed_at?:string|null}>=[];
+      const authUsers: Array<{id:string;email?:string;created_at?:string;email_confirmed_at?:string|null;last_sign_in_at?:string|null;user_metadata?:Record<string,unknown>}>=[];
       for(let page=1;page<=5;page++){
         const {data,error}=await admin.auth.admin.listUsers({page,perPage:100});
         if(error)return fail("LIST_AUTH_FAILED",500,"Không tải được danh sách tài khoản dùng chung.");
@@ -67,8 +89,8 @@ Deno.serve(async(req:Request)=>{
       const users=authUsers.map(u=>{
         const radar=radarMap.get(u.id),rns=rnsMap.get(u.id);
         return {id:u.id,email:u.email||"",created_at:u.created_at||null,
-          email_confirmed:!!u.email_confirmed_at,
-          display_name:radar?.display_name||rns?.display_name||"",
+          email_confirmed:!!u.email_confirmed_at,last_sign_in_at:u.last_sign_in_at||null,
+          display_name:radar?.display_name||rns?.display_name||String(u.user_metadata?.display_name||"").slice(0,120),
           radar_unit:radar?.unit||null,
           radar_active:radar?.active===true,
           rns_role:rns?.role||null,rns_active:rns?.active===true};
@@ -153,6 +175,8 @@ Deno.serve(async(req:Request)=>{
         if(error)return fail("RNS_ACCESS_SAVE_FAILED",500,
           "Quyền Báo cáo có thể đã được cập nhật; quyền RNS chưa lưu. Tải lại trước khi thao tác tiếp.");
       }
+      const {error:auditAccess}=await admin.from("sags_rns_credential_events").insert({target_user_id:targetId,admin_user_id:requester.id,event_type:managerActive||rnsActive?"admin_change_access":"admin_revoke_access"});
+      if(auditAccess)console.error("Access audit unavailable",auditAccess.code);
       console.info("Independent app access changed",requester.id,targetId,
         {manager_active:managerActive,rns_active:rnsActive});
       return reply({success:true,user_id:targetId,
@@ -202,6 +226,8 @@ Deno.serve(async(req:Request)=>{
         });
         if(authUpdate)return fail("AUTH_PROFILE_UPDATE_FAILED",500,
           "Đã cập nhật hồ sơ Manager nhưng thông tin Auth chưa đồng bộ; kiểm tra lại danh sách.");
+        const {error:auditProfile}=await admin.from("sags_rns_credential_events").insert({target_user_id:targetId,admin_user_id:requester.id,event_type:"admin_update_profile"});
+        if(auditProfile)console.error("Profile audit unavailable",auditProfile.code);
         return reply({success:true,user_id:targetId,email:newEmail,
           display_name:newName,manager_unit:newUnit,manager_active:body.active,
           message:"Thông tin và quyền Manager đã được cập nhật; quyền RNS không thay đổi."});
@@ -220,7 +246,7 @@ Deno.serve(async(req:Request)=>{
       const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(password));
       const hash=Array.from(new Uint8Array(digest),v=>v.toString(16).padStart(2,"0")).join("");
       const metadata={...(target.user.app_metadata||{}),
-        rns_must_change_password:true,rns_temp_password_sha256:hash};
+        rns_must_change_password:false,rns_temp_password_sha256:null};
       const {error:resetErr}=await admin.auth.admin.updateUserById(targetId,{
         password,app_metadata:metadata
       });
@@ -231,8 +257,8 @@ Deno.serve(async(req:Request)=>{
       });
       if(auditErr)console.error("Manager credential audit:",auditErr.code);
       return reply({success:true,user_id:targetId,email:target.user.email,
-        temporary_password:password,must_change_password:true,
-        message:"Đã reset về 123456; phải đổi mật khẩu trên RNS trước khi dùng Manager."});
+        temporary_password:password,must_change_password:false,
+        message:"Đã reset về 123456; không bắt buộc đổi mật khẩu."});
     }
     if(body.action==="create"){
       const email=String(body.email||"").trim().toLowerCase();
@@ -269,7 +295,7 @@ Deno.serve(async(req:Request)=>{
       const passwordHash=Array.from(new Uint8Array(hashed),v=>v.toString(16).padStart(2,"0")).join("");
       const {data:created,error:createError}=await admin.auth.admin.createUser({
         email,password,email_confirm:true,
-        app_metadata:{rns_must_change_password:true,rns_temp_password_sha256:passwordHash},
+        app_metadata:{rns_must_change_password:false},
         user_metadata:{display_name:displayName}
       });
       if(createError){
@@ -307,7 +333,7 @@ Deno.serve(async(req:Request)=>{
       if(auditError)console.error("Account create audit unavailable",auditError.code);
       return reply({success:true,email,user_id:userId,manager_access:grantManager,
         manager_unit:grantManager?unit:null,rns_access:grantRns,
-        rns_role:grantRns?rnsRole:null,must_change_password:true,temporary_password:password,
+        rns_role:grantRns?rnsRole:null,must_change_password:false,temporary_password:password,
         message:"Đã tạo tài khoản dùng chung và cấp quyền tại thời điểm đăng ký. Mật khẩu tạm chỉ hiển thị một lần."});
     }
     const email=String(body.email||"").trim().toLowerCase();
@@ -373,4 +399,4 @@ Deno.serve(async(req:Request)=>{
     console.error("Radar RNS registration failed",e instanceof Error?e.message:String(e));
     return fail("SERVER_ERROR",500,"Có lỗi máy chủ; chưa xác nhận tạo được tài khoản.");
   }
-});
+}));
