@@ -48,7 +48,7 @@
   ['norms','Cấu hình định mức','settings-2','Chỉnh khi có thay đổi','norms'],
   ['shuttle','Xe giao ca','bus-front','Nhập số người và xuất bảng xe','shuttle-report'],
   ['ereport','E-REPORT','file-text','5 biểu mẫu · Sao lưu / lịch sử'],
-  ['read-sign','READ & SIGN','file-text','Văn bản · Xác nhận đã đọc'],
+  ['read-sign','TRA CỨU VĂN BẢN','file-text','Tìm kiếm · Văn bản gốc · Tệp đính kèm'],
   ['admin','QUẢN TRỊ HỆ THỐNG','shield','Tài khoản · Phân quyền · Nhật ký','admin']
  ];
  const keyCode=n=>({'layout-dashboard':'◫','calendar-days':'▦',headset:'◉',truck:'▣',
@@ -58,7 +58,7 @@
  const zone=b=>[31,32,33,34,35,36,37,51,52,53,54,55].includes(Number(b))?'K1':
   Number(b)>=38&&Number(b)<=42?'K2':Number(b)>=56&&Number(b)<=71?'K3':'?';
  const MAIN_NAV=['report','viber-report','quick-shift-report','shuttle','ereport','read-sign','admin'];
- const RNS_NATIVE='./rns/native.js?v=3.76';
+ const RNS_NATIVE='./rns/native.js?v=3.79';
  const BTGD_ROUTES=['overview','sources','DH','KTS','PVHK','KHO','QA_IT','analysis','report','norms'];
  let mounted=false,view='overview',state=null,loading=false, saving=false,serial=0, initialized=false,stateDay='';
  function canOpen(k){
@@ -719,7 +719,7 @@
  function renderReadSign(){
    const host=$('v300Page'),uid=user()?.id;if(!host||!uid)return;
    const prior=$('managerRnsNative');if(prior?.dataset.owner===uid&&host.contains(prior))return;
-   const initial=host.dataset.rnsTab||'read-sign';
+   const initial='library';
    host.innerHTML='<div id="managerRnsNative" class="manager-rns"><p id="managerRnsAccess" class="rns-status" role="status">Đang kiểm tra quyền RNS…</p></div>';
    const native=$('managerRnsNative');native.dataset.owner=uid;
    const still=()=>view==='read-sign'&&user()?.id===uid&&native.isConnected;
@@ -727,7 +727,7 @@
    (async()=>{try{
      const {data,error}=await db().from('sags_docs_members').select('role,active').eq('user_id',uid).maybeSingle();
      if(!still())return;if(error)throw error;
-     if(data?.active!==true||!['viewer','editor','admin'].includes(data.role)){$('managerRnsAccess').textContent='Tài khoản chưa được ADMIN cấp quyền READ & SIGN.';return;}
+     if(data?.active!==true||!['viewer','editor','admin'].includes(data.role)){$('managerRnsAccess').textContent='Tài khoản chưa được ADMIN cấp quyền tra cứu văn bản.';return;}
      const mod=await import(RNS_NATIVE);if(still())await mod.mount(native,uid,initial);
    }catch(e){if(still()){const n=native.querySelector('#managerRnsAccess');if(n){n.hidden=false;n.textContent='Không tải được RnS: '+e.message+'. Bấm Đồng bộ để thử lại.'}}}})();
  }
@@ -736,7 +736,7 @@
    const app=$('app');if(!app)return false;view='read-sign';
    $('v300Root')?.remove();
    const node=document.createElement('div');node.id='v300Root';node.dataset.rnsOnly='1';
-   node.innerHTML='<div class="v300-main rns-only-main"><div class="v300-top"><div><span class="v300-kicker">MANAGER ON DUTY · SAGS CXR</span><h1>READ &amp; SIGN</h1><p>Tra cứu văn bản và xác nhận đã đọc</p></div><button type="button" id="managerRnsOnlyLogout" class="v300-outline">ĐĂNG XUẤT</button></div><div id="v300Page"></div></div>';
+   node.innerHTML='<div class="v300-main rns-only-main"><div class="v300-top"><div><span class="v300-kicker">MANAGER ON DUTY · SAGS CXR</span><h1>TRA CỨU VĂN BẢN</h1><p>Tìm kiếm và mở tài liệu nghiệp vụ</p></div><button type="button" id="managerRnsOnlyLogout" class="v300-outline">ĐĂNG XUẤT</button></div><div id="v300Page"></div></div>';
    app.prepend(node);document.body.classList.add('v300-ready');
    $('managerRnsOnlyLogout').onclick=()=>$('signout').click();renderReadSign();return true;
  }
@@ -759,7 +759,7 @@
    const nav=$('v300Nav');
    const group=BTGD_ROUTES.includes(view)?'report':view;
    nav.querySelectorAll('[data-v300-route]').forEach(x=>{const on=x.dataset.v300Route===group;x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
-   const kicker=$('v370Kicker');if(kicker)kicker.textContent=group==='report'?'BÁO CÁO BTGĐ · D+1':group==='viber-report'?'BÁO CÁO VIBER':group==='quick-shift-report'?'BÁO CÁO NHANH CA TRỰC':group==='ereport'?'E-REPORT · V3.74 OFFLINE':group==='read-sign'?'READ & SIGN · VĂN BẢN':group==='admin'?'QUẢN TRỊ · ADMIN':'XE GIAO CA';
+   const kicker=$('v370Kicker');if(kicker)kicker.textContent=group==='report'?'BÁO CÁO BTGĐ · D+1':group==='viber-report'?'BÁO CÁO VIBER':group==='quick-shift-report'?'BÁO CÁO NHANH CA TRỰC':group==='ereport'?'E-REPORT · V3.74 OFFLINE':group==='read-sign'?'THƯ VIỆN · TRA CỨU VĂN BẢN':group==='admin'?'QUẢN TRỊ · ADMIN':'XE GIAO CA';
    renderReportNav();
    const obj=NAV.find(x=>x[0]===view)||NAV[0];
    $('v300Heading').textContent=obj[1];

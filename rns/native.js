@@ -6,12 +6,12 @@ const fmt=x=>x?new Date(x).toLocaleString("vi-VN",{year:"numeric",month:"2-digit
 const normal=x=>String(x||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").toLowerCase();
 const safeUrl=x=>{try{const y=new URL(x);return y.protocol==="https:"?y.href:"#";}catch{return "#";}};
 const note=(text,kind="")=>'<div class="notice '+kind+'">'+esc(text)+'</div>';
-export async function mount(host,uid,initial="read-sign"){
+export async function mount(host,uid,initial="library"){
  if(!host?.isConnected||!uid)return;
  host.classList.add("manager-rns");
  host.dataset.owner=uid;
- host.innerHTML='<div class="rns-tabs" role="group" aria-label="Nghiệp vụ RnS"><button type="button" data-rns-tab="library">TRA CỨU VĂN BẢN</button><button type="button" data-rns-tab="read-sign">READ &amp; SIGN</button></div><p id="managerRnsAccess" class="rns-status" role="status">Đang kiểm tra quyền…</p><div class="rns-content"></div>';
- const tabs=host.querySelector(".rns-tabs"),status=host.querySelector(".rns-status"),content=host.querySelector(".rns-content");
+ host.innerHTML='<p id="managerRnsAccess" class="rns-status" role="status">Đang kiểm tra quyền…</p><div class="rns-content"></div>';
+ const status=host.querySelector(".rns-status"),content=host.querySelector(".rns-content");
  const active=()=>host.isConnected&&host.dataset.owner===uid&&content.isConnected;
  let user,member,screenRoot,current="",pending=0;
  const request=async(path,{method="GET",body,headers={},needAuth=true}={})=>{
@@ -35,13 +35,10 @@ export async function mount(host,uid,initial="read-sign"){
  const edge=(name,action,data={},opt={})=>request("/functions/v1/sagscxr-rns-"+name+(name==="attachments"?"?action="+encodeURIComponent(action):""),{method:"POST",body:name==="attachments"?data:{action,...data},...opt});
  const rest=(table,params)=>request("/rest/v1/"+table+"?"+params);
  const admin=()=>member?.active===true&&member?.role==="admin";
- const enable=enabled=>tabs.querySelectorAll("button").forEach(b=>b.disabled=!enabled);
- enable(false);
  async function show(page){
   if(!active()||!member?.active||pending)return;
-  if(!["library","read-sign"].includes(page))return;
+  if(page!=="library")return;
   const local=document.createElement("div");local.className="rns-screen";content.replaceChildren(local);screenRoot=local;current=page;
-  tabs.querySelectorAll("button").forEach(b=>{const on=b.dataset.rnsTab===page;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));});
   local.innerHTML=note("Đang tải dữ liệu nghiệp vụ…");
   const el=id=>local.querySelector("#"+CSS.escape(id));
   const shell=(key,title,sub)=>{local.replaceChildren();const desc=document.createElement("p");desc.className="rns-description";desc.textContent=sub;local.append(desc);const node=document.createElement("div");node.id="rns-business-screen";local.append(node);return node;};
@@ -50,18 +47,17 @@ export async function mount(host,uid,initial="read-sign"){
   const scopedEdge=(name,action,data={},opt={})=>scopedRequest("/functions/v1/sagscxr-rns-"+name+(name==="attachments"?"?action="+encodeURIComponent(action):""),{method:"POST",body:name==="attachments"?data:{action,...data},...opt});
   const R={API,KEY,el,esc,fmt,normal,safeUrl,note,request:scopedRequest,rest:scopedRest,edge:scopedEdge,admin,shell,reload:()=>show(page),user,member};
   try{
-   const mod=page==="library"?await import("./library.js?v=3.76"):await import("./readsign.js?v=3.76");
+   const mod=await import("./library.js?v=3.79");
    if(local.isConnected&&screenRoot===local)await mod.default(R);
   }catch(e){if(local.isConnected&&screenRoot===local)local.innerHTML=note(e.message||String(e),"fail");}
  }
- tabs.addEventListener("click",e=>{const b=e.target.closest("[data-rns-tab]");if(b&&current!==b.dataset.rnsTab)void show(b.dataset.rnsTab);});
  try{
   user=await request("/auth/v1/user");
   if(user?.id!==uid||user.app_metadata?.rns_must_change_password===true)throw Error("Phiên đăng nhập không hợp lệ hoặc cần đổi mật khẩu.");
   const rows=await rest("sags_docs_members","select=user_id,role,active,display_name&user_id=eq."+encodeURIComponent(uid)+"&limit=1");
   member=rows[0];
-  if(!member?.active||!["viewer","editor","admin"].includes(member.role))throw Error("Tài khoản chưa được ADMIN cấp quyền READ & SIGN.");
+  if(!member?.active||!["viewer","editor","admin"].includes(member.role))throw Error("Tài khoản chưa được ADMIN cấp quyền tra cứu văn bản.");
   if(!active())return;
-  status.textContent="";status.hidden=true;enable(true);await show(initial);
+  status.textContent="";status.hidden=true;await show("library");
  }catch(e){if(active()){status.textContent=e.message||String(e);status.classList.add("bad");}}
 }

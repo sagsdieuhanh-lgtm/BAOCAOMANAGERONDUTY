@@ -72,3 +72,31 @@
 #v300Root .rns-only-main{width:100%;min-width:0}
 @media(max-width:1050px){.manager-rns .columns{grid-template-columns:1fr}}
 @media(max-width:650px){.manager-rns .stats,.manager-rns .library-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.manager-rns .stat,.manager-rns .card{padding:12px}.manager-rns .rns-tabs button{flex:1 1 120px;font-size:13px;padding:9px 8px}.manager-rns .doc,.manager-rns .item{flex-wrap:wrap}.manager-rns .columns{gap:12px}.manager-rns .stack{gap:12px}}
+
+/* V3.79 library-first, same typography and palette as Manager */
+.manager-rns .library-search{margin:0 0 17px;padding:20px}
+.manager-rns .library-search-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.manager-rns .library-search-top h2{margin:0}
+.manager-rns .library-label,.manager-rns .library-filters label{display:block;font-size:12px;color:#31566d;font-weight:800}
+.manager-rns .library-search .search{font-size:16px;min-height:48px;margin:6px 0 14px}
+.manager-rns .library-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.manager-rns .library-filters select{display:block;width:100%;min-width:0;height:42px;margin-top:5px;border:1px solid #b9ced9;border-radius:8px;background:white;color:#16374d;padding:8px;font-size:13px}
+.manager-rns .library-counts{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;padding-top:13px;border-top:1px solid var(--rns-line);font-size:13px;color:var(--rns-muted)}
+.manager-rns .library-counts strong{font-size:17px;color:#183b54}
+.manager-rns .library-columns{grid-template-columns:minmax(0,1.65fr) minmax(275px,1fr)}
+.manager-rns .library-results h2{margin:0}
+.manager-rns .library-document{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:11px;align-items:center;padding:14px 0;border-bottom:1px solid var(--rns-line)}
+.manager-rns .library-document.selected{background:#edf8f8}
+.manager-rns .library-file-type{display:grid;place-items:center;min-height:43px;background:#edf3f8;border-radius:8px;font-size:10px;font-weight:850;color:#31566d}
+.manager-rns .library-file-type[data-type=pdf]{color:#a42632;background:#fff1f2}
+.manager-rns .library-file-type[data-type=excel]{color:#146c48;background:#e7f6ee}
+.manager-rns .library-document-info{min-width:0}
+.manager-rns .library-document-info strong{display:block;font-size:14px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+.manager-rns .library-document-info small{display:block;color:var(--rns-muted);font-size:12px;margin-top:4px;overflow-wrap:anywhere}
+.manager-rns .library-status{display:block;color:#526a80;font-size:11px;margin-top:4px;overflow-wrap:anywhere}
+.manager-rns .library-actions{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
+.manager-rns .library-actions .btn{min-height:38px}
+.manager-rns .library-back{display:none}
+.manager-rns .library-admin summary{cursor:pointer;font-weight:800;color:#16374d}
+@media(max-width:1200px){.manager-rns .library-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.manager-rns .library-columns{grid-template-columns:1fr}.manager-rns .library-back{display:inline-flex;margin-left:8px}}
+@media(max-width:650px){.manager-rns .library-search{padding:12px}.manager-rns .library-document{grid-template-columns:40px minmax(0,1fr);gap:8px}.manager-rns .library-actions{grid-column:2;justify-content:flex-start}.manager-rns .library-counts{gap:8px 14px}.manager-rns .library-actions .btn{min-height:40px}}

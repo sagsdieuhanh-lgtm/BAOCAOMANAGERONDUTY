@@ -60,7 +60,8 @@ jobs:
           cp -r forms _site/forms
           cp -r ereport-offline _site/ereport-offline
           cp -r rns _site/rns
-          test -s _site/rns/readsign.js
+          test -s _site/rns/library.js
+          test ! -e _site/rns/readsign.js
           test -s _site/rns/native.js
           test -s _site/rns/native.css
           test ! -e _site/rns/manager.js

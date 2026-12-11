@@ -27,14 +27,6 @@
     try{root.localStorage?.setItem(key,enabled?'on':'off')}catch(_){}
     render();
   }
-  function showSample(){
-    const preview=root.SagsShuttleExport?.previewSeasonalSample;
-    if(typeof preview!=='function'){
-      root.alert?.('Bộ xuất ảnh xe giao ca chưa sẵn sàng. Hãy tải lại trang.');
-      return;
-    }
-    Promise.resolve().then(()=>preview()).catch(err=>root.alert?.(err?.message||String(err)));
-  }
   function putButtons(parent,attr){
     if(!parent)return;
     let toggle=parent.querySelector('[data-festive-toggle]');
@@ -44,11 +36,7 @@
       toggle.setAttribute('data-festive-slot',attr);
       parent.appendChild(toggle);
     }
-    if(attr==='workspace'&&!parent.querySelector('[data-festive-preview]')){
-      const preview=button('🚌 XEM MẪU ẢNH XE','sags-festive-preview-button',showSample);
-      preview.setAttribute('data-festive-preview','');
-      parent.insertBefore(preview,toggle);
-    }
+    parent.querySelectorAll('[data-festive-preview],.sags-festive-preview-button').forEach(n=>n.remove());
   }
   function render(){
     if(!season)return;

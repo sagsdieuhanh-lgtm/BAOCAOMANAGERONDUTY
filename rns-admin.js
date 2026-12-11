@@ -239,7 +239,7 @@
      '<label class="sharedAccessLine"><input type="checkbox" id="sharedManagerCheck"><span>CHO PHÉP VÀO BÁO CÁO KHAI THÁC NGÀY</span></label>'+
      '<label for="sharedManagerRole">Quyền/phòng nghiệp vụ trong Báo cáo</label>'+
      '<select id="sharedManagerRole"><option value="DH">ĐIỀU HÀNH</option><option value="KTS">PVSĐ</option><option value="PVHK">PVHK</option><option value="KHO">KHO HÀNG</option><option value="QA">QA</option><option value="IT">IT</option><option value="VIEWER">CHỈ XEM</option></select>'+
-     '<label class="sharedAccessLine"><input type="checkbox" id="sharedRnsCheck"><span>CHO PHÉP VÀO RNS (VĂN BẢN / READ & SIGN)</span></label>'+
+     '<label class="sharedAccessLine"><input type="checkbox" id="sharedRnsCheck"><span>CHO PHÉP VÀO RNS (TRA CỨU VĂN BẢN)</span></label>'+
      '<label for="sharedRnsRole">Vai trò trong RNS</label><select id="sharedRnsRole"><option value="viewer">VIEWER</option><option value="editor">EDITOR</option></select>'+
      '<p class="sharedAccessNotice">Cấp quyền RNS yêu cầu ADMIN đồng thời có quyền quản trị RNS. Tài khoản ADMIN được bảo vệ, không thể sửa hoặc xóa ở đây.</p>'+
      '<div class="sharedAccessActions"><button type="button" id="sharedAccessSave">LƯU PHÂN QUYỀN</button>'+
@@ -297,7 +297,7 @@
    const x=accounts.find(a=>a.id===id);
    if(!x||x.radar_unit==='ADMIN'||x.rns_role==='admin'||accountBusy)return;
    const typed=prompt('XÓA TÀI KHOẢN DÙNG CHUNG CẢ HAI DỰ ÁN\\n\\n'+x.email+
-     '\\n\\nNếu tài khoản có lịch sử READ & SIGN hoặc Báo cáo, hệ thống sẽ từ chối xóa để bảo toàn dữ liệu.\\n\\nNHẬP CHÍNH XÁC EMAIL TRÊN ĐỂ XÁC NHẬN:');
+     '\\n\\nNếu tài khoản có lịch sử TRA CỨU VĂN BẢN hoặc Báo cáo, hệ thống sẽ từ chối xóa để bảo toàn dữ liệu.\\n\\nNHẬP CHÍNH XÁC EMAIL TRÊN ĐỂ XÁC NHẬN:');
    if(typed===null)return;
    if(typed.trim().toLowerCase()!==x.email.toLowerCase())return alert('Email xác nhận không trùng. Chưa xóa tài khoản.');
    if(!confirm('XÁC NHẬN LẦN CUỐI: XÓA VĨNH VIỄN '+x.email+
@@ -366,7 +366,7 @@
    if(node.dataset.adminCenter==='1'){adminPanel=node;return}
    adminPanel=node;node.dataset.adminCenter='1';
    const header=node.querySelector('.rnsAdminHeader');header.querySelector('h2').textContent='QUẢN TRỊ HỆ THỐNG';
-   header.querySelector('p').textContent='Một tài khoản · Phân quyền Manager và READ & SIGN độc lập. Chỉ ADMIN được quản trị.';
+   header.querySelector('p').textContent='Một tài khoản · Phân quyền Manager và TRA CỨU VĂN BẢN độc lập. Chỉ ADMIN được quản trị.';
    const steps=header.querySelector('.rnsAdminSteps');if(steps)steps.remove();
    const nav=document.createElement('div');nav.className='manager-admin-nav';
    nav.innerHTML='<div id="managerAdminStats" class="v300-stats admin-stats"></div><div class="manager-admin-tabs" role="group" aria-label="Quản trị"><button data-admin-tab="accounts" type="button">TÀI KHOẢN & PHÂN QUYỀN</button><button data-admin-tab="create" type="button">TẠO TÀI KHOẢN</button><button data-admin-tab="audit" type="button">NHẬT KÝ</button><button data-admin-tab="system" type="button">CẤU HÌNH & HỆ THỐNG</button></div>';

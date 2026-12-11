@@ -1,3 +1,10 @@
+## V3.79 – Tra cứu văn bản và giao diện gọn hơn
+
+- Bỏ nút XEM MẪU ẢNH XE trên giao diện lễ hội Manager, vẫn giữ chức năng xuất/xem trước báo cáo xe giao ca từ dữ liệu thực tế và các hình minh họa loại xe trong bảng điều phối.
+- Đổi menu READ & SIGN thành TRA CỨU VĂN BẢN. Không còn chức năng giao văn bản, xác nhận đọc, theo dõi tiến độ trong Manager. Không xóa dữ liệu lịch sử hoặc thay đổi ứng dụng RnS cũ. Route cũ #read-sign vẫn tương thích với bookmark, mở thư viện.
+- Thư viện giao diện native đồng bộ Manager: tìm kiếm đầu trang, từ khóa không dấu/có dấu, lọc nhóm/hãng, năm, định dạng PDF/Word/Excel, sắp xếp tên hoặc mới cập nhật, xóa lọc, mở tài liệu ngay, xem chi tiết và tệp đính kèm theo yêu cầu. Bố cục desktop 2 cột và mobile 1 cột. ADMIN vẫn có thể đồng bộ nguồn và quản lý tệp. Quyền truy cập thư viện vẫn dùng sags_docs_members; không tự cấp quyền.
+- Không thay đổi nghiệp vụ báo cáo, EREPORT offline, tài khoản hoặc dữ liệu Supabase. Phiên bản hiển thị công khai V1.0 giữ nguyên.
+
 ## V3.78 – Quản trị tập trung và sửa CORS RnS
 
 - Quản trị hệ thống là menu chính chỉ ADMIN thấy. Tài khoản và phân quyền: thống kê tổng, đang cấp quyền, chờ ADMIN, chờ xác minh, đã thu hồi; tìm/lọc theo phòng và trạng thái; tạo hoặc cấp quyền hai hệ thống độc lập; xuất CSV mở bằng Excel không chứa mật khẩu; hiển thị lần đăng nhập gần nhất khi nguồn có dữ liệu. ADMIN được bảo vệ; xóa kiểm tra tham chiếu nghiệp vụ; thu hồi quyền là phương án giữ lịch sử. Quyền cấp RnS vẫn yêu cầu dual ADMIN theo máy chủ.
