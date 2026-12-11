@@ -255,7 +255,7 @@ const E=id=>document.getElementById(id), h=s=>String(s??'').replace(/[&<>"']/g,a
 let sb=null,sdkPromise=null;
 let managerRecoverySession=null,managerAuthRedirectError='';
 const managerInitialAuthHash=new URLSearchParams(location.hash.slice(1));
-const managerInitialAuthType=managerInitialAuthHash.get('type');
+let managerInitialAuthType=managerInitialAuthHash.get('type');
 if(managerInitialAuthHash.get('error')||managerInitialAuthHash.get('error_code'))managerAuthRedirectError='Liên kết email không hợp lệ hoặc đã hết hạn. Vui lòng yêu cầu liên kết mới.';
 const managerAuthRedirect=()=>new URL('./',location.href).href.split('#')[0].split('?')[0];
 
@@ -397,10 +397,10 @@ async function managerFinishEmailReset(event){
    const {data,error}=await sb.functions.invoke('sagscxr-rns-password',{body:{action:'change',password,password_confirm:confirmation}});
    if(error||data?.success!==true)throw Error('Chưa xác nhận đổi mật khẩu. Hãy thử liên kết mới hoặc liên hệ ADMIN.');
   }else{const {error}=await sb.auth.updateUser({password});if(error)throw error;}
-  await sb.auth.signOut({scope:'local'});managerRecoverySession=null;me=null;showLoginScreen();E('password').value='';E('authErr').textContent='Đã lưu mật khẩu mới. Vui lòng đăng nhập lại.';
+  await sb.auth.signOut({scope:'local'});managerRecoverySession=null;managerInitialAuthType=null;managerInitialAuthHash.delete('access_token');me=null;showLoginScreen();E('password').value='';E('authErr').textContent='Đã lưu mật khẩu mới. Vui lòng đăng nhập lại.';
  }catch(e){managerAuthMessage('managerEmailResetStatus','Chưa đặt được mật khẩu: '+e.message,true)}finally{btn.disabled=false;}
 }
-async function managerCancelEmailReset(){try{await sb.auth.signOut({scope:'local'})}catch{}managerRecoverySession=null;me=null;showLoginScreen();}
+async function managerCancelEmailReset(){try{await sb.auth.signOut({scope:'local'})}catch{}managerRecoverySession=null;managerInitialAuthType=null;managerInitialAuthHash.delete('access_token');me=null;showLoginScreen();}
 function managerBindSelfService(){
  E('managerOpenSignup').onclick=()=>{managerAuthPanel('managerSignup');E('managerSignupEmail').value=E('email').value;E('managerSignupStatus').textContent='';};
  E('managerOpenRecovery').onclick=()=>{managerAuthPanel('managerRecover');E('managerRecoverEmail').value=E('email').value;E('managerRecoverStatus').textContent='';};
