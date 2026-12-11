@@ -1,3 +1,9 @@
+## V3.74 – READ & SIGN trong Manager
+
+- Thêm nhóm READ & SIGN ở menu bên trái và đường dẫn ở màn hình đăng nhập (dành cả cho người chỉ được cấp RNS). Link trực tiếp tới https://sagsdieuhanh-gif.github.io/SAGSCXR-RNS/read-sign.html; mở ứng dụng RNS hiện có ở thẻ riêng.
+- Cùng một tài khoản Supabase Auth, email/mật khẩu dùng chung. Quyền Manager theo ops_members và quyền RNS theo sags_docs_members (active, role). ADMIN sử dụng chức năng PHÂN QUYỀN 2 ỨNG DỤNG hiện có; không tự cấp quyền chéo. RNS tự kiểm tra quyền và RLS trước khi đọc/ghi tài liệu. Menu chỉ là lối vào, không phải quyền. RNS có thể yêu cầu đăng nhập lại do phiên riêng; không chuyển token hay mật khẩu qua URL.
+- EREPORT giữ lưu cục bộ, chỉ tải lịch, sửa nhãn trường chọn chuyến/hồ sơ và kiểm thử mở lại offline; không xóa IndexedDB. Các báo cáo và sao lưu chung không đổi. Nhãn công khai V1.0 giữ nguyên.
+
 ## V3.73 – Sửa lỗi mở E-REPORT và tải lịch
 
 E-REPORT lấy ngày khai thác đang chọn trong Manager. Khi chưa có lịch cục bộ, tự lấy lịch bay đã đồng bộ của Manager nếu đúng ngày, hoặc tải từ nguồn ops_flights; lưu lại theo ngày trên thiết bị. Nút Đồng bộ trong Manager gọi đúng luồng lịch E-REPORT. Các biểu mẫu mới chỉ lưu cục bộ; không ghi bảng ops_ereport_revisions. Menu bên trái, các module khác và nhãn công khai V1.0 giữ nguyên. Cập nhật cache offline riêng. Dữ liệu cục bộ phiên bản trước được giữ nguyên.

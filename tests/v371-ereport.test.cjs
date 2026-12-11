@@ -12,5 +12,7 @@ assert.doesNotMatch(saveBody,/\.db\.|ops_ereport_revisions/);assert.doesNotMatch
 assert.match(js,/ops_flights/);assert.match(js,/localKey\('flights',c\.userId,d\)/);
 assert.match(js,/if\(standalone\)return loadCachedFlights/);
 assert.match(js,/ops_daily_archive/);assert.match(js,/ops_archive_settings/);
-assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v373/);
+assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v374/);
 console.log('PASS E-REPORT local revisions / flight cache and independent Manager archive');
+
+assert.match(ws,/SAGSCXR-RNS\/read-sign\.html/);assert.match(ws,/from\('sags_docs_members'\)\.select\('role,active'\)/);assert.match(ws,/data\?\.active===true/);assert.match(html,/SAGSCXR-RNS\/read-sign\.html/);console.log('PASS independent RNS membership and direct Read & Sign link');

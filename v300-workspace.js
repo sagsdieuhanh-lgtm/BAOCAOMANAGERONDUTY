@@ -48,6 +48,7 @@
   ['norms','Cấu hình định mức','settings-2','Chỉnh khi có thay đổi','norms'],
   ['shuttle','Xe giao ca','bus-front','Nhập số người và xuất bảng xe','shuttle-report'],
   ['ereport','E-REPORT','file-text','5 biểu mẫu · Sao lưu / lịch sử'],
+  ['read-sign','READ & SIGN','file-text','Văn bản · Xác nhận đã đọc'],
   ['admin','Quản lý tài khoản','shield','ADMIN','admin']
  ];
  const keyCode=n=>({'layout-dashboard':'◫','calendar-days':'▦',headset:'◉',truck:'▣',
@@ -56,12 +57,14 @@
  const clock=n=>n==null?'—':String(Math.floor((n%1440)/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')+(n>=1440?' (+1)':'');
  const zone=b=>[31,32,33,34,35,36,37,51,52,53,54,55].includes(Number(b))?'K1':
   Number(b)>=38&&Number(b)<=42?'K2':Number(b)>=56&&Number(b)<=71?'K3':'?';
- const MAIN_NAV=['report','viber-report','quick-shift-report','shuttle','ereport'];
+ const MAIN_NAV=['report','viber-report','quick-shift-report','shuttle','ereport','read-sign'];
+ const RNS_URL='https://sagsdieuhanh-gif.github.io/SAGSCXR-RNS/read-sign.html';
  const BTGD_ROUTES=['overview','sources','DH','KTS','PVHK','KHO','QA_IT','analysis','report','norms','admin'];
  let mounted=false,view='overview',state=null,loading=false, saving=false,serial=0, initialized=false,stateDay='';
  function canOpen(k){
    if(k==='overview'||k==='analysis'||k==='report'||k==='shuttle')return !!user();
    if(k==='ereport')return !!user()&&['DH','ADMIN'].includes(role());
+   if(k==='read-sign')return !!user(); // Entry only; RNS enforces its independent membership.
    if(k==='quick-shift-report'||k==='viber-report')return !!user()&&['DH','ADMIN'].includes(role());
    if(k==='sources')return ['DH','ADMIN'].includes(role());
    if(k==='norms')return ['DH','ADMIN','KTS','PVHK','KHO'].includes(role());
@@ -125,7 +128,7 @@
    if(!canOpen(view))view='overview';
    root.SagsEreportV371?.start();
    // Native tools are usable even while forecast data is loading; no old shell fallback.
-   if(['shuttle','sources','norms','admin','quick-shift-report','viber-report','ereport'].includes(view)){render();}
+   if(['shuttle','sources','norms','admin','quick-shift-report','viber-report','ereport','read-sign'].includes(view)){render();}
    else if(state&&stateDay===date())render();
    else $('v300Page').innerHTML=wrapPanel('Đang đồng bộ dữ liệu','','<p class="v300-empty">Chọn chức năng từ menu MANAGER hoặc bấm Đồng bộ nếu chưa có dữ liệu.</p>');
    refresh();return true;
@@ -691,6 +694,7 @@
  async function refresh(){
    if(!mounted||!user())return false;
    if(view==='ereport'){render();return root.SagsEreportV371?.refresh?.()??false;}
+   if(view==='read-sign'){render();return true;}
    if(view==='quick-shift-report'){render();try{await $('v368QuickFrame')?.contentWindow?.SagsQuickShiftCloud?.sync();}catch{}return true;}
    const ticket=++serial,day=date();
    loading=true;showLoading(true);
@@ -709,6 +713,19 @@
  }
  function quickContext(){return canOpen('quick-shift-report')&&db()?{db:db(),userId:user().id,beginWrite:()=>typeof managerBeginWrite==='function'?managerBeginWrite():()=>{}}:null;}
  function renderQuick(){const host=$('v368QuickHost');if(!host||!quickContext())return;let f=$('v368QuickFrame');if(!f||f.dataset.owner!==user().id){host.replaceChildren();f=document.createElement('iframe');f.id='v368QuickFrame';f.dataset.owner=user().id;f.title='Báo cáo nhanh ca trực';f.src='./bao-cao-nhanh-ca-truc.html?v=1.2&embedded=1';f.style.cssText='width:100%;height:calc(100dvh - 145px);min-height:540px;border:0;background:#fff;border-radius:12px;display:block';host.append(f)}else{try{f.contentWindow.SagsQuickShiftCloud?.sync()}catch{}}}
+ function renderReadSign(){
+   const host=$('v300Page'),uid=user()?.id;if(!host||!uid)return;
+   host.innerHTML=wrapPanel('READ & SIGN','SAGSCXR-RNS · Văn bản và xác nhận đã đọc','<p>Dùng email và mật khẩu hiện tại. Quyền RNS độc lập với quyền Manager; việc mở mục này không cấp quyền truy cập văn bản.</p><p id="managerRnsAccess" role="status">Đang kiểm tra quyền RNS…</p><div id="managerRnsLink"></div><p>RnS là ứng dụng hiện có, mở ở thẻ riêng. Nếu RnS yêu cầu đăng nhập, dùng cùng tài khoản; không cần đăng ký lại.</p>');
+   const info=$('managerRnsAccess'),links=$('managerRnsLink');
+   const still=()=>view==='read-sign'&&user()?.id===uid&&info.isConnected;
+   const addLink=(label)=>{const a=document.createElement('a');a.className='v300-cta-btn';a.textContent=label;a.href=RNS_URL;a.target='_blank';a.rel='noopener noreferrer';links.replaceChildren(a)};
+   (async()=>{try{
+     const {data,error}=await db().from('sags_docs_members').select('role,active').eq('user_id',uid).maybeSingle();
+     if(!still())return;if(error)throw error;
+     if(data?.active===true&&['viewer','editor','admin'].includes(data.role)){info.textContent='Quyền RNS: '+data.role.toUpperCase();addLink('MỞ READ & SIGN ↗');}
+     else info.textContent='Tài khoản chưa được ADMIN cấp quyền READ & SIGN. Vui lòng liên hệ ADMIN.';
+   }catch(e){if(!still())return;info.textContent='Chưa xác minh được quyền RNS từ Manager. RnS sẽ kiểm tra quyền khi đăng nhập.';addLink('ĐẾN TRANG ĐĂNG NHẬP READ & SIGN ↗')}})();
+ }
  function renderReportNav(){
    const nav=$('v370ReportNav');if(!nav)return;
    const active=BTGD_ROUTES.includes(view);nav.hidden=!active;if(!active){nav.innerHTML='';return}
@@ -728,13 +745,14 @@
    const nav=$('v300Nav');
    const group=BTGD_ROUTES.includes(view)?'report':view;
    nav.querySelectorAll('[data-v300-route]').forEach(x=>{const on=x.dataset.v300Route===group;x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
-   const kicker=$('v370Kicker');if(kicker)kicker.textContent=group==='report'?'BÁO CÁO BTGĐ · D+1':group==='viber-report'?'BÁO CÁO VIBER':group==='quick-shift-report'?'BÁO CÁO NHANH CA TRỰC':group==='ereport'?'E-REPORT · V3.73 OFFLINE':'XE GIAO CA';
+   const kicker=$('v370Kicker');if(kicker)kicker.textContent=group==='report'?'BÁO CÁO BTGĐ · D+1':group==='viber-report'?'BÁO CÁO VIBER':group==='quick-shift-report'?'BÁO CÁO NHANH CA TRỰC':group==='ereport'?'E-REPORT · V3.74 OFFLINE':group==='read-sign'?'READ & SIGN · SAGSCXR-RNS':'XE GIAO CA';
    renderReportNav();
    const obj=NAV.find(x=>x[0]===view)||NAV[0];
    $('v300Heading').textContent=obj[1];
    $('v300Subheading').textContent=obj[3];
    const quick=view==='quick-shift-report'&&canOpen(view),host=$('v368QuickHost'),page=$('v300Page');if(host){host.hidden=!quick;host.style.display=quick?'block':'none';if(!canOpen('quick-shift-report'))host.replaceChildren();}if(page){page.hidden=quick;page.dataset.v370Mode=Object.keys(tagUnit).includes(view)?'input':BTGD_ROUTES.includes(view)?'btgd':view;}if(quick)return renderQuick();
    if(view==='ereport'&&canOpen(view))return root.SagsEreportV371?.render();
+   if(view==='read-sign'&&canOpen(view))return renderReadSign();
    if(view==='viber-report'&&canOpen(view))return renderViberReport();
    if(!state||stateDay!==date()){
      if(['sources','norms','shuttle','admin'].includes(view))return attachLegacy(view);
