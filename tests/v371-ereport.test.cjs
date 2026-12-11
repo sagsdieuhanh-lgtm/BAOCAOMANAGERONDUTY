@@ -12,7 +12,7 @@ assert.doesNotMatch(saveBody,/\.db\.|ops_ereport_revisions/);assert.doesNotMatch
 assert.match(js,/ops_flights/);assert.match(js,/localKey\('flights',c\.userId,d\)/);
 assert.match(js,/if\(standalone\)return loadCachedFlights/);
 assert.match(js,/ops_daily_archive/);assert.match(js,/ops_archive_settings/);
-assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v397/);
+assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v398/);
 console.log('PASS E-REPORT local revisions / flight cache and independent Manager archive');
 
 assert.ok(ws.includes("./rns/native.js?v=3.79"));assert.match(ws,/from\('sags_docs_members'\)\.select\('role,active'\)/);assert.match(ws,/data\?\.active!==true/);assert.match(html,/SagsManagerRnsSession/);assert.ok(!fs.existsSync('rns/readsign.js'));console.log('PASS integrated READ & SIGN and independent RNS membership');
@@ -39,3 +39,4 @@ assert.match(js,/function installSharedPage/);assert.match(js,/sheet\.erSharedPa
 assert.match(js,/function renderBbbtQuick/);assert.match(js,/function openMiniCalculator/);assert.match(js,/er397-paper-check/);const calcSource=js.slice(js.indexOf(' function calcValue('),js.indexOf(' let calcExpr='));const calc=vm.runInNewContext(calcSource+';calcValue');assert.equal(calc('2+3×4'),14);assert.equal(calc('100×15%'),15);assert.throws(()=>calc('1÷0'));assert.throws(()=>calc('alert(1)'));console.log('PASS BBBT and safe offline calculator');
 
 assert.equal(forms.find(f=>f.id==='bbbt').pages.length,2);assert.equal(forms.find(f=>f.id==='bbbt').fields.filter(d=>d.type==='photo').length,12);assert.match(js,/function visiblePages/);assert.match(js,/function photoValue/);
+assert.ok(html.includes('button[aria-pressed=true]:not(.er371-cell):not(.er397-chip)'));assert.ok(!html.includes('#v300Root .er371 button[aria-pressed=true],'));console.log('PASS paper checkboxes excluded from Manager global selected-button styles');

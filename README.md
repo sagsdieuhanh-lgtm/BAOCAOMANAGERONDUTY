@@ -1,3 +1,7 @@
+## V3.98
+
+- Sửa nền ô tích trên giấy EREPORT khi chạy trong Manager: loại bỏ ô giấy khỏi CSS nút đang chọn toàn hệ thống; ưu tiên nền trong suốt, dấu ✓ đậm, giữ màu xanh và bitmap PDF. Không thay đổi nền đen có sẵn của biểu mẫu.
+
 ## V3.97
 
 - Nhập nhanh BBBT dạng một bảng, nhóm checkbox tiếng Việt, ba dòng tên/chức vụ, chi tiết, bổ sung và chữ ký. Máy tính nổi kéo di chuyển cho các mẫu, sao chép kết quả theo yêu cầu. Dấu tích trên giấy đậm, nền trong suốt. Giữ local/PDF.

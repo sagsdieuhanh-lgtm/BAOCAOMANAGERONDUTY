@@ -174,3 +174,10 @@
 }
 
 @media screen{.er397-photo-area{padding:8px 0;border-bottom:1px solid #dce5ed}.er397-photo-area strong{font-size:13px}.er397-photo-area input{margin:5px 0!important}.er397-photo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.er397-photo-item{position:relative;min-width:0}.er397-photo-item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}.er397-photo-item button{position:absolute;right:1px;top:1px;width:26px;min-height:26px!important;padding:0!important;border-radius:50%!important;color:#b42318!important;background:#fff!important}}
+
+/* V3.98: paper checkboxes are not navigation buttons. Never paint the hit target. */
+@media screen{
+#v300Root .er371 .er371-paper button.er397-paper-check,#v300Root .er371 .er371-paper button.er397-paper-check[aria-pressed=true],.er371 .er371-paper button.er397-paper-check,.er371 .er371-paper button.er397-paper-check[aria-pressed=true]{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;text-shadow:none!important;-webkit-tap-highlight-color:transparent!important;outline:none!important;font-weight:900!important;color:#003b8e!important;-webkit-text-fill-color:#003b8e!important}
+#v300Root .er371 .er371-paper.er396-painted button.er397-paper-check,.er371 .er371-paper.er396-painted button.er397-paper-check{color:transparent!important;-webkit-text-fill-color:transparent!important;background:transparent!important;background-image:none!important}
+#v300Root .er371 .er371-paper button.er397-paper-check:focus-visible,.er371 .er371-paper button.er397-paper-check:focus-visible{outline:1px dashed #1764b6!important;outline-offset:0!important}
+}
