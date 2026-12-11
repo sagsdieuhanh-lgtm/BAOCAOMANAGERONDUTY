@@ -1,3 +1,7 @@
+# V3.94 — Hồ sơ chuyến bay cục bộ
+
+- CHUYẾN BAY CỦA TÔI liệt kê các biểu mẫu của UID đang đăng nhập trên thiết bị; lọc ngày, tìm chuyến, trạng thái. MỞ / CHỈNH SỬA mở bản mới nhất hoặc bản tự lưu. LƯU NHÁP lưu revision. HOÀN TẤT là xác nhận thủ công, không khóa hồ sơ; sửa dữ liệu chuyển về nháp. XUẤT PDF tạo bản lưu có mốc xuất và số lần; giữ nguyên bản cũ. PDF hoàn tất không có dấu BẢN NHÁP. Hồ sơ lưu trên máy, không chuyển giữa thiết bị hoặc tài khoản. Tài khoản offline là UID đã xác thực khi chuẩn bị offline, không phải mật khẩu local mới.
+
 # V3.93 — Nhập nhanh giờ chuyên biệt
 
 - NHẬP NHANH mở riêng bảng giờ theo giao diện CXR Report; không có bộ chọn nhóm. Start/Finish cố định, gõ 4 số tự định dạng và chuyển ô kế tiếp. Chạm vào giờ để chọn toàn bộ; nút ⏱ lấy giờ CXR. Các mốc boarding nằm cuối bảng. NHẬP SỐ LIỆU mở nhóm PAX/BAG/thiết bị khác. Giữ trường gốc, lưu offline, không đồng bộ Supabase.

@@ -1,3 +1,7 @@
+## V3.94
+
+- CHUYẾN BAY CỦA TÔI: hồ sơ IndexedDB theo UID, xem tất cả ngày, mở lại nháp/hoàn tất/đã xuất PDF. Lưu snapshot chuyến để mở lại nếu lịch bay thay đổi; sửa sau hoàn tất trở về nháp, xuất PDF lưu revision và không khóa hồ sơ. Không đổi backend, sidebar bên trái giữ nguyên.
+
 ## V3.93
 
 - Tham khảo trực tiếp mobile.js/mobile.css của CXR Report (manhcuong140595-a11y/cxr-report): bảng nhập giờ riêng 42.1/42.3, không có bộ chọn nhóm, rộng toàn màn hình, đúng thứ tự ARR/DEP trên giấy, tự sang ô tiếp khi nhập đủ 4 số. Nhập số liệu là nút riêng; giữ sidebar bên trái, dữ liệu IndexedDB và backend.
