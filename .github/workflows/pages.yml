@@ -32,15 +32,17 @@ jobs:
         run: node tests/v378-cors-live.cjs
       - name: Browser smoke test — Chrome desktop/tablet/mobile (isolated, no live DB)
         run: |
-          npm install --no-save --ignore-scripts --no-audit --no-fund --package-lock=false playwright-core@1.55.0 @supabase/supabase-js@2.50.0
+          npm install --no-save --ignore-scripts --no-audit --no-fund --package-lock=false playwright-core@1.55.0 @supabase/supabase-js@2.105.0
           mkdir -p vendor
           cp node_modules/@supabase/supabase-js/dist/umd/supabase.js vendor/supabase.js
           test -s vendor/supabase.js
+          node -e 'const {createClient}=require("@supabase/supabase-js");const c=createClient("https://example.supabase.co","test-key",{auth:{persistSession:false,autoRefreshToken:false,experimental:{passkey:true}}});if(typeof c.auth.signInWithPasskey!=="function"||typeof c.auth.registerPasskey!=="function"||typeof c.auth.passkey.list!=="function")process.exit(1)'
           cp vendor/supabase.js supabase-auth-fallback.js
           node tests/v339-browser-ui.test.cjs
           node tests/quick-shift-report-browser.test.cjs
           node tests/v372-ereport-offline-browser.test.cjs
           node tests/v375-rns-browser.test.cjs
+          node tests/v384-passkey-browser.test.cjs
       - name: Save browser QA screenshots
         if: always()
         uses: actions/upload-artifact@v4

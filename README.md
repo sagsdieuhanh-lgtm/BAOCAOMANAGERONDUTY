@@ -1,3 +1,10 @@
+## V3.84 – Đăng nhập mới và Passkey
+
+- Thiết kế màn hình đăng nhập một logo, nút hiện/ẩn mật khẩu, nút đăng nhập sinh trắc học, đăng ký và quên mật khẩu. Cả giao diện thường và lễ hội giữ tương phản chữ/nền rõ ràng.
+- Passkey dùng Supabase Auth chính thức: signInWithPasskey(), registerPasskey(), auth.passkey.list/update/delete. SDK 2.105.0 được đóng gói tại bước publish. Không tự lưu mật khẩu, dữ liệu khuôn mặt/vân tay hoặc khóa riêng. Mật khẩu và quyền nghiệp vụ vẫn được giữ nguyên; việc đăng nhập tiếp tục qua init() và kiểm tra membership. Thiết bị có thể dùng PIN thay cho sinh trắc học tùy hệ điều hành.
+- Sau đăng nhập, mở Sinh trắc học trên header để thêm, đổi tên, thu hồi Passkey. Đăng nhập thường luôn khả dụng nếu thiết bị/SDK/máy chủ không hỗ trợ. Không tự tạo Passkey hoặc tự thu hồi khi cập nhật.
+- Cần bật Authentication → Passkeys tại Supabase Dashboard. Relying Party ID: sagsdieuhanh-lgtm.github.io; origin: https://sagsdieuhanh-lgtm.github.io (không có path). Nếu đã có RP ID/Passkey của ứng dụng khác, phải kiểm tra trước vì đổi RP ID làm mất hiệu lực khóa đã đăng ký. Passkey đang experimental; chưa xác thực thực tế trên thiết bị nhân viên. Không tự thay đổi cấu hình Auth của dự án chung.
+
 ## V3.83 – Giao diện gọn
 
 Loại bỏ lời giải thích lặp lại về đăng nhập chung, Radar/RnS và cấp quyền độc lập tại đăng nhập, đăng ký, quản trị tài khoản, hộp thoại phân quyền. Dùng nhãn Manager và Tra cứu văn bản; giữ thông báo lỗi, trạng thái, xác nhận thao tác và cảnh báo bảo mật cần thiết. Không đổi dữ liệu, quyền, cơ chế xác thực hay nghiệp vụ báo cáo.
