@@ -181,3 +181,6 @@
 #v300Root .er371 .er371-paper.er396-painted button.er397-paper-check,.er371 .er371-paper.er396-painted button.er397-paper-check{color:transparent!important;-webkit-text-fill-color:transparent!important;background:transparent!important;background-image:none!important}
 #v300Root .er371 .er371-paper button.er397-paper-check:focus-visible,.er371 .er371-paper button.er397-paper-check:focus-visible{outline:1px dashed #1764b6!important;outline-offset:0!important}
 }
+
+/* V3.99 ramp-friendly navigation and manual flight entry */
+@media screen{.er399-field-tools .er399-bbbt-direct{background:#a42b32!important;color:#fff!important;min-height:44px!important;font-weight:800!important;order:-2}.er399-field-tools .er386-primary{order:-3}.er399-manual-btn{min-height:44px!important;font-weight:800!important}.er399-manual{width:min(96vw,560px);max-height:88dvh;overflow:auto}.er399-manual-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.er399-manual-grid label{min-width:0}.er399-manual-grid input{width:100%;box-sizing:border-box;font-size:16px}.er399-serial{font-size:12px!important;color:#1764b6!important;overflow-wrap:anywhere}.er399-flight-no{word-break:break-all!important;overflow-wrap:anywhere!important}.er399-serial-paper{font-weight:700!important}}
