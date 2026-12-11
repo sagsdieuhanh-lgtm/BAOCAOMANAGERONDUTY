@@ -3,16 +3,16 @@ const sandbox={window:{}};vm.runInNewContext(fs.readFileSync('v371-ereport-forms
 const forms=sandbox.window.SagsEreportFormsV371;assert.equal(forms.length,7);assert.deepEqual(Array.from(forms,f=>f.id).sort(),['bbbt','fsags421','fsags423','fsags54','fsags551','fsags94','tvj_gof_035']);
 const expected={fsags421:163,fsags423:206,fsags551:162,fsags54:44,bbbt:47,fsags94:28,tvj_gof_035:132};
 for(const f of forms){assert.equal(f.fields.length,expected[f.id]);assert.equal(new Set(f.fields.map(x=>x.key)).size,f.fields.length);for(const p of f.pages){const b=fs.readFileSync(p.image);assert.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a')}}
-const ws=fs.readFileSync('v300-workspace.js','utf8'),html=fs.readFileSync('index.html','utf8'),js=fs.readFileSync('v371-ereport.js','utf8');assert.match(ws,/if\(k==='ereport'\)return !!user\(\)&&\['DH','ADMIN'\]/);assert.match(html,/v371-ereport-forms\.js/);assert.match(js,/ops_manager_archive_now/);assert.match(js,/validArchive/);assert.match(js,/status:'DRAFT'/);assert.match(js,/showDirectoryPicker/);console.log('PASS 7 original form registries and images; Manager preview wiring');
+const ws=fs.readFileSync('v300-workspace.js','utf8'),html=fs.readFileSync('index.html','utf8'),js=fs.readFileSync('v371-ereport.js','utf8');assert.match(ws,/if\(k==='ereport'\)return !!user\(\)&&\['DH','ADMIN'\]/);assert.match(html,/v371-ereport-forms\.js/);assert.match(js,/ops_manager_archive_now/);assert.match(js,/validArchive/);assert.match(js,/status:options\.complete\|\|completedAt\?'COMPLETED':'DRAFT'/);assert.match(js,/showDirectoryPicker/);console.log('PASS 7 original form registries and images; Manager preview wiring');
 
-const saveBody=js.slice(js.indexOf(' async function save(){'),js.indexOf(' function signatureValue'));
+const saveBody=js.slice(js.indexOf(' async function save(options={}){'),js.indexOf(' function signatureValue'));
 const loadBody=js.slice(js.indexOf(' async function loadDocs(){'),js.indexOf(' function seed(){'));
 assert.match(saveBody,/appendRevision/);assert.match(loadBody,/localRecord/);
 assert.doesNotMatch(saveBody,/\.db\.|ops_ereport_revisions/);assert.doesNotMatch(loadBody,/\.db\.|ops_ereport_revisions/);
 assert.match(js,/ops_flights/);assert.match(js,/localKey\('flights',c\.userId,d\)/);
 assert.match(js,/if\(standalone\)return loadCachedFlights/);
 assert.match(js,/ops_daily_archive/);assert.match(js,/ops_archive_settings/);
-assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v390/);
+assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v394/);
 console.log('PASS E-REPORT local revisions / flight cache and independent Manager archive');
 
 assert.ok(ws.includes("./rns/native.js?v=3.79"));assert.match(ws,/from\('sags_docs_members'\)\.select\('role,active'\)/);assert.match(ws,/data\?\.active!==true/);assert.match(html,/SagsManagerRnsSession/);assert.ok(!fs.existsSync('rns/readsign.js'));console.log('PASS integrated READ & SIGN and independent RNS membership');
@@ -22,3 +22,7 @@ const native=fs.readFileSync('rns/native.js','utf8');assert.ok(native.includes('
 assert.equal(sandbox.window.SagsEreportRetiredFormsV388[0].id,'fsags208');assert.equal(forms.find(f=>f.id==='tvj_gof_035').code,'TVJ-GOF-035');assert.ok(!forms.some(f=>f.id==='fsags208'));
 
 const groupMap=JSON.parse(js.match(/const QUICK_GROUPS=(\{.*\});const quickGroupByForm=/)[1]);for(const f of forms){const keys=groupMap[f.id].flatMap(g=>g.keys);assert.equal(keys.length,f.fields.length);assert.equal(new Set(keys).size,keys.length);assert.deepEqual([...keys].sort(),Array.from(f.fields,x=>x.key).sort())}assert.ok(groupMap.fsags421.some(g=>g.title==='MỐC GIỜ · ĐẾN'));console.log('PASS grouped field coverage');
+
+assert.match(js,/const TIMELINE_ROWS=/);assert.match(js,/quick\.showModal\(\)/);assert.match(js,/er392-time/);
+
+assert.match(js,/localHistory\(userId\)/);assert.match(js,/k\[1\]===userId/);assert.match(js,/save\(\{exported:true\}\)/);assert.match(js,/CHUYẾN BAY CỦA TÔI/);assert.match(js,/function markEdited\(\)/);

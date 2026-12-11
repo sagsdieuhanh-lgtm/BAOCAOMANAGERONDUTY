@@ -1,3 +1,15 @@
+# V3.94 — Hồ sơ chuyến bay cục bộ
+
+- CHUYẾN BAY CỦA TÔI liệt kê các biểu mẫu của UID đang đăng nhập trên thiết bị; lọc ngày, tìm chuyến, trạng thái. MỞ / CHỈNH SỬA mở bản mới nhất hoặc bản tự lưu. LƯU NHÁP lưu revision. HOÀN TẤT là xác nhận thủ công, không khóa hồ sơ; sửa dữ liệu chuyển về nháp. XUẤT PDF tạo bản lưu có mốc xuất và số lần; giữ nguyên bản cũ. PDF hoàn tất không có dấu BẢN NHÁP. Hồ sơ lưu trên máy, không chuyển giữa thiết bị hoặc tài khoản. Tài khoản offline là UID đã xác thực khi chuẩn bị offline, không phải mật khẩu local mới.
+
+# V3.93 — Nhập nhanh giờ chuyên biệt
+
+- NHẬP NHANH mở riêng bảng giờ theo giao diện CXR Report; không có bộ chọn nhóm. Start/Finish cố định, gõ 4 số tự định dạng và chuyển ô kế tiếp. Chạm vào giờ để chọn toàn bộ; nút ⏱ lấy giờ CXR. Các mốc boarding nằm cuối bảng. NHẬP SỐ LIỆU mở nhóm PAX/BAG/thiết bị khác. Giữ trường gốc, lưu offline, không đồng bộ Supabase.
+
+# V3.92 — Nhập nhanh dạng cửa sổ trượt
+
+- Chọn 42.1/42.3 → NHẬP NHANH. Bảng ARR / DEP hiển thị tên công đoạn bên trái, Start và Finish bên phải. Chỉ hiện ô tồn tại trong biểu mẫu; gõ 4 số HHMM hoặc lấy giờ CXR bằng nút đồng hồ. Giờ hợp lệ tự lưu trên thiết bị, giờ sai được đánh dấu và không ghi đè. Đóng giữ bản tự lưu; Xong lưu nháp theo phiên bản. Chọn nhóm nghiệp vụ khác qua danh sách phía trên. Các mẫu khác dùng cùng cửa sổ với nhóm hiện có. Không đổi form gốc hoặc kết nối Supabase.
+
 # V3.91 — Xóa tài khoản
 
 - ADMIN của cả Manager và RNS chọn tài khoản thường → PHÂN QUYỀN → XÓA TÀI KHOẢN (hoặc nút trong danh sách). Nhập đúng email, xác nhận lần cuối. Xóa đăng nhập bằng Supabase Auth soft delete (không thể khôi phục thông tin đăng nhập cũ); giữ UUID phục vụ lịch sử, khóa cả hai quyền. Không xóa báo cáo, văn bản, nhật ký hoặc dữ liệu EREPORT trên thiết bị. Không xóa ADMIN hoặc chính mình. THU HỒI QUYỀN vẫn là chức năng riêng để cấp lại sau.
