@@ -87,4 +87,4 @@ assert.deepEqual(runSeason('2027-01-04'),['','']);
 assert.deepEqual(runSeason('2026-12-01',true),['christmas','']);
 console.log('PASS V3.39: no duplicated greeting/banner; login vs workspace separation; dates/toggle; preview; Premium EREPORT assets; live shuttle theme');
 
-assert.ok(!work.includes('class="sags-premium-emblem"'));assert.ok(work.includes('v380-sidebar-title'));assert.ok(css.includes('background:#eef3f8!important;color:#162b40!important'));assert.ok(css.includes('[data-v380-view="overview"]'));console.log('PASS single header logo and light operational content in festive theme');
+assert.ok(!work.includes('class="sags-premium-emblem"'));assert.ok(!work.includes('v380-sidebar-title')&&!work.includes('NHÓM NGHIỆP VỤ')&&!work.includes('CHỨC NĂNG NGHIỆP VỤ'));assert.ok(preview.includes('data-v380-view="overview"'));assert.ok(css.includes('background:#eef3f8!important;color:#162b40!important'));assert.ok(css.includes('[data-v380-view="overview"]'));console.log('PASS single header logo and light operational content in festive theme');

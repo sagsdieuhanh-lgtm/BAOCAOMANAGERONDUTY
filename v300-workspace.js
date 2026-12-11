@@ -80,14 +80,13 @@
  }
  function layout(){
    return '<div class="v300-shell"><aside class="v300-sidebar">'+
-      '<div class="v300-logo v380-sidebar-title"><div><strong>ĐIỀU HƯỚNG</strong><small>CHỨC NĂNG NGHIỆP VỤ</small></div></div>'+
-      '<button type="button" class="v348-mobile-menu" data-v300-command="mobile-menu" aria-controls="v300Nav" aria-expanded="false">☰ MENU CHỨC NĂNG</button><div class="v300-side-caption">NHÓM NGHIỆP VỤ</div><nav id="v300Nav" aria-label="Các nhóm nghiệp vụ">'+
+      '<button type="button" class="v348-mobile-menu" data-v300-command="mobile-menu" aria-controls="v300Nav" aria-expanded="false">☰ MENU</button><nav id="v300Nav" aria-label="Các nhóm nghiệp vụ">'+
       (()=>{const button=([k,label,ico,sub])=>'<button type="button" data-v300-route="'+k+'" aria-label="'+H(label)+'">'+
        '<span class="v300-nav-icon">'+keyCode(ico)+'</span><span><strong>'+H(label)+'</strong><small>'+H(sub)+'</small></span></button>';
        const main=Object.fromEntries(NAV.map(x=>[x[0],x]));
        return MAIN_NAV.filter(canOpen).map(k=>button(main[k])).join('');
       })()+
-      '</nav><div class="v300-side-bottom"><span>Quy trình: dữ liệu → nguy cơ → phương án</span><b id="v300Version">V1.0</b></div></aside>'+
+      '</nav><div class="v300-side-bottom"><b id="v300Version">V1.0</b></div></aside>'+
       '<div class="v300-main"><div class="v300-top"><div><span class="v300-kicker" id="v370Kicker">BÁO CÁO BTGĐ · D+1</span>'+
       '<h1 id="v300Heading">Tổng quan ngày khai thác</h1><p id="v300Subheading">Thông tin cần chuẩn bị trước ngày khai thác.</p></div>'+
       '<div class="v300-tools"><div id="v300DaySlot"></div><button type="button" data-v300-command="refresh" class="v300-outline">↻ Đồng bộ</button></div></div>'+

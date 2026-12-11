@@ -1,3 +1,7 @@
+## V3.81 – Sidebar tối giản
+
+Bỏ tiêu đề điều hướng, nhóm nghiệp vụ và khẩu hiệu trong sidebar. Chỉ giữ các mục chức năng, nút MENU trên thiết bị nhỏ và số phiên bản. Đồng bộ trang kiểm thử lễ hội với selector Tổng quan V3.80. Không thay đổi EREPORT, dữ liệu hay quyền.
+
 ## V3.80 – EREPORT và giao diện thống nhất
 
 - EREPORT mở ngày khai thác hiện tại theo giờ Việt Nam, có nút HÔM NAY / NGÀY MAI; không dùng ngày dự báo Manager thay thế ngày đã chọn. Lấy lịch trực tiếp từ ops_flights đúng ngày, tự thử lại lịch lưu rỗng khi online, thông báo rõ không có chuyến hoặc lỗi bộ nhớ. Lưu hồ sơ và lịch trên IndexedDB như trước, không xóa dữ liệu thiết bị. Bộ offline cache V3.80 thêm mẫu 94, 208.
