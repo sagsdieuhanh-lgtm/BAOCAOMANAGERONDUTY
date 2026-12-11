@@ -1,3 +1,7 @@
+## V3.93
+
+- Tham khảo trực tiếp mobile.js/mobile.css của CXR Report (manhcuong140595-a11y/cxr-report): bảng nhập giờ riêng 42.1/42.3, không có bộ chọn nhóm, rộng toàn màn hình, đúng thứ tự ARR/DEP trên giấy, tự sang ô tiếp khi nhập đủ 4 số. Nhập số liệu là nút riêng; giữ sidebar bên trái, dữ liệu IndexedDB và backend.
+
 ## V3.92
 
 - Nhập nhanh giờ 42.1/42.3 dạng bottom sheet, ARR/DEP cùng bảng, Start/Finish thẳng hàng, nút giờ hiện tại và tự lưu IndexedDB; giữ các nhóm nghiệp vụ khác. Sidebar bên trái, chức năng quản trị và EREPORT offline giữ nguyên.

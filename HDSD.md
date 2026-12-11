@@ -1,3 +1,7 @@
+# V3.93 — Nhập nhanh giờ chuyên biệt
+
+- NHẬP NHANH mở riêng bảng giờ theo giao diện CXR Report; không có bộ chọn nhóm. Start/Finish cố định, gõ 4 số tự định dạng và chuyển ô kế tiếp. Chạm vào giờ để chọn toàn bộ; nút ⏱ lấy giờ CXR. Các mốc boarding nằm cuối bảng. NHẬP SỐ LIỆU mở nhóm PAX/BAG/thiết bị khác. Giữ trường gốc, lưu offline, không đồng bộ Supabase.
+
 # V3.92 — Nhập nhanh dạng cửa sổ trượt
 
 - Chọn 42.1/42.3 → NHẬP NHANH. Bảng ARR / DEP hiển thị tên công đoạn bên trái, Start và Finish bên phải. Chỉ hiện ô tồn tại trong biểu mẫu; gõ 4 số HHMM hoặc lấy giờ CXR bằng nút đồng hồ. Giờ hợp lệ tự lưu trên thiết bị, giờ sai được đánh dấu và không ghi đè. Đóng giữ bản tự lưu; Xong lưu nháp theo phiên bản. Chọn nhóm nghiệp vụ khác qua danh sách phía trên. Các mẫu khác dùng cùng cửa sổ với nhóm hiện có. Không đổi form gốc hoặc kết nối Supabase.
