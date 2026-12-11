@@ -599,3 +599,5 @@ Menu bên trái chỉ còn 4 nhóm nghiệp vụ chính theo quyền: Báo cáo 
 - 42.1/42.3: cuối bảng nhập nhanh giờ có ba cột The 1st, The 2nd, The 3rd trên một hàng ngang (giờ kết sổ lần 1–3, không phải Boarding). Chạm ô tích trực tiếp trên giấy để tích, chạm lần nữa để xóa dấu tích; giữ lựa chọn NIL trong nhóm nhập số liệu. Tự lưu cục bộ, giữ lịch sử.
 
 - CHT QN nếu DEST chuyến đi (hoặc ORIG chuyến đến) thuộc danh mục sân bay Việt Nam: HAN SGN HPH CXR VDO DLI DIN BMV THD PXU VII TBB VDH UIH HUI VCA DAD PQC VCL VKG VCS CAH LTH SQH VTG PHA. DEST ngoài danh mục, mã hợp lệ về hình thức, phân loại QT. Thiếu chặng hoặc cờ charter chưa xác nhận thì không tự đoán. TQO là Mexico.
+
+- Cơ chế PDF dùng chung bitmap với màn hình: trang hiển thị và ảnh trang PDF cùng nguồn. Dữ liệu nhập/tích/ký được cập nhật vào ảnh; lớp ô tương tác vẫn chạm được và không xuất vào PDF. Chờ dựng đủ trang mới xuất; không tự dùng bố cục khác nếu lỗi.

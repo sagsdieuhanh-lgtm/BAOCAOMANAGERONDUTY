@@ -34,3 +34,5 @@ assert.match(js,/ops_manager_full_backup/);assert.match(js,/FULL_BACKUP_SCHEMA/)
 
 assert.match(js,/er395-closeout-row/);assert.match(js,/The 1st.*The 2nd.*The 3rd/);assert.doesNotMatch(js,/Boarding: the/);assert.match(js,/def.type==='checkbox'.*aria-pressed/);assert.match(js,/const top=el\('div',null,'er392-head'\)/);
 assert.match(js,/function rasterVisiblePage/);assert.match(js,/range.getBoundingClientRect\(\)/);assert.match(js,/getComputedStyle\(cell\)/);assert.match(js,/function printPaper\(f,values\)\{return exportPDF\(f,values\)\}/);assert.doesNotMatch(js,/c\.fillText\('BẢN NHÁP'/);
+
+assert.match(js,/function installSharedPage/);assert.match(js,/sheet\.erSharedPage\.flush\(\)/);assert.match(js,/surface\.getContext\('2d'\)\.drawImage/);assert.match(js,/function stopSharedPages/);
