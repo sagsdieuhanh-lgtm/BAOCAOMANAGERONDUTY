@@ -1,5 +1,7 @@
 ## V3.96
 
+- Viber: CHT +/- tính riêng theo ký hiệu ##/cờ charter và QN/QT của chuyến đi, không để hãng chưa phân loại làm mất số CHT đã xác nhận; thiếu căn cứ vẫn hiển thị —.
+
 - EREPORT PDF: lấy tọa độ, font, màu, xuống dòng và vị trí chữ ký từ layout biểu mẫu thực tế trên màn hình; dùng cùng đường xuất cho nút in/PDF. Không thêm watermark không có trên bản hiển thị; tên file vẫn phân biệt NHÁP/HOÀN TẤT. Giữ đủ trang, ảnh mẫu, dữ liệu offline, sidebar bên trái và backend.
 
 ## V3.95 — Full Manager backup

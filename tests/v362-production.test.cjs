@@ -24,3 +24,16 @@ assert.equal(api.message('2026-12-12'),"BÁO CÁO BAN TỔNG GIÁM ĐỐC VÀ TH
  assert.ok(src.includes("if(view==='viber-report'&&canOpen(view))return renderViberReport()"));
  console.log('PASS V3.69 separate Viber report navigation, same production source and retained TGĐ exports');
 }
+
+ // Regression: explicit ## charter counts survive unrelated non-charter carrier.
+ const flight=(no,route,raw=no)=>({departure:no,departure_route:route,departure_raw_no:raw});
+ const day11=api.summarize({flights:[flight('N43542','CXR-LED'),flight('VJ782','CXR-HAN')]});
+ const day12=api.summarize({flights:[flight('N43530','CXR-KZN'),flight('JA525C','CXR-DMK','##JA525C'),flight('VJ782','CXR-HAN')]});
+ assert.equal(day11.table.CHT[3],0);assert.equal(day12.table.CHT[3],1);
+ assert.deepEqual(api.compareDepartures(day12,day11).filter(([k])=>k==='CHT:'),[['CHT:',0],['CHT:',1]]);
+ assert.deepEqual(api.compareDepartures(day11,day12).filter(([k])=>k==='CHT:'),[['CHT:',0],['CHT:',-1]]);
+ assert.deepEqual(api.compareDepartures(day12,null).filter(([k])=>k==='CHT:'),[['CHT:',null],['CHT:',null]]);
+ assert.equal(api.summarize({flights:[{departure:'N43530',departure_route:'CXR-KZN'}]}).table.CHT[3],null);
+ assert.equal(api.summarize({flights:[flight('JA525C','', '##JA525C')]}).table.CHT[3],null);
+ assert.equal(api.summarize({flights:[flight('VJ123','CXR-SGN','##VJ123')]}).table.CHT[1],1);
+ console.log('PASS CHT independent source counts and signed departure deltas');

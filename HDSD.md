@@ -1,5 +1,7 @@
 # V3.96 — PDF theo bản hiển thị
 
+- Viber: CHT +/− = số chuyến charter đi của ngày dự kiến trừ ngày liền trước, tách QN/QT, dùng ký hiệu ##/cờ charter nguồn. Không suy đoán charter với mã hãng chưa phân loại; thiếu thông tin để đếm thì hiển thị —.
+
 - XUẤT PDF (và nút In/PDF cũ) lấy bố cục thực tế của toàn bộ trang biểu mẫu đang mở, không dùng tọa độ/font vẽ độc lập. Không in viền ô tương tác, nền hover, nút chức năng hoặc dấu BẢN NHÁP không hiển thị trên giấy; trạng thái nháp/hoàn tất vẫn có trong tên file và hồ sơ local. Giữ nguyên dữ liệu, thứ tự trang, hướng giấy và chữ ký. Không cần Internet sau khi tài nguyên đã tải.
 
 # V3.95 — Sao lưu toàn bộ để truy soát

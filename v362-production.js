@@ -70,6 +70,15 @@
   const totals=[a.every(x=>x.region)?cols[0].length:null,d.every(x=>x.region)?cols[1].length:null,a.every(x=>x.region)?cols[2].length:null,d.every(x=>x.region)?cols[3].length:null];
   const invalid=cols.map((xs,i)=>xs.some(x=>category(x)===null)||totals[i]===null);
   const table=Object.fromEntries(categories.map(k=>[k,cols.map((xs,i)=>invalid[i]?null:xs.filter(x=>category(x)===k).length)]));
+  // CHT has its own source evidence (## / explicit charter flag).
+  // An unclassified *non-charter* carrier must not erase confirmed CHT counts.
+  // Unknown charter flags or unknown routes of possible charter flights stay unknown.
+  table.CHT=cols.map((xs,i)=>{
+   const side=i%2===0?a:d;
+   if(side.some(x=>!x.region&&!x.cargo&&x.charter!==false))return null;
+   if(xs.some(x=>!x.cargo&&x.charter===null))return null;
+   return xs.filter(x=>!x.cargo&&x.charter===true).length;
+  });
   const wideCounts=cols.map((xs,i)=>totals[i]!==null&&xs.every(x=>known(x.type))?xs.filter(wide).length:null);
   const extrema=xs=>xs.length&&xs.every(x=>x.time!==null)?[...xs].sort((a,b)=>a.time-b.time):[];
   const aa=extrema(a),dd=extrema(d),dom=cols[1];
@@ -88,6 +97,7 @@
   if(!result[2].stats)throw Error('Chưa có lịch bay đã lưu ngày '+fmt(day)+'. Nhập Excel trước khi xuất ảnh.');
   return {day,history:result,previous:result[1].stats,current:result[2].stats};
  }
+ function compareDepartures(now,prev){return [['*Quốc nội:',diff(now.totals[1],prev?.totals[1])],...['VJ','QH','VU','9G','CHT'].map(k=>[k+':',diff(now.table[k][1],prev?.table[k][1])]),['*Quốc tế:',diff(now.totals[3],prev?.totals[3])],...['CGO','PAXQT','CHT'].map(k=>[(k==='PAXQT'?'PAX':k)+':',diff(now.table[k][3],prev?.table[k][3])])]}
  function draw(report){
   const W=887,H=963,cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;
   const c=cv.getContext('2d');c.scale(2,2);
@@ -142,7 +152,7 @@
   }
   c.strokeStyle='#999';c.lineWidth=2.7;c.beginPath();points.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.stroke();
   for(const [x,py,v] of points){c.fillStyle='#999';c.beginPath();c.arc(x,py,3.5,0,Math.PI*2);c.fill();text(v,x+5,py-14,14,false,'center','#333');}
-  const comparisons=[['*Quốc nội:',diff(now.totals[1],prev?.totals[1])],...['VJ','QH','VU','9G','CHT'].map(k=>[k+':',diff(now.table[k][1],prev?.table[k][1])]),['*Quốc tế:',diff(now.totals[3],prev?.totals[3])],...['CGO','PAXQT','CHT'].map(k=>[(k==='PAXQT'?'PAX':k)+':',diff(now.table[k][3],prev?.table[k][3])])];
+  const comparisons=compareDepartures(now,prev);
   rect(766,y+12,119,176,'#fff','#aaa',.7);comparisons.forEach(([k,v],i)=>text(k+' '+sign(v),776,y+24+i*14,12,false));
   [[299,P.blue,'QUỐC NỘI'],[403,P.orange,'QUỐC TẾ'],[510,'#999','TỔNG CỘNG']].forEach(([x,col,label],i)=>{rect(x,y+235,26,6,col,null);if(i===2){c.fillStyle=col;c.beginPath();c.arc(x+13,y+238,4,0,Math.PI*2);c.fill();}text(label,x+29,y+238,12,false,'left','#555');});
   y+=chartH+7;
@@ -172,5 +182,5 @@
   const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='KẾ HOẠCH SẢN LƯỢNG CXR NGÀY '+fmt(day).replaceAll('/','.')+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000);
   return {filename:a.download,message:message(day),missing:report.history.filter(x=>!x.stats).map(x=>x.date),unknown:report.current.unknown};
  }
- root.SagsProductionV362={load,summarize,draw,exportImage,dateshift,planningBooking,bookingText,bookingNote,movementText,message};
+ root.SagsProductionV362={load,summarize,compareDepartures,draw,exportImage,dateshift,planningBooking,bookingText,bookingNote,movementText,message};
 })(typeof window!=='undefined'?window:globalThis);
