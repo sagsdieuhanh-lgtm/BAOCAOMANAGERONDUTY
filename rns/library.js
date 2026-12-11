@@ -6,7 +6,7 @@ export default async function library(R){
  (admin()?'<details class="card library-admin"><summary>Quản lý nguồn văn bản · ADMIN</summary><p class="hint">Cập nhật danh mục từ Google Drive.</p><div class="inline"><button class="btn" id="sync-status">KIỂM TRA KẾT NỐI</button><button class="btn primary" id="sync-run">ĐỒNG BỘ NGAY</button></div><div id="sync-info" class="hint"></div></details>':'')+'</div></div>';
  el("library-reload").onclick=()=>{if(!state.uploading)R.reload();};
  const state={docs:[],shown:70,selected:null,attachments:[],connected:false,uploading:false};
- const type=x=>(x.mime_type||"").includes("pdf")||/\.pdf$/i.test(x.title)?"pdf":/(word|officedocument)/i.test(x.mime_type)||/\.docx?$/i.test(x.title)?"word":/(spreadsheet|excel)/i.test(x.mime_type||"")||/\.xlsx?$/i.test(x.title)?"excel":"other";
+ const type=x=>(x.mime_type||"").includes("pdf")||/\.pdf$/i.test(x.title)?"pdf":/(word|wordprocessingml)/i.test(x.mime_type||"")||/\.docx?$/i.test(x.title)?"word":/(spreadsheet|excel)/i.test(x.mime_type||"")||/\.xlsx?$/i.test(x.title)?"excel":"other";
  const selected=()=>state.docs.find(d=>d.drive_file_id===state.selected);
  const fmtBytes=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":n>=1024?Math.round(n/1024)+" KB":n+" B";
  const filters=()=>state.docs.filter(d=>{
@@ -19,7 +19,7 @@ export default async function library(R){
   const all=filters();if(el("sort").value==="name")all.sort((a,b)=>String(a.title||"").localeCompare(String(b.title||""),"vi"));const items=all.slice(0,state.shown);el("result-count").textContent="Hiển thị "+items.length+" / "+all.length+" văn bản phù hợp";
   el("doc-list").innerHTML=items.length?items.map(d=>'<article class="library-document '+(d.drive_file_id===state.selected?'selected':'')+'"><span class="library-file-type" data-type="'+esc(type(d))+'">'+esc(type(d).toUpperCase())+'</span><div class="library-document-info"><strong>'+esc(d.title)+'</strong><small>'+esc([d.group_code,d.folder_year,d.document_number].filter(Boolean).join(" · ")||"Chưa có thông tin phân loại")+'</small>'+(d.effective_status?'<span class="library-status">'+esc(d.effective_status)+'</span>':'')+'</div><div class="library-actions"><a class="btn primary sm" href="'+esc(safeUrl(d.drive_url))+'" target="_blank" rel="noopener noreferrer" aria-label="Mở văn bản: '+esc(d.title)+'">MỞ ↗</a><button class="btn sm" type="button" data-document="'+esc(d.drive_file_id)+'" aria-label="Chi tiết: '+esc(d.title)+'">CHI TIẾT</button></div></article>').join(""):'<div class="empty">Không tìm thấy văn bản phù hợp. Thử từ khóa hoặc xóa bộ lọc.</div>';
   el("more").hidden=items.length===all.length;
-  el("doc-list").querySelectorAll("[data-document]").forEach(b=>b.onclick=()=>{if(!state.uploading)void choose(b.dataset.document,window.matchMedia("(max-width: 1050px)").matches);});
+  el("doc-list").querySelectorAll("[data-document]").forEach(b=>b.onclick=()=>{if(!state.uploading)void choose(b.dataset.document,window.matchMedia("(max-width: 1200px)").matches);});
  }
 
  function renderStats(){
