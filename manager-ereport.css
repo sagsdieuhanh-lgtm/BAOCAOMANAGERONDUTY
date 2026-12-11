@@ -58,3 +58,25 @@
  .er389-quick-item button{flex-shrink:0}
  @media(max-width:650px){.er389-editor{padding:6px}.er389-toolbar button{flex:1 1 42%;font-size:12px!important}.er389-editor .er386-current{padding:7px}.er389-editor .er386-current strong{font-size:15px}.er389-editor .er386-field-list{max-height:45dvh}}
 }
+
+/* V3.90: grouped operational quick entry, not a generic field list. */
+@media screen{
+.er390-quick{background:#fff;border:1px solid #b9d1df;padding:10px}
+.er390-tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0;scroll-snap-type:x proximity}
+.er390-tabs button{flex:0 0 auto;max-width:240px;white-space:normal;scroll-snap-align:start;min-height:44px!important;color:#164660!important;background:#edf4f8!important}
+.er390-tabs button[aria-pressed=true]{background:#0c344b!important;color:white!important}
+.er390-group h3{font-size:16px;margin:8px 0;color:#174660}
+.er390-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.er390-rows{display:grid;gap:6px}
+.er390-item{min-width:0;padding:8px;border:1px solid #d9e5ed;border-radius:8px;background:#f7fafc;display:flex;flex-direction:column;gap:5px}
+.er390-item strong,.er390-item label{font-size:13px;color:#15324b;line-height:1.35;min-width:0!important;overflow-wrap:anywhere}
+.er390-value,.er390-pair,.er390-time-pair{display:flex;gap:6px;align-items:end;min-width:0}
+.er390-value label,.er390-pair label,.er390-time-pair>.er390-item{flex:1;min-width:0!important}
+.er390-value input,.er390-value textarea,.er390-pair input{font-size:16px!important;min-height:44px!important;padding:7px!important;border:1px solid #9fbacb!important;background:#fff!important;color:#15324b!important;margin:0!important;border-radius:7px!important}
+.er390-value input[aria-invalid=true]{border-color:#b42318!important}
+.er390-value textarea{min-height:86px!important}
+.er390-choices{display:flex;gap:5px}.er390-choices button{flex:1;min-height:40px!important;background:#edf4f8!important;color:#15324b!important}.er390-choices button[aria-pressed=true]{background:#0c344b!important;color:#fff!important}
+.er390-footer{position:sticky;bottom:0;background:#fff;padding:8px 0;border-top:1px solid #c9dce6;z-index:5}
+.er390-footer button{flex:1 1 auto;min-height:44px!important}
+@media(max-width:600px){.er390-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.er390-item{padding:5px}.er390-value{flex-wrap:wrap}.er390-value label{flex-basis:100%}.er390-value button{min-height:36px!important}.er390-footer button{font-size:12px!important}.er390-footer .er386-primary{flex:1 1 100%}}
+}

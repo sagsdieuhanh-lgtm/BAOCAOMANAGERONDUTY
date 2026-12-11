@@ -1,3 +1,8 @@
+# V3.90 — Nhập nhanh theo nghiệp vụ
+
+- 42.1/42.3: nhóm mốc giờ ĐẾN / ĐI / KHÁC, hành khách, booking, boarding từng lần và PCS/KG, special info, delay, offload. 55.1: nhóm hàng, thiết bị, các mốc Planned/Actual. 54/94: checklist theo công đoạn, TVJ theo vùng bản gốc, BBBT theo nội dung biên bản.
+- Chọn nhóm, nhập trực tiếp; nút đồng hồ lấy giờ CXR, Enter chuyển trường trong nhóm, CẬP NHẬT & LƯU NHÁP. Không tự điền NIL cho ô trống; trường dẫn xuất chỉ hiển thị giá trị đã lưu. Giữ nguyên biểu mẫu gốc, PDF, local storage và luồng offline.
+
 # V3.89 — EREPORT offline và đăng nhập mobile
 
 - Chọn chuyến/mẫu tự mở toàn màn hình; THU NHỎ để quay lại danh sách, không xóa dữ liệu. NHẬP NHANH trên thanh công cụ, lọc theo trang và tìm trường; nhập nhiều ô, bấm ÁP DỤNG & LƯU NHÁP. Thay đổi được tự lưu vào bản làm việc IndexedDB; khi mở lại cùng chuyến/mẫu, khôi phục bản làm việc nếu khớp phiên bản. XUẤT PDF tạo file trên thiết bị, giữ dấu BẢN NHÁP; In / PDF bản nháp là tùy chọn in hệ thống.
