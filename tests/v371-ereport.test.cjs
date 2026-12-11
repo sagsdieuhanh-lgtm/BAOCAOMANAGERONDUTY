@@ -1,9 +1,9 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const sandbox={window:{}};vm.runInNewContext(fs.readFileSync('v371-ereport-forms.js','utf8'),sandbox);
-const forms=sandbox.window.SagsEreportFormsV371;assert.equal(forms.length,5);assert.deepEqual(Array.from(forms,f=>f.id).sort(),['bbbt','fsags421','fsags423','fsags54','fsags551']);
-const expected={fsags421:163,fsags423:206,fsags551:162,fsags54:44,bbbt:47};
+const forms=sandbox.window.SagsEreportFormsV371;assert.equal(forms.length,7);assert.deepEqual(Array.from(forms,f=>f.id).sort(),['bbbt','fsags208','fsags421','fsags423','fsags54','fsags551','fsags94']);
+const expected={fsags421:163,fsags423:206,fsags551:162,fsags54:44,bbbt:47,fsags94:28,fsags208:171};
 for(const f of forms){assert.equal(f.fields.length,expected[f.id]);assert.equal(new Set(f.fields.map(x=>x.key)).size,f.fields.length);for(const p of f.pages){const b=fs.readFileSync(p.image);assert.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a')}}
-const ws=fs.readFileSync('v300-workspace.js','utf8'),html=fs.readFileSync('index.html','utf8'),js=fs.readFileSync('v371-ereport.js','utf8');assert.match(ws,/if\(k==='ereport'\)return !!user\(\)&&\['DH','ADMIN'\]/);assert.match(html,/v371-ereport-forms\.js/);assert.match(js,/ops_manager_archive_now/);assert.match(js,/validArchive/);assert.match(js,/status:'DRAFT'/);assert.match(js,/showDirectoryPicker/);console.log('PASS 5 original form registries and images; Manager preview wiring');
+const ws=fs.readFileSync('v300-workspace.js','utf8'),html=fs.readFileSync('index.html','utf8'),js=fs.readFileSync('v371-ereport.js','utf8');assert.match(ws,/if\(k==='ereport'\)return !!user\(\)&&\['DH','ADMIN'\]/);assert.match(html,/v371-ereport-forms\.js/);assert.match(js,/ops_manager_archive_now/);assert.match(js,/validArchive/);assert.match(js,/status:'DRAFT'/);assert.match(js,/showDirectoryPicker/);console.log('PASS 7 original form registries and images; Manager preview wiring');
 
 const saveBody=js.slice(js.indexOf(' async function save(){'),js.indexOf(' function signatureValue'));
 const loadBody=js.slice(js.indexOf(' async function loadDocs(){'),js.indexOf(' function seed(){'));
@@ -12,7 +12,7 @@ assert.doesNotMatch(saveBody,/\.db\.|ops_ereport_revisions/);assert.doesNotMatch
 assert.match(js,/ops_flights/);assert.match(js,/localKey\('flights',c\.userId,d\)/);
 assert.match(js,/if\(standalone\)return loadCachedFlights/);
 assert.match(js,/ops_daily_archive/);assert.match(js,/ops_archive_settings/);
-assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v374/);
+assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v380/);
 console.log('PASS E-REPORT local revisions / flight cache and independent Manager archive');
 
 assert.ok(ws.includes("./rns/native.js?v=3.79"));assert.match(ws,/from\('sags_docs_members'\)\.select\('role,active'\)/);assert.match(ws,/data\?\.active!==true/);assert.match(html,/SagsManagerRnsSession/);assert.ok(!fs.existsSync('rns/readsign.js'));console.log('PASS integrated READ & SIGN and independent RNS membership');

@@ -45,7 +45,7 @@ assert.ok(index.includes('function showLoginScreen()')&&index.includes("classLis
   'Auth failures and logout recover the clean login layout');
 assert.ok(work.includes("document.body.classList.add('v300-ready')"),
   'Workspace class is restored on repeat login');
-assert.ok(css.includes('.v300-main:has(.v300-stats)'),'Dark variables only apply to overview');
+assert.ok(css.includes('.v300-main[data-v380-view="overview"]:has(.v300-stats)'),'Dark variables only apply to overview');
 assert.ok(css.includes('max-width:1024px')&&css.includes('max-width:540px'),'Tablet and mobile header responsive');
 assert.ok(css.includes('flex-wrap:wrap!important'),'Header toolbar does not force horizontal overflow');
 assert.ok(exportJs.includes('?.currentSeason?.()'),'Demo export observes the actual theme toggle');
@@ -56,7 +56,7 @@ assert.ok(!exportJs.includes('y+127,12,'),'Old overlapping footer offsets are re
 assert.ok(css.includes("url('./assets/holiday/apron.webp')"));
 assert.ok(css.includes("url('./assets/holiday/mobile.webp')"));
 assert.ok(css.includes("url('./assets/holiday/apron-detail.webp')"));
-assert.ok(css.includes('.v300-main:has(.v300-stats) .sags-premium-hero'));
+assert.ok(css.includes('.v300-main[data-v380-view="overview"]:has(.v300-stats) .sags-premium-hero'));
 assert.ok(js.includes("document.querySelectorAll('.sags-festive-banner,.sags-festive-login-greet')"));
 assert.ok(!js.includes("header.insertAdjacentElement('afterend'"));
 assert.ok(!js.includes("greet.appendChild("));
@@ -86,3 +86,5 @@ assert.deepEqual(runSeason('2027-01-03'),['newyear','newyear']);
 assert.deepEqual(runSeason('2027-01-04'),['','']);
 assert.deepEqual(runSeason('2026-12-01',true),['christmas','']);
 console.log('PASS V3.39: no duplicated greeting/banner; login vs workspace separation; dates/toggle; preview; Premium EREPORT assets; live shuttle theme');
+
+assert.ok(!work.includes('class="sags-premium-emblem"'));assert.ok(work.includes('v380-sidebar-title'));assert.ok(css.includes('background:#eef3f8!important;color:#162b40!important'));assert.ok(css.includes('[data-v380-view="overview"]'));console.log('PASS single header logo and light operational content in festive theme');

@@ -1,3 +1,10 @@
+## V3.80 – EREPORT và giao diện thống nhất
+
+- EREPORT mở ngày khai thác hiện tại theo giờ Việt Nam, có nút HÔM NAY / NGÀY MAI; không dùng ngày dự báo Manager thay thế ngày đã chọn. Lấy lịch trực tiếp từ ops_flights đúng ngày, tự thử lại lịch lưu rỗng khi online, thông báo rõ không có chuyến hoặc lỗi bộ nhớ. Lưu hồ sơ và lịch trên IndexedDB như trước, không xóa dữ liệu thiết bị. Bộ offline cache V3.80 thêm mẫu 94, 208.
+- Bổ sung hai mẫu 94 và 208: ảnh PNG và tọa độ gốc từ E-REPORT-SAGS V1.67 commit bd4e3a0f3ac8bdbed29a6159b6aff4cc1b5aeabe; kiểm tra hash ảnh khớp. 7 mẫu nháp gồm 42.1, 42.3, 55.1, 54, 94, 208, BBBT. Mẫu 208 in ngang theo ảnh gốc. Các chức năng nghiệp vụ phức tạp của EREPORT gốc (CROSSCHECK, AI, tính toán và luồng xác nhận) chưa được chuyển nguyên vẹn; không tuyên bố thay thế hệ thống gốc.
+- Header giữ logo duy nhất; sidebar chỉ điều hướng. Theme lễ hội giới hạn phần trang trí ở header, sidebar, login và hero Tổng quan; vùng nghiệp vụ màu sáng, chữ tối, không đổi màu các ô nhập theo theme, khắc phục màu chữ kế thừa khó đọc, kể cả ADMIN. Các module khác không đổi nghiệp vụ.
+- Supabase chỉ đọc lịch trong EREPORT; không ghi dữ liệu biểu mẫu. Phiên bản công khai V1.0 giữ nguyên.
+
 ## V3.79 – Tra cứu văn bản và giao diện gọn hơn
 
 - Bỏ nút XEM MẪU ẢNH XE trên giao diện lễ hội Manager, vẫn giữ chức năng xuất/xem trước báo cáo xe giao ca từ dữ liệu thực tế và các hình minh họa loại xe trong bảng điều phối.

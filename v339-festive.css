@@ -105,13 +105,13 @@ html[data-sags-season] body.v300-ready #v300Root{
  --v300-brand:#0e293f;--v300-teal:#067b81;--v300-orange:#d58b3a;
  background:#061427!important;color:#f7f9fc!important;
 }
-html[data-sags-season] #v300Root .v300-main:has(.v300-stats){
+html[data-sags-season] #v300Root .v300-main[data-v380-view="overview"]:has(.v300-stats){
  --v300-ink:#f6f7fb;--v300-muted:#b7bfd0;
  --v300-line:rgba(228,188,124,.27);
  --v300-teal:#e7c487;--v300-orange:#e2ae61;
 }
-html[data-sags-season] #v300Root .v300-main:not(:has(.v300-stats)) #v300Page,
-html[data-sags-season] #v300Root .v300-main:not(:has(.v300-stats)) #v300LegacyDock{
+html[data-sags-season] #v300Root .v300-main #v300Page,
+html[data-sags-season] #v300Root .v300-main #v300LegacyDock{
  color:#203748;
 }
 html[data-sags-season] #v300Root .v300-sidebar{
@@ -158,7 +158,7 @@ html[data-sags-season] #v300Root .sags-premium-hero{
  url('./assets/holiday/apron-detail.webp') center 55%/cover no-repeat;
  box-shadow:0 14px 32px rgba(0,8,22,.28);
 }
-html[data-sags-season] #v300Root .v300-main:has(.v300-stats) .sags-premium-hero {
+html[data-sags-season] #v300Root .v300-main[data-v380-view="overview"]:has(.v300-stats) .sags-premium-hero {
  display:flex;align-items:center;
 }
 html[data-sags-season] #v300Root .sags-premium-hero::before{
@@ -180,29 +180,29 @@ html[data-sags-season] #v300Root .v300-tools button{
 }
 html[data-sags-season] #v300Root #v300DaySlot label{color:#ead4aa!important}
 html[data-sags-season] #v300Root #v300DaySlot input{color:#fff!important;background:#263c50!important;border-color:#b79a6c!important}
-html[data-sags-season] #v300Root .v300-main:has(.v300-stats) .v300-stat{
+html[data-sags-season] #v300Root .v300-main[data-v380-view="overview"]:has(.v300-stats) .v300-stat{
  border:1px solid rgba(231,190,121,.32)!important;
  background:linear-gradient(145deg,#3b4962,#1b2b43 68%,#2e3748)!important;
  color:#f5f7ff!important;box-shadow:0 6px 15px rgba(0,8,20,.17)!important;
 }
-html[data-sags-season] #v300Root .v300-main:has(.v300-stats) .v300-stat span{color:#f2d098!important}
-html[data-sags-season] #v300Root .v300-main:has(.v300-stats) .v300-stat strong{color:#fff6e8!important}
-html[data-sags-season] #v300Root .v300-main:has(.v300-stats) .v300-stat small{color:#c5d1dd!important}
-html[data-sags-season] #v300Root .v300-main:has(.v300-stats) .v300-card{
+html[data-sags-season] #v300Root .v300-main[data-v380-view="overview"]:has(.v300-stats) .v300-stat span{color:#f2d098!important}
+html[data-sags-season] #v300Root .v300-main[data-v380-view="overview"]:has(.v300-stats) .v300-stat strong{color:#fff6e8!important}
+html[data-sags-season] #v300Root .v300-main[data-v380-view="overview"]:has(.v300-stats) .v300-stat small{color:#c5d1dd!important}
+html[data-sags-season] #v300Root .v300-main[data-v380-view="overview"]:has(.v300-stats) .v300-card{
  border:1px solid rgba(235,194,126,.32)!important;
  background:linear-gradient(145deg,#253650,#101f33)!important;color:#eef5fa!important;
 }
-html[data-sags-season] #v300Root .v300-main:has(.v300-stats) .v300-card-head h2,
-html[data-sags-season] #v300Root .v300-main:has(.v300-stats) .v300-alert strong{color:#fff0d4!important}
-html[data-sags-season] #v300Root .v300-main:has(.v300-stats) .v300-alert p{color:#eaf1f8!important}
-html[data-sags-season] #v300Root .v300-main:has(.v300-stats) .v300-action-note{
+html[data-sags-season] #v300Root .v300-main[data-v380-view="overview"]:has(.v300-stats) .v300-card-head h2,
+html[data-sags-season] #v300Root .v300-main[data-v380-view="overview"]:has(.v300-stats) .v300-alert strong{color:#fff0d4!important}
+html[data-sags-season] #v300Root .v300-main[data-v380-view="overview"]:has(.v300-stats) .v300-alert p{color:#eaf1f8!important}
+html[data-sags-season] #v300Root .v300-main[data-v380-view="overview"]:has(.v300-stats) .v300-action-note{
  color:#f6e7cb!important;background:#172f43!important;border-left-color:#e3bc7d!important;
 }
-html[data-sags-season] #v300Root .v300-main:has(.v300-stats) .v300-step{
+html[data-sags-season] #v300Root .v300-main[data-v380-view="overview"]:has(.v300-stats) .v300-step{
  background:#102b44!important;border:1px solid rgba(231,188,121,.34)!important;color:#fff!important;
 }
-html[data-sags-season] #v300Root .v300-main:has(.v300-stats) .v300-step b{background:#263c53!important;color:#f0ce90!important}
-html[data-sags-season] #v300Root .v300-main:has(.v300-stats) .v300-step small{color:#c4cfdd!important}
+html[data-sags-season] #v300Root .v300-main[data-v380-view="overview"]:has(.v300-stats) .v300-step b{background:#263c53!important;color:#f0ce90!important}
+html[data-sags-season] #v300Root .v300-main[data-v380-view="overview"]:has(.v300-stats) .v300-step small{color:#c4cfdd!important}
 html[data-sags-season] #v300Root .v300-cta{
  background:linear-gradient(120deg,#0b253c,#1f3851)!important;
  border:1px solid rgba(231,191,127,.38)!important;
@@ -212,7 +212,7 @@ html[data-sags-season] #v300Root .v300-cta-btn{
 }
 html[data-sags-season] #v300Root .v300-foot{color:#b7c6d5!important}
 /* Do not darken data-entry cards; contrast stays as baseline. */
-html[data-sags-season] #v300Root .v300-main:not(:has(.v300-stats)) .v300-card{
+html[data-sags-season] #v300Root .v300-main .v300-card{
  background:#fff;color:#203748;
 }
 /* One season toggle in the workspace header. */
@@ -453,4 +453,31 @@ body.v300-ready #v300Root[hidden]{
    linear-gradient(180deg,rgba(4,15,30,.08),rgba(5,17,32,.68) 67%,#071a2e),
    url('./assets/branding/apron-night-v6494.webp') center/cover no-repeat!important;
  }
+}
+
+/* V3.80: operational surfaces always light. Seasonal decoration never supplies
+   inherited light text to inputs, report cards or the ADMIN dashboard. */
+@media screen{
+html[data-sags-season] body.v300-ready #v300Root .v300-main{
+ --v300-ink:#162b40!important;--v300-muted:#526a80!important;--v300-line:#d6e0e8!important;--v300-teal:#067b81!important;--v300-orange:#a95b10!important;
+ background:#eef3f8!important;color:#162b40!important;
+}
+html[data-sags-season] #v300Root .v300-main .v300-kicker{color:#785013!important}
+html[data-sags-season] #v300Root .v300-main .v300-top h1{color:#162b40!important}
+html[data-sags-season] #v300Root .v300-main .v300-top p{color:#526a80!important}
+html[data-sags-season] #v300Root .v300-main #v300DaySlot label{color:#31566d!important}
+html[data-sags-season] #v300Root .v300-main #v300DaySlot input{color:#162b40!important;background:white!important;border-color:#a8becd!important}
+html[data-sags-season] #v300Root .v300-main #v300Page{color:#162b40!important}
+html[data-sags-season] #v300Root .v300-main #v300Page :is(.v300-card,.v300-stat){background:white!important;color:#162b40!important;border-color:#d6e0e8!important;box-shadow:0 3px 10px #1735500a!important}
+html[data-sags-season] #v300Root .v300-main #v300Page .v300-stat :is(span,strong,small),html[data-sags-season] #v300Root .v300-main #v300Page .v300-card-head h2{color:#162b40!important}
+html[data-sags-season] #v300Root .v300-main #v300Page .v300-alert :is(strong,p){color:#162b40!important}
+html[data-sags-season] #v300Root .v300-main #v300Page .v300-action-note{background:#eaf5f6!important;color:#164c57!important;border-left-color:#067b81!important}
+html[data-sags-season] #v300Root .v300-main #v300Page .v300-step{background:#f4f8fb!important;color:#162b40!important;border-color:#d6e0e8!important}
+html[data-sags-season] #v300Root .v300-main #v300Page .v300-step b{background:#dceaf0!important;color:#164c57!important}
+html[data-sags-season] #v300Root .v300-main #v300Page .v300-step small{color:#526a80!important}
+html[data-sags-season] #v300Root .v300-main .v300-foot{color:#526a80!important}
+html[data-sags-season] #v300Root .v300-main #v300Page :is(input,select,textarea):not([type=checkbox]):not([type=radio]){color:#162b40!important;-webkit-text-fill-color:#162b40!important;background:#fff!important}
+html[data-sags-season] #v300Root .v300-main #v300Page :is(input,textarea)::placeholder{color:#526a80!important;-webkit-text-fill-color:#526a80!important}
+html[data-sags-season] body #authpanel :is(#authErr,#managerSignupStatus,#managerRecoverStatus,#managerEmailResetStatus,#managerPasswordError){color:#fff0cc!important}
+html[data-sags-season] body #authpanel .managerAuthLinks button{background:#f5e5c6!important;color:#142136!important;-webkit-text-fill-color:#142136!important;border-color:#d8b675!important}
 }

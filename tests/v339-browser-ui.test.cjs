@@ -146,6 +146,7 @@ const dir=path.join(root,'tests','ui-artifacts');fs.mkdirSync(dir,{recursive:tru
        problems.push('Old SAGS-marked aircraft photo still used as home hero: '+simulated.heroImage);
      if(simulated.heroOldBrand!=='none'||simulated.headlineRepeat!=='none')
        problems.push('Duplicate SAGS/holiday text still overlaid on image');
+     assert.equal(await page.locator('#v300Root .v300-logo img').count(),0,'Sidebar must not duplicate logo');
      await page.screenshot({path:path.join(dir,label+'-real-workspace.png'),fullPage:true});
      if(label==='desktop'){await page.getByRole('button',{name:'E-REPORT',exact:true}).click();await page.getByRole('button',{name:'Tải lịch bay',exact:true}).waitFor();assert.ok(await page.locator('#v300Page').getByLabel('Ngày khai thác',{exact:true}).isVisible(),'Actual Manager E-REPORT must mount');await page.getByRole('button',{name:'TRA CỨU VĂN BẢN',exact:true}).click();await page.locator('#managerRnsAccess').waitFor();await page.getByRole('button',{name:'Báo cáo BTGĐ',exact:true}).first().click();}
      const returned=await page.evaluate(()=>{
