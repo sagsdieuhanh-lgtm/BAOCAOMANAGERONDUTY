@@ -1,3 +1,9 @@
+## V3.85 – Mẫu câu gửi lịch bay thống nhất
+
+BÁO CÁO BAN TỔNG GIÁM ĐỐC VÀ THỦ TRƯỞNG CÁC ĐƠN VỊ, TRỰC BAN ĐIỀU HÀNH SAGS CXR XIN GỬI LỊCH BAY DỰ KIẾN NGÀY MAI 12/12/2026 (THỨ BẢY), SO SÁNH VỚI HÔM NAY 11/12/2026 (THỨ SÁU) VÀ CÙNG KỲ TUẦN TRƯỚC NGÀY 05/12/2026 (THỨ BẢY):
+
+Ngày, thứ và mốc cùng kỳ tuần trước được tính tự động từ ngày dự kiến (D−1 và D−7). Không thay đổi nội dung số liệu hoặc chức năng khác.
+
 ## V3.84 – Đăng nhập mới và Passkey
 
 - Thiết kế màn hình đăng nhập một logo, nút hiện/ẩn mật khẩu, nút đăng nhập sinh trắc học, đăng ký và quên mật khẩu. Cả giao diện thường và lễ hội giữ tương phản chữ/nền rõ ràng.

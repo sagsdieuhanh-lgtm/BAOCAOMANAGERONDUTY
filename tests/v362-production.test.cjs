@@ -10,7 +10,7 @@ const seq=Array.from({length:11},(_,i)=>api.planningBooking(api.dateshift('2026-
 
 assert.equal(api.movementText({d:39},{d:26},'2026-12-09'),'- Tổng số chuyến bay tăng 13 chuyến so với hôm nay 08/12.');assert.equal(api.movementText({d:26},{d:39},'2026-12-09'),'- Tổng số chuyến bay giảm 13 chuyến so với hôm nay 08/12.');assert.ok(api.bookingText({...a,paxAvg:null},'2026-12-10').includes('— khách/chuyến'));assert.ok(!api.bookingText(a,'2026-12-10').includes('giả định'));
 
-assert.equal(api.message('2026-12-12'),'BÁO CÁO BAN TGĐ VÀ THỦ TRƯỞNG CÁC ĐƠN VỊ, ĐIỀU HÀNH XIN GỬI LỊCH BAY DỰ KIẾN NGÀY MAI 12/12/2026 (THỨ BẢY) TẠI CXR SO SÁNH VỚI LỊCH BAY HÔM NAY 11/12/2026 (THỨ SÁU) VÀ CÙNG THỨ BẢY TUẦN TRƯỚC NGÀY 05/12/2026:');assert.ok(api.message('2027-01-01').includes('31/12/2026 (THỨ NĂM)'));assert.ok(api.message('2027-01-01').endsWith('25/12/2026:'));assert.ok(api.message('2028-03-01').includes('29/02/2028 (THỨ BA)'));assert.ok(api.message('2028-03-01').endsWith('23/02/2028:'));assert.throws(()=>api.message('2026-02-31'));
+assert.equal(api.message('2026-12-12'),"BÁO CÁO BAN TỔNG GIÁM ĐỐC VÀ THỦ TRƯỞNG CÁC ĐƠN VỊ, TRỰC BAN ĐIỀU HÀNH SAGS CXR XIN GỬI LỊCH BAY DỰ KIẾN NGÀY MAI 12/12/2026 (THỨ BẢY), SO SÁNH VỚI HÔM NAY 11/12/2026 (THỨ SÁU) VÀ CÙNG KỲ TUẦN TRƯỚC NGÀY 05/12/2026 (THỨ BẢY):");assert.ok(api.message('2027-01-01').includes('31/12/2026 (THỨ NĂM)'));assert.ok(api.message('2027-01-01').endsWith('25/12/2026 (THỨ SÁU):'));assert.ok(api.message('2028-03-01').includes('29/02/2028 (THỨ BA)'));assert.ok(api.message('2028-03-01').endsWith('23/02/2028 (THỨ TƯ):'));assert.throws(()=>api.message('2026-02-31'));
 
 // V3.69: image + message live exclusively in dedicated navigation panel.
 {
