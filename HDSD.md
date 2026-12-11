@@ -1,3 +1,7 @@
+# V3.98 — Dấu tích trên giấy
+
+- Chạm trực tiếp ô tích chỉ hiện dấu ✓ đậm, nền giấy giữ nguyên. Sửa CSS xung đột ở giao diện Manager trực tuyến, đồng thời giữ chế độ offline. Không xóa vùng đen in sẵn trên biểu mẫu.
+
 # V3.97
 
 - BBBT → NHẬP NHANH: một bảng gồm thông tin người liên quan, chi tiết bất thường và 5 nhóm checkbox. Tích/bỏ tích trực tiếp; không mặc định ghi nhận bất thường. Chữ ký và trường phụ mở ở mục thông tin khác. Máy tính bỏ túi dùng nút ▦, kéo thanh trên để dời vị trí; không tự điền kết quả. Chạm dấu tích trên giấy chỉ hiện ✓ đậm, không tô nền đen.
