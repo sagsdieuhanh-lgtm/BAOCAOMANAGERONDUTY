@@ -1,3 +1,7 @@
+## V3.96
+
+- EREPORT PDF: lấy tọa độ, font, màu, xuống dòng và vị trí chữ ký từ layout biểu mẫu thực tế trên màn hình; dùng cùng đường xuất cho nút in/PDF. Không thêm watermark không có trên bản hiển thị; tên file vẫn phân biệt NHÁP/HOÀN TẤT. Giữ đủ trang, ảnh mẫu, dữ liệu offline, sidebar bên trái và backend.
+
 ## V3.95 — Full Manager backup
 
 - SAO LƯU TOÀN BỘ: JSON mọi lịch sử và nguồn nghiệp vụ hiện có (29 bảng, gồm archive), EREPORT local của UID hiện tại. Đặt lịch riêng, xem JSON chỉ đọc để truy soát. Cần triển khai `server/v395-manager-full-backup.sql` trước frontend; không xuất FULL nếu thiếu nhóm nguồn. Không gồm Auth/token, RNS file, thiết bị khác hoặc ảnh/tin gửi ngoài hệ thống không lưu. Không thay đổi sidebar bên trái.

@@ -1,3 +1,7 @@
+# V3.96 — PDF theo bản hiển thị
+
+- XUẤT PDF (và nút In/PDF cũ) lấy bố cục thực tế của toàn bộ trang biểu mẫu đang mở, không dùng tọa độ/font vẽ độc lập. Không in viền ô tương tác, nền hover, nút chức năng hoặc dấu BẢN NHÁP không hiển thị trên giấy; trạng thái nháp/hoàn tất vẫn có trong tên file và hồ sơ local. Giữ nguyên dữ liệu, thứ tự trang, hướng giấy và chữ ký. Không cần Internet sau khi tài nguyên đã tải.
+
 # V3.95 — Sao lưu toàn bộ để truy soát
 
 - Khi có mạng vào EREPORT → SAO LƯU TOÀN BỘ → đặt lịch hoặc XUẤT JSON NGAY. File `BAO_CAO_MANAGER_FULL_...json` chứa nguồn và toàn bộ lịch sử đang có từ 29 bảng Manager, nhật ký xe giao ca, dữ liệu nguồn Viber, BTGĐ, ca trực, EREPORT legacy trên server và EREPORT local của UID trên thiết bị. Có schema, thời điểm trích xuất và số bản ghi từng bảng. Không cắt ngầm dữ liệu; nếu thiếu bảng/lỗi mạng thì báo chưa xuất FULL, lần sau thử lại. File giới hạn 100 MB, không ghi đè. Lịch FULL và lịch LOCAL độc lập.

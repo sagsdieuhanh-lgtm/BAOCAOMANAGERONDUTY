@@ -12,7 +12,7 @@ assert.doesNotMatch(saveBody,/\.db\.|ops_ereport_revisions/);assert.doesNotMatch
 assert.match(js,/ops_flights/);assert.match(js,/localKey\('flights',c\.userId,d\)/);
 assert.match(js,/if\(standalone\)return loadCachedFlights/);
 assert.match(js,/ops_daily_archive/);assert.match(js,/ops_archive_settings/);
-assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v395/);
+assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v396/);
 console.log('PASS E-REPORT local revisions / flight cache and independent Manager archive');
 
 assert.ok(ws.includes("./rns/native.js?v=3.79"));assert.match(ws,/from\('sags_docs_members'\)\.select\('role,active'\)/);assert.match(ws,/data\?\.active!==true/);assert.match(html,/SagsManagerRnsSession/);assert.ok(!fs.existsSync('rns/readsign.js'));console.log('PASS integrated READ & SIGN and independent RNS membership');
@@ -33,3 +33,4 @@ const slotSource=js.slice(js.indexOf(' function dueSlot('),js.indexOf(' const va
 assert.match(js,/ops_manager_full_backup/);assert.match(js,/FULL_BACKUP_SCHEMA/);assert.match(js,/function validateCloudBackup/);assert.match(js,/function renderFullTrace/);const fullSQL=fs.readFileSync('server/v395-manager-full-backup.sql','utf8');assert.match(fullSQL,/NOT_AUTHORIZED/);assert.match(fullSQL,/from public,anon/);assert.doesNotMatch(fullSQL,/auth\.users|service_role/);console.log('PASS full backup scope, auth guard and read-only trace');
 
 assert.match(js,/er395-closeout-row/);assert.match(js,/The 1st.*The 2nd.*The 3rd/);assert.doesNotMatch(js,/Boarding: the/);assert.match(js,/def.type==='checkbox'.*aria-pressed/);assert.match(js,/const top=el\('div',null,'er392-head'\)/);
+assert.match(js,/function rasterVisiblePage/);assert.match(js,/range.getBoundingClientRect\(\)/);assert.match(js,/getComputedStyle\(cell\)/);assert.match(js,/function printPaper\(f,values\)\{return exportPDF\(f,values\)\}/);assert.doesNotMatch(js,/c\.fillText\('BẢN NHÁP'/);
