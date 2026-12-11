@@ -2,6 +2,8 @@ name: Publish BAOCAOMANAGERONDUTY
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
@@ -97,10 +99,13 @@ jobs:
           fetch_music 'https://raw.githubusercontent.com/mayerwin/christmas-soundboard/60e242e735d37b87806a71c74446b5374c1c23bf/src/sounds/music/jingle-bells-cheerful-band.mp3' 'jingle-bells-band.mp3'
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
+        if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: _site
   deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: publish
     runs-on: ubuntu-latest
     environment: github-pages

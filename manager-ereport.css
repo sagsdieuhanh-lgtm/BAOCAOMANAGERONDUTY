@@ -41,3 +41,20 @@
   .er386 .er386-dates button{flex:1 1 auto;font-size:13px!important}
  }
 }
+
+/* V3.89: dedicated form editor and prominent quick input. */
+@media screen{
+ .er389-editor{min-width:0;background:#f4f8fb;color:#15324b;padding:10px;border-radius:12px}
+ .er389-editor.er389-fullscreen{position:fixed!important;inset:0!important;z-index:10000!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;box-sizing:border-box!important;overflow:auto!important;overscroll-behavior:contain;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));border-radius:0!important}
+ body:has(.er389-fullscreen){overflow:hidden!important}
+ .er389-toolbar{position:sticky;top:0;z-index:10;background:#f4f8fb;padding:7px 0;display:flex;gap:6px!important;align-items:center!important}
+ .er389-toolbar button{flex:1 1 auto;min-height:44px!important;font-size:13px!important;color:#15324b!important;background:white!important;border:1px solid #a9c2d1!important}
+ .er389-toolbar .er386-primary{color:white!important;background:#0c344b!important}
+ .er389-editor .er386-current{margin:4px 0!important}
+ .er389-editor-status{font-size:12px;margin:4px 0;color:#166534}
+ .er389-quick-item{display:flex;align-items:end;gap:5px;padding:6px;border:1px solid #d5e2e9;border-radius:7px;min-width:0}
+ .er389-quick-item label{flex:1;min-width:0!important;font-size:12px}
+ .er389-quick-item input,.er389-quick-item select,.er389-quick-item textarea{margin:0!important;font-size:16px!important;background:#fff!important;color:#15324b!important}
+ .er389-quick-item button{flex-shrink:0}
+ @media(max-width:650px){.er389-editor{padding:6px}.er389-toolbar button{flex:1 1 42%;font-size:12px!important}.er389-editor .er386-current{padding:7px}.er389-editor .er386-current strong{font-size:15px}.er389-editor .er386-field-list{max-height:45dvh}}
+}

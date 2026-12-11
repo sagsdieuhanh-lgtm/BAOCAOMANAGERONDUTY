@@ -1,3 +1,9 @@
+# V3.89 — EREPORT offline và đăng nhập mobile
+
+- Chọn chuyến/mẫu tự mở toàn màn hình; THU NHỎ để quay lại danh sách, không xóa dữ liệu. NHẬP NHANH trên thanh công cụ, lọc theo trang và tìm trường; nhập nhiều ô, bấm ÁP DỤNG & LƯU NHÁP. XUẤT PDF tạo file trên thiết bị, giữ dấu BẢN NHÁP; In / PDF bản nháp là tùy chọn in hệ thống.
+- Tải lịch bay khi có mạng, MỞ E-REPORT OFFLINE để chuẩn bị tài nguyên một lần và cấp quyền mở trên thiết bị được kiểm soát. Sau đó mở lại trang offline; phiên bản mới tái sử dụng ảnh mẫu không đổi. Không upload dữ liệu biểu mẫu lên Supabase; giữ nguyên 7 mục đang có, TVJ và BBBT, không khôi phục 208.
+- Mobile: login thu gọn, input 16px và nút 44px; không đổi cơ chế xác thực.
+
 ## V3.88 – TVJ thay mẫu 208
 
 Bổ sung TVJ-GOF-035 · VZ RAMP CHECKLIST từ registry và ảnh gốc E-REPORT-SAGS V1.67, commit bd4e3a0f3ac8bdbed29a6159b6aff4cc1b5aeabe (132 trường; hash ảnh Git khớp nguồn). Danh sách đang sử dụng: 42.1, 42.3, 55.1, 54, 94, TVJ, BBBT. Bỏ 208 khỏi danh sách tạo/sửa hồ sơ mới; không xóa dữ liệu IndexedDB cũ, giữ registry và ảnh 208 cho lịch sử lưu trữ trên máy chủ trước đây. Hồ sơ 208 cục bộ cũ không còn nút mở trực tiếp. TVJ dùng engine nhập offline chung, chưa chuyển đầy đủ logic chuyên biệt TVJ từ bản độc lập. Cache offline V3.88 tải ảnh TVJ. Không thay đổi module khác.
