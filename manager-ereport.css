@@ -128,3 +128,19 @@
 }
 
 @media screen{.er394-history{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:12px 0}.er394-flight{display:flex;flex-direction:column;gap:6px;padding:12px;background:#fff;color:#15324b;border:1px solid #c8dce6;border-radius:12px}.er394-flight strong{font-size:18px}.er394-flight span,.er394-flight small{overflow-wrap:anywhere;font-size:13px}.er394-flight button{min-height:44px!important;background:#0c344b!important;color:white!important;border-radius:9px!important}}
+
+@media screen{.er395-backup-status{padding:10px;background:#e7f3f6;border:1px solid #bad4df;border-radius:8px;color:#15324b;overflow-wrap:anywhere}}
+
+@media screen{.er395-trace{margin:16px 0;padding:12px;border:1px solid #bad4df;border-radius:10px;background:#fff}.er395-trace-list details{padding:8px;border-bottom:1px solid #dce5ec}.er395-trace-list summary{cursor:pointer;font-weight:700}.er395-trace-list pre{max-height:50dvh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}}
+
+/* V3.95: closeout timestamps in one row, isolated sheet header, direct checkbox taps. */
+@media screen{
+.er392-sheet .er392-head{position:relative!important;inset:auto!important;display:block!important;flex:0 0 auto!important;z-index:1!important;min-height:0!important;width:100%!important;box-sizing:border-box!important;box-shadow:none!important;background:#fff!important;color:#182331!important}
+.er392-sheet .er392-head h2,.er392-sheet .er392-head p{position:static!important;display:block!important;white-space:normal!important;line-height:1.35!important}
+.er392-sheet .er392-scroll{position:relative!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;z-index:0!important}
+.er392-sheet .er392-column-labels{position:static!important;inset:auto!important;z-index:auto!important}
+.er395-closeout-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 0;border-top:1px solid #dce2e8;border-bottom:1px solid #dce2e8}
+.er395-closeout-item{min-width:0;display:flex;flex-direction:column;gap:4px}.er395-closeout-label{text-align:center;font-weight:700;color:#15324b;font-size:14px;white-space:nowrap}
+.er395-closeout-item .er392-time{width:100%}.er395-closeout-item .er392-time input{width:0!important;flex:1 1 0!important}
+@media(max-width:420px){.er395-closeout-row{gap:4px}.er395-closeout-label{font-size:12px}.er395-closeout-item .er392-time button{flex:0 0 26px;width:26px!important}.er395-closeout-item .er392-time input{font-size:16px!important;padding:0 1px!important}}
+}

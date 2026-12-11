@@ -1,3 +1,12 @@
+# V3.95 — Sao lưu toàn bộ để truy soát
+
+- Khi có mạng vào EREPORT → SAO LƯU TOÀN BỘ → đặt lịch hoặc XUẤT JSON NGAY. File `BAO_CAO_MANAGER_FULL_...json` chứa nguồn và toàn bộ lịch sử đang có từ 29 bảng Manager, nhật ký xe giao ca, dữ liệu nguồn Viber, BTGĐ, ca trực, EREPORT legacy trên server và EREPORT local của UID trên thiết bị. Có schema, thời điểm trích xuất và số bản ghi từng bảng. Không cắt ngầm dữ liệu; nếu thiếu bảng/lỗi mạng thì báo chưa xuất FULL, lần sau thử lại. File giới hạn 100 MB, không ghi đè. Lịch FULL và lịch LOCAL độc lập.
+- TRUY SOÁT JSON ĐÃ SAO LƯU: mở file của cùng UID, chọn nhóm, lọc ngày, tìm nội dung, mở chi tiết bản ghi chỉ đọc. KHÔI PHỤC JSON chỉ bổ sung hồ sơ EREPORT local chưa tồn tại; không nhập lại Supabase. File không chứa mật khẩu/token, tệp văn bản RNS, EREPORT ở thiết bị khác hoặc nội dung gửi Viber bên ngoài không được lưu trong hệ thống. Chưa có cơ chế sao lưu nền khi đóng trình duyệt.
+
+# V3.95 — Sao lưu EREPORT theo lịch
+
+- SAO LƯU LOCAL → bật lịch → chọn giờ Việt Nam → LƯU LỊCH. Lịch mặc định tắt, thời gian gợi ý 08:00; lần đầu chạy ở mốc tiếp theo sau khi lưu. Chọn thư mục nếu trình duyệt hỗ trợ; nếu không, tự yêu cầu tải JSON (có thể bị chặn, kiểm tra thư mục tải xuống). Khi app đóng hoặc bị hệ điều hành treo, không chạy nền; mở lại sẽ sao lưu bù mốc gần nhất. Không tự xuất file mỗi lần nhập, lưu nháp, hoàn tất hay PDF. Một bản JSON chứa lịch đã tải, nháp, phiên bản, chữ ký và trạng thái của UID. Khôi phục cùng UID; chỉ bổ sung các khóa chưa có, bỏ qua khóa trùng, không ghi đè. Không đưa dữ liệu lên Supabase.
+
 # V3.94 — Hồ sơ chuyến bay cục bộ
 
 - CHUYẾN BAY CỦA TÔI liệt kê các biểu mẫu của UID đang đăng nhập trên thiết bị; lọc ngày, tìm chuyến, trạng thái. MỞ / CHỈNH SỬA mở bản mới nhất hoặc bản tự lưu. LƯU NHÁP lưu revision. HOÀN TẤT là xác nhận thủ công, không khóa hồ sơ; sửa dữ liệu chuyển về nháp. XUẤT PDF tạo bản lưu có mốc xuất và số lần; giữ nguyên bản cũ. PDF hoàn tất không có dấu BẢN NHÁP. Hồ sơ lưu trên máy, không chuyển giữa thiết bị hoặc tài khoản. Tài khoản offline là UID đã xác thực khi chuẩn bị offline, không phải mật khẩu local mới.
@@ -580,3 +589,5 @@ Menu bên trái chỉ còn 4 nhóm nghiệp vụ chính theo quyền: Báo cáo 
 - Sao lưu / Xem lịch sử: chọn ngày khai thác, tạo snapshot dữ liệu nguồn 27 nhóm, xuất JSON hoặc nhập lại chỉ đọc. Không ghi đè cơ sở dữ liệu. AD chỉnh giờ tự động (mặc định 08:15 giờ Việt Nam của ngày hôm sau). Cron Supabase lưu phiên bản ngay cả khi web đóng. Không xuất thông tin xác thực.
 - Chrome/Edge PC: chọn thư mục bằng hộp thoại, cấp quyền đọc/ghi. Khi mở web và đăng nhập DH/ADMIN, tự đồng bộ bản sao lưu đã có về thư mục này. Tắt máy/trình duyệt thì không ghi trực tiếp ổ D; lần mở sau đồng bộ lại nếu còn quyền. Tệp đính kèm ngoài DB chỉ được lưu tham chiếu nếu có trong dữ liệu nguồn. 
 - Build nội bộ V3.71; nhãn công khai V1.0 giữ nguyên theo quy ước hiện tại.
+
+- 42.1/42.3: cuối bảng nhập nhanh giờ có ba cột The 1st, The 2nd, The 3rd trên một hàng ngang (giờ kết sổ lần 1–3, không phải Boarding). Chạm ô tích trực tiếp trên giấy để tích, chạm lần nữa để xóa dấu tích; giữ lựa chọn NIL trong nhóm nhập số liệu. Tự lưu cục bộ, giữ lịch sử.

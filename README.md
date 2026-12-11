@@ -1,3 +1,11 @@
+## V3.95 — Full Manager backup
+
+- SAO LƯU TOÀN BỘ: JSON mọi lịch sử và nguồn nghiệp vụ hiện có (29 bảng, gồm archive), EREPORT local của UID hiện tại. Đặt lịch riêng, xem JSON chỉ đọc để truy soát. Cần triển khai `server/v395-manager-full-backup.sql` trước frontend; không xuất FULL nếu thiếu nhóm nguồn. Không gồm Auth/token, RNS file, thiết bị khác hoặc ảnh/tin gửi ngoài hệ thống không lưu. Không thay đổi sidebar bên trái.
+
+## V3.95
+
+- Sao lưu EREPORT LOCAL theo lịch đặt hằng ngày, tách riêng UID, chọn thư mục hoặc tải JSON, sao lưu bù khi mở lại; không tự xuất theo từng lần lưu/PDF. Khôi phục cùng tài khoản, không ghi đè dữ liệu hiện có. Sidebar bên trái và backend giữ nguyên.
+
 ## V3.94
 
 - CHUYẾN BAY CỦA TÔI: hồ sơ IndexedDB theo UID, xem tất cả ngày, mở lại nháp/hoàn tất/đã xuất PDF. Lưu snapshot chuyến để mở lại nếu lịch bay thay đổi; sửa sau hoàn tất trở về nháp, xuất PDF lưu revision và không khóa hồ sơ. Không đổi backend, sidebar bên trái giữ nguyên.
@@ -701,3 +709,5 @@ Trong **Kho hàng → 01 · Booking hàng hóa**, mỗi dòng ở bảng **Chuy�
 - Giữ lời nhận định V3.21, đưa bảng 10 nội dung trở lại 3 cột gọn, tương tự cách trình bày cũ; thu nhỏ khoảng cách và tối ưu PDF/Word A4 dọc, không cắt dữ liệu để ép số trang.
 - `##` chỉ xác định charter: các chuyến vẫn phục vụ bình thường, không phát cảnh báo hay mặc định ferry do ký hiệu này.
 - [HDSD_MANAGER_V3.22.md](HDSD_MANAGER_V3.22.md).
+
+- V3.95: The 1st / The 2nd / The 3rd là giờ kết sổ, hiển thị chung một hàng ngang. Chạm trực tiếp checkbox trên biểu mẫu để tích/bỏ tích. Header nhập nhanh tách khỏi CSS header hệ thống.
