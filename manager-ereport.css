@@ -80,3 +80,5 @@
 .er390-footer button{flex:1 1 auto;min-height:44px!important}
 @media(max-width:600px){.er390-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.er390-item{padding:5px}.er390-value{flex-wrap:wrap}.er390-value label{flex-basis:100%}.er390-value button{min-height:36px!important}.er390-footer button{font-size:12px!important}.er390-footer .er386-primary{flex:1 1 100%}}
 }
+
+@media screen{.er390-jump{width:100%;min-height:44px!important;font-size:16px!important;margin:4px 0 8px!important;color:#15324b!important;background:#fff!important}.er390-item small{font-size:12px;color:#9b4d14}.er390-time-pair .er390-item{flex:1 1 0}.er390-value button[aria-label^='Giờ hiện tại']{background:#e5f3f5!important;color:#0c344b!important;min-height:44px!important}}
