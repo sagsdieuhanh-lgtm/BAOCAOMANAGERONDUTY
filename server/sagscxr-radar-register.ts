@@ -71,7 +71,7 @@ Deno.serve(withManagerCors(async(req:Request)=>{
       return reply({success:true,events:data||[]});
     }
     if(body.action==="list"){
-      const authUsers: Array<{id:string;email?:string;created_at?:string;email_confirmed_at?:string|null;last_sign_in_at?:string|null;user_metadata?:Record<string,unknown>}>=[];
+      const authUsers: Array<{id:string;email?:string;created_at?:string;email_confirmed_at?:string|null;last_sign_in_at?:string|null;deleted_at?:string|null;user_metadata?:Record<string,unknown>}>=[];
       for(let page=1;page<=5;page++){
         const {data,error}=await admin.auth.admin.listUsers({page,perPage:100});
         if(error)return fail("LIST_AUTH_FAILED",500,"Không tải được danh sách tài khoản dùng chung.");
@@ -86,7 +86,7 @@ Deno.serve(withManagerCors(async(req:Request)=>{
       if(radarErr||rnsErr)return fail("LIST_ROLE_FAILED",500,"Không tải được quyền tài khoản.");
       const radarMap=new Map((radarUsers||[]).map(x=>[x.user_id,x]));
       const rnsMap=new Map((rnsUsers||[]).map(x=>[x.user_id,x]));
-      const users=authUsers.map(u=>{
+      const users=authUsers.filter(u=>!u.deleted_at).map(u=>{
         const radar=radarMap.get(u.id),rns=rnsMap.get(u.id);
         return {id:u.id,email:u.email||"",created_at:u.created_at||null,
           email_confirmed:!!u.email_confirmed_at,last_sign_in_at:u.last_sign_in_at||null,
@@ -103,7 +103,7 @@ Deno.serve(withManagerCors(async(req:Request)=>{
       if(body.confirm!==true)return fail("CONFIRMATION_REQUIRED",400);
       const {data:targetResult,error:targetErr}=await admin.auth.admin.getUserById(targetId);
       const target=targetResult?.user;
-      if(targetErr||!target)return fail("USER_NOT_FOUND",404);
+      if(targetErr||!target||target.deleted_at)return fail("USER_NOT_FOUND",404);
       const [{data:manager,error:mErr},{data:rns,error:rErr}]=await Promise.all([
         admin.from("ops_members").select("unit,active,display_name").eq("user_id",targetId).maybeSingle(),
         admin.from("sags_docs_members").select("role,active,display_name").eq("user_id",targetId).maybeSingle()
@@ -119,21 +119,28 @@ Deno.serve(withManagerCors(async(req:Request)=>{
         const confirmedEmail=String(body.confirm_email||"").trim().toLowerCase();
         if(confirmedEmail!==String(target.email||"").toLowerCase())
           return fail("EMAIL_CONFIRMATION_MISMATCH",400,"Phải nhập chính xác email tài khoản cần xóa.");
-        const {data:blockers,error:checkErr}=await admin.rpc("sags_shared_account_delete_blockers",{p_user_id:targetId});
-        if(checkErr||!Array.isArray(blockers))return fail("DELETE_CHECK_FAILED",500,
-          "Chưa kiểm tra được dữ liệu nghiệp vụ liên quan. Tài khoản không bị xóa.");
-        if(blockers.length){
-          const affected=blockers.reduce((n:number,x:any)=>n+Number(x?.count||0),0);
-          return reply({success:false,error:"ACCOUNT_HAS_HISTORY",
-            message:"Tài khoản có "+affected+" tham chiếu nghiệp vụ. Không thể xóa vĩnh viễn khi chưa lưu giữ lịch sử. Có thể thu hồi quyền cả hai ứng dụng.",
-            history_groups:blockers.length,history_count:affected},409);
+        // Older UI describes a different deletion policy; never apply the
+        // new irreversible action unless the updated UI explicitly requests it.
+        if(body.preserve_history!==true)return fail("UPDATE_REQUIRED",409,
+          "Hãy cập nhật Manager V3.91 để xóa tài khoản đăng nhập và giữ nguyên lịch sử.");
+        // Revoke memberships before removing credentials so existing JWTs cannot
+        // continue exercising application permissions. Retain user UUID for historical FKs.
+        if(manager?.active===true){
+          const {data:disabled,error}=await admin.from("ops_members").update({active:false})
+            .eq("user_id",targetId).neq("unit","ADMIN").select("user_id");
+          if(error||!disabled?.length)return fail("DELETE_ACCESS_FAILED",409,"Chưa khóa được quyền Manager. Chưa xóa tài khoản.");
         }
-        const {error:deleteErr}=await admin.auth.admin.deleteUser(targetId);
+        if(rns?.active===true){
+          const {data:disabled,error}=await admin.from("sags_docs_members").update({active:false})
+            .eq("user_id",targetId).neq("role","admin").select("user_id");
+          if(error||!disabled?.length)return fail("DELETE_ACCESS_FAILED",409,"Chưa khóa được quyền RNS. Chưa xóa tài khoản; quyền Manager có thể đã bị thu hồi. Tải lại để kiểm tra.");
+        }
+        const {error:deleteErr}=await admin.auth.admin.deleteUser(targetId,true);
         if(deleteErr)return fail("DELETE_FAILED",409,
-          "Không xóa được tài khoản do ràng buộc dữ liệu khác. Không thay đổi quyền tài khoản.");
-        console.info("Account deleted by dual-app ADMIN",requester.id,targetId);
-        return reply({success:true,deleted:true,user_id:targetId,
-          message:"Đã xóa tài khoản đăng nhập chung khỏi Supabase Auth và hai ứng dụng."});
+          "Supabase chưa xác nhận xóa đăng nhập. Quyền ứng dụng có thể đã bị thu hồi; tải lại và thử xóa lại.");
+        console.info("Account soft-deleted by dual-app ADMIN; business history retained",requester.id,targetId);
+        return reply({success:true,deleted:true,user_id:targetId,history_preserved:true,
+          message:"Đã xóa tài khoản đăng nhập chung. Giữ nguyên dữ liệu nghiệp vụ và lịch sử; tài khoản không còn trong danh sách sử dụng."});
       }
       const managerActive=body.manager_active;
       const rnsActive=body.rns_active;
@@ -191,7 +198,7 @@ Deno.serve(withManagerCors(async(req:Request)=>{
       if(!UUID.test(targetId)||(body.action==="update"&&targetId===requester.id))return fail("INVALID_TARGET",403);
       if(body.confirm!==true)return fail("CONFIRMATION_REQUIRED",400);
       const {data:target,error:targetErr}=await admin.auth.admin.getUserById(targetId);
-      if(targetErr||!target?.user)return fail("USER_NOT_FOUND",404);
+      if(targetErr||!target?.user||target.user.deleted_at)return fail("USER_NOT_FOUND",404);
       const {data:existing,error:memberErr}=await admin.from("ops_members")
         .select("unit,active,display_name").eq("user_id",targetId).maybeSingle();
       const {data:rnsAccount,error:rnsErr}=await admin.from("sags_docs_members")

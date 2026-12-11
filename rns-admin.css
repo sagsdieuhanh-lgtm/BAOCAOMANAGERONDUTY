@@ -79,3 +79,5 @@
 #tab-admin .manager-admin-filters label{flex:1 1 180px}
 #tab-admin [data-admin-section][hidden]{display:none!important}
 @media(max-width:900px){#tab-admin .admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+#sharedAccessDelete{flex:1 1 100%;min-height:44px;background:#b42318!important;color:#fff!important;border-color:#b42318!important;font-weight:850}#sharedAccessDelete:disabled{opacity:.5}
