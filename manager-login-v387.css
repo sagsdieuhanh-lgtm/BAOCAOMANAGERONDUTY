@@ -98,3 +98,6 @@
  html body #authpanel.manager-login-v387 .manager-register-row{margin:2px 0 0!important}
  html body #authpanel.manager-login-v387 .sags-festive-toggle{margin:3px auto 0!important;min-height:26px!important}
 }
+
+/* Preserve clearance around the embedded email/lock/visibility icons. */
+@media screen{html body #authpanel.manager-login-v387 form#managerLoginFields .manager-input>input#email,html body #authpanel.manager-login-v387 form#managerLoginFields .manager-input>input#password{padding-left:44px!important}html body #authpanel.manager-login-v387 form#managerLoginFields .manager-password-field>input#password{padding-right:48px!important}}
