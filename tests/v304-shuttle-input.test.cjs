@@ -10,7 +10,7 @@ assert.ok(html.includes('v300-workspace.js?v='), 'New workspace code must bypass
 assert.ok(ws.includes("['shuttle','Xe giao ca','bus-front','Nhập số người và xuất bảng xe'"),'Shuttle navigation must be obvious');
 assert.ok(ws.includes("const MAIN_NAV=['report','viber-report','quick-shift-report','shuttle','ereport','read-sign']"),'XE GIAO CA belongs to the main left rail');
 assert.ok(ws.includes("const tools=[['norms','Định mức'],['admin','Tài khoản']]")&&ws.includes('v370-settings'),'Auxiliary tools stay separate from XE GIAO CA');
-assert.ok(ws.includes("const MAIN_NAV=['report','viber-report','quick-shift-report','shuttle','ereport']"),'XE GIAO CA stays directly in main navigation');
+assert.ok(ws.includes("const MAIN_NAV=['report','viber-report','quick-shift-report','shuttle','ereport','read-sign']"),'XE GIAO CA stays directly in main navigation');
 assert.ok(ws.includes("shuttle:'tab-shuttle-report'"),'Shuttle page must reuse confirmed export data');
 assert.ok(ws.includes("root.SagsShuttleGridV24?.refresh?.()"),'Entering shuttle must load confirmed entry grid');
 assert.ok(ws.includes("root.SagsShuttleExport?.renderPreview?.()"),'Entering shuttle must update PNG/PDF preview');
