@@ -1,3 +1,7 @@
+# V3.97
+
+- BBBT → NHẬP NHANH: một bảng gồm thông tin người liên quan, chi tiết bất thường và 5 nhóm checkbox. Tích/bỏ tích trực tiếp; không mặc định ghi nhận bất thường. Chữ ký và trường phụ mở ở mục thông tin khác. Máy tính bỏ túi dùng nút ▦, kéo thanh trên để dời vị trí; không tự điền kết quả. Chạm dấu tích trên giấy chỉ hiện ✓ đậm, không tô nền đen.
+
 # V3.96 — PDF theo bản hiển thị
 
 - Viber: CHT +/− = số chuyến charter đi của ngày dự kiến trừ ngày liền trước, tách QN/QT, dùng ký hiệu ##/cờ charter nguồn. Không suy đoán charter với mã hãng chưa phân loại; thiếu thông tin để đếm thì hiển thị —.
