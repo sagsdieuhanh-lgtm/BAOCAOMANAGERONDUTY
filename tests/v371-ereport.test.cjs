@@ -12,5 +12,5 @@ assert.doesNotMatch(saveBody,/\.db\.|ops_ereport_revisions/);assert.doesNotMatch
 assert.match(js,/ops_flights/);assert.match(js,/localKey\('flights',c\.userId,d\)/);
 assert.match(js,/if\(standalone\)return loadCachedFlights/);
 assert.match(js,/ops_daily_archive/);assert.match(js,/ops_archive_settings/);
-assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v372/);
+assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v373/);
 console.log('PASS E-REPORT local revisions / flight cache and independent Manager archive');

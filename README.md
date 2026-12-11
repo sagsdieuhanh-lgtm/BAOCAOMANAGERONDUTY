@@ -1,3 +1,9 @@
+## V3.73 – Sửa lỗi mở E-REPORT và tải lịch
+
+E-REPORT lấy ngày khai thác đang chọn trong Manager. Khi chưa có lịch cục bộ, tự lấy lịch bay đã đồng bộ của Manager nếu đúng ngày, hoặc tải từ nguồn ops_flights; lưu lại theo ngày trên thiết bị. Nút Đồng bộ trong Manager gọi đúng luồng lịch E-REPORT. Các biểu mẫu mới chỉ lưu cục bộ; không ghi bảng ops_ereport_revisions. Menu bên trái, các module khác và nhãn công khai V1.0 giữ nguyên. Cập nhật cache offline riêng. Dữ liệu cục bộ phiên bản trước được giữ nguyên.
+
+Lưu ý: hiện module có 5 mẫu nháp, không phải toàn bộ quy trình E-REPORT gốc. Chọn chuyến, chọn mẫu, tạo hồ sơ nháp, nhập và lưu; bấm MỞ E-REPORT OFFLINE khi có mạng để chuẩn bị tài nguyên cho lần mở không Internet. Không xóa dữ liệu trình duyệt.
+
 ## V3.72 – E-REPORT OFFLINE
 
 Chỉ thay đổi E-REPORT. Tải lịch bay từ Supabase, lưu lịch theo tài khoản/ngày và lưu biểu mẫu trên thiết bị bằng IndexedDB. Menu bên trái (sidebar) và các chức năng báo cáo khác giữ nguyên. Không xóa lịch sử Supabase cũ. MỞ E-REPORT OFFLINE chuẩn bị trang riêng có Service Worker giới hạn phạm vi; lưu địa chỉ để mở lại offline. Hướng dẫn: [E-REPORT OFFLINE](docs/V372_EREPORT_OFFLINE.md). Build nội bộ V3.72; nhãn công khai V1.0 giữ nguyên.

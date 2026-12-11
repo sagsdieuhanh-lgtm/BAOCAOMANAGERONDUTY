@@ -690,7 +690,7 @@
  }
  async function refresh(){
    if(!mounted||!user())return false;
-   if(view==='ereport'){render();return true;}
+   if(view==='ereport'){render();return root.SagsEreportV371?.refresh?.()??false;}
    if(view==='quick-shift-report'){render();try{await $('v368QuickFrame')?.contentWindow?.SagsQuickShiftCloud?.sync();}catch{}return true;}
    const ticket=++serial,day=date();
    loading=true;showLoading(true);
@@ -728,7 +728,7 @@
    const nav=$('v300Nav');
    const group=BTGD_ROUTES.includes(view)?'report':view;
    nav.querySelectorAll('[data-v300-route]').forEach(x=>{const on=x.dataset.v300Route===group;x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
-   const kicker=$('v370Kicker');if(kicker)kicker.textContent=group==='report'?'BÁO CÁO BTGĐ · D+1':group==='viber-report'?'BÁO CÁO VIBER':group==='quick-shift-report'?'BÁO CÁO NHANH CA TRỰC':group==='ereport'?'E-REPORT · V3.72 OFFLINE':'XE GIAO CA';
+   const kicker=$('v370Kicker');if(kicker)kicker.textContent=group==='report'?'BÁO CÁO BTGĐ · D+1':group==='viber-report'?'BÁO CÁO VIBER':group==='quick-shift-report'?'BÁO CÁO NHANH CA TRỰC':group==='ereport'?'E-REPORT · V3.73 OFFLINE':'XE GIAO CA';
    renderReportNav();
    const obj=NAV.find(x=>x[0]===view)||NAV[0];
    $('v300Heading').textContent=obj[1];
@@ -1101,13 +1101,13 @@
    if(view==='ereport'&&k!==view&&(root.SagsEreportV371?.busy()||!root.SagsEreportV371?.canLeave()))return;
    if(saving)return status('Đang lưu dữ liệu phòng. Chưa chuyển màn hình.',true);
    const f=$('v368QuickFrame');if(view==='quick-shift-report'&&k!==view&&f?.contentWindow?.SagsQuickShiftCloud?.busy())return status('Đang lưu báo cáo ca trực. Chưa chuyển màn hình.',true);
-   view=k;try{localStorage.setItem('sags.manager.route.'+user().id,k);}catch{}
+   const previous=view;view=k;try{localStorage.setItem('sags.manager.route.'+user().id,k);}catch{}
    $('v300Root')?.classList.remove('v348-menu-open');$('v300Root')?.querySelector('.v348-mobile-menu')?.setAttribute('aria-expanded','false');
    if(k==='quick-shift-report'&&location.hash!=='#quick-shift-report')history.replaceState(null,'','#quick-shift-report');else if(k!=='quick-shift-report'&&location.hash==='#quick-shift-report')history.replaceState(null,'',location.pathname+location.search);
-   render();
+   render();if(k==='ereport'&&previous!==k)root.SagsEreportV371?.enter?.();
    $('v300Root')?.scrollIntoView({behavior:'smooth',block:'start'});
  }
  root.SagsWorkspaceV300={mount,refresh,go,forecast,highlights,_test:{zone,clock,canOpen}};
  root.SagsWorkspaceV300.quickContext=quickContext;
- root.SagsWorkspaceV300.ereportContext=()=>canOpen('ereport')&&db()?{db:db(),userId:user().id,role:role(),beginWrite:()=>typeof managerBeginWrite==='function'?managerBeginWrite():()=>{}}:null;
+ root.SagsWorkspaceV300.ereportContext=()=>canOpen('ereport')&&db()?{db:db(),userId:user().id,role:role(),selectedDay:date(),loadedFlights:stateDay===date()&&Array.isArray(state?.flights)?state.flights:null,beginWrite:()=>typeof managerBeginWrite==='function'?managerBeginWrite():()=>{}}:null;
 })(window);
