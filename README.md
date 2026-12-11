@@ -1,3 +1,7 @@
+## V3.92
+
+- Nhập nhanh giờ 42.1/42.3 dạng bottom sheet, ARR/DEP cùng bảng, Start/Finish thẳng hàng, nút giờ hiện tại và tự lưu IndexedDB; giữ các nhóm nghiệp vụ khác. Sidebar bên trái, chức năng quản trị và EREPORT offline giữ nguyên.
+
 ## V3.91
 
 - Quản trị tài khoản: XÓA TÀI KHOẢN ngay cửa sổ phân quyền, tách khỏi thu hồi quyền. Xóa Auth theo chế độ giữ UUID lịch sử, khóa quyền cả hai ứng dụng, loại tài khoản đã xóa khỏi danh sách. Bảo vệ ADMIN và xác nhận email. Sidebar bên trái và EREPORT giữ nguyên.

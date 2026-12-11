@@ -1,3 +1,7 @@
+# V3.92 — Nhập nhanh dạng cửa sổ trượt
+
+- Chọn 42.1/42.3 → NHẬP NHANH. Bảng ARR / DEP hiển thị tên công đoạn bên trái, Start và Finish bên phải. Chỉ hiện ô tồn tại trong biểu mẫu; gõ 4 số HHMM hoặc lấy giờ CXR bằng nút đồng hồ. Giờ hợp lệ tự lưu trên thiết bị, giờ sai được đánh dấu và không ghi đè. Đóng giữ bản tự lưu; Xong lưu nháp theo phiên bản. Chọn nhóm nghiệp vụ khác qua danh sách phía trên. Các mẫu khác dùng cùng cửa sổ với nhóm hiện có. Không đổi form gốc hoặc kết nối Supabase.
+
 # V3.91 — Xóa tài khoản
 
 - ADMIN của cả Manager và RNS chọn tài khoản thường → PHÂN QUYỀN → XÓA TÀI KHOẢN (hoặc nút trong danh sách). Nhập đúng email, xác nhận lần cuối. Xóa đăng nhập bằng Supabase Auth soft delete (không thể khôi phục thông tin đăng nhập cũ); giữ UUID phục vụ lịch sử, khóa cả hai quyền. Không xóa báo cáo, văn bản, nhật ký hoặc dữ liệu EREPORT trên thiết bị. Không xóa ADMIN hoặc chính mình. THU HỒI QUYỀN vẫn là chức năng riêng để cấp lại sau.

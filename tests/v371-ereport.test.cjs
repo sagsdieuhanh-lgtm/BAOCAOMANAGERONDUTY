@@ -12,7 +12,7 @@ assert.doesNotMatch(saveBody,/\.db\.|ops_ereport_revisions/);assert.doesNotMatch
 assert.match(js,/ops_flights/);assert.match(js,/localKey\('flights',c\.userId,d\)/);
 assert.match(js,/if\(standalone\)return loadCachedFlights/);
 assert.match(js,/ops_daily_archive/);assert.match(js,/ops_archive_settings/);
-assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v390/);
+assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v392/);
 console.log('PASS E-REPORT local revisions / flight cache and independent Manager archive');
 
 assert.ok(ws.includes("./rns/native.js?v=3.79"));assert.match(ws,/from\('sags_docs_members'\)\.select\('role,active'\)/);assert.match(ws,/data\?\.active!==true/);assert.match(html,/SagsManagerRnsSession/);assert.ok(!fs.existsSync('rns/readsign.js'));console.log('PASS integrated READ & SIGN and independent RNS membership');
@@ -22,3 +22,5 @@ const native=fs.readFileSync('rns/native.js','utf8');assert.ok(native.includes('
 assert.equal(sandbox.window.SagsEreportRetiredFormsV388[0].id,'fsags208');assert.equal(forms.find(f=>f.id==='tvj_gof_035').code,'TVJ-GOF-035');assert.ok(!forms.some(f=>f.id==='fsags208'));
 
 const groupMap=JSON.parse(js.match(/const QUICK_GROUPS=(\{.*\});const quickGroupByForm=/)[1]);for(const f of forms){const keys=groupMap[f.id].flatMap(g=>g.keys);assert.equal(keys.length,f.fields.length);assert.equal(new Set(keys).size,keys.length);assert.deepEqual([...keys].sort(),Array.from(f.fields,x=>x.key).sort())}assert.ok(groupMap.fsags421.some(g=>g.title==='MỐC GIỜ · ĐẾN'));console.log('PASS grouped field coverage');
+
+assert.match(js,/const TIMELINE_ROWS=/);assert.match(js,/quick\.showModal\(\)/);assert.match(js,/er392-time/);
