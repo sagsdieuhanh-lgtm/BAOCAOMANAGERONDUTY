@@ -719,7 +719,7 @@
    const host=$('v300Page'),uid=user()?.id;if(!host||!uid)return;
    const prior=$('managerRnsNative');if(prior?.dataset.owner===uid&&host.contains(prior))return;
    const initial='library';
-   host.innerHTML='<div id="managerRnsNative" class="manager-rns"><p id="managerRnsAccess" class="rns-status" role="status">Đang kiểm tra quyền RNS…</p></div>';
+   host.innerHTML='<div id="managerRnsNative" class="manager-rns"><p id="managerRnsAccess" class="rns-status" role="status">Đang kiểm tra quyền…</p></div>';
    const native=$('managerRnsNative');native.dataset.owner=uid;
    const still=()=>view==='read-sign'&&user()?.id===uid&&native.isConnected;
    native.addEventListener('click',e=>{const b=e.target.closest('[data-rns-tab]');if(b)host.dataset.rnsTab=b.dataset.rnsTab;});
@@ -728,7 +728,7 @@
      if(!still())return;if(error)throw error;
      if(data?.active!==true||!['viewer','editor','admin'].includes(data.role)){$('managerRnsAccess').textContent='Tài khoản chưa được ADMIN cấp quyền tra cứu văn bản.';return;}
      const mod=await import(RNS_NATIVE);if(still())await mod.mount(native,uid,initial);
-   }catch(e){if(still()){const n=native.querySelector('#managerRnsAccess');if(n){n.hidden=false;n.textContent='Không tải được RnS: '+e.message+'. Bấm Đồng bộ để thử lại.'}}}})();
+   }catch(e){if(still()){const n=native.querySelector('#managerRnsAccess');if(n){n.hidden=false;n.textContent='Không tải được văn bản: '+e.message+'. Bấm Đồng bộ để thử lại.'}}}})();
  }
  function mountRnsOnly(){
    if(!user()||role()!=='RNS_ONLY'||!db())return false;
@@ -803,11 +803,11 @@
    if(!header||!shared||!edit||!existing||!create||!invite)return;
    header.querySelector('h2').textContent='QUẢN LÝ TÀI KHOẢN · ADMIN';
    const intro=header.querySelector('p');
-   if(intro)intro.textContent='Tìm nhân viên, phân quyền RNS và Báo cáo độc lập, xóa tài khoản có kiểm tra dữ liệu hoặc đặt lại mật khẩu. Tài khoản đăng nhập dùng chung.';
+   intro?.remove();
    const steps=header.querySelector('.rnsAdminSteps');
    if(steps)steps.innerHTML='<span><b>1</b> Tìm tài khoản</span><span><b>2</b> Sửa / Reset mật khẩu</span><span><b>3</b> Tạo hoặc cấp quyền</span>';
    shared.querySelector('h2').textContent='01 · TÌM & QUẢN LÝ TÀI KHOẢN';
-   const tip=shared.querySelector('p');if(tip)tip.textContent='Gõ email hoặc họ tên, chọn PHÂN QUYỀN 2 ỨNG DỤNG / XÓA TÀI KHOẢN / SỬA HỒ SƠ. Tài khoản có lịch sử chỉ có thể thu hồi quyền, không xóa lịch sử.';
+   const tip=shared.querySelector('p');tip?.remove();
    edit.querySelector('h2').textContent='02 · HỒ SƠ / ĐẶT LẠI MẬT KHẨU';
    existing.querySelector('h2').textContent='03 · CẤP / CẬP NHẬT QUYỀN MANAGER';
    create.querySelector('h2').textContent='04 · TẠO TÀI KHOẢN MỚI';
@@ -1130,7 +1130,7 @@
  function go(k){
    if(!canOpen(k))return;
    if(view==='ereport'&&k!==view&&(root.SagsEreportV371?.busy()||!root.SagsEreportV371?.canLeave()))return;
-   if(view==='read-sign'&&k!==view&&typeof managerPendingWrites!=='undefined'&&managerPendingWrites)return status('Đang xử lý dữ liệu RnS. Chưa chuyển màn hình.',true);
+   if(view==='read-sign'&&k!==view&&typeof managerPendingWrites!=='undefined'&&managerPendingWrites)return status('Đang xử lý dữ liệu. Chưa chuyển màn hình.',true);
    if(saving)return status('Đang lưu dữ liệu phòng. Chưa chuyển màn hình.',true);
    const f=$('v368QuickFrame');if(view==='quick-shift-report'&&k!==view&&f?.contentWindow?.SagsQuickShiftCloud?.busy())return status('Đang lưu báo cáo ca trực. Chưa chuyển màn hình.',true);
    const previous=view;view=k;try{localStorage.setItem('sags.manager.route.'+user().id,k);}catch{}

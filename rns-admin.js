@@ -31,24 +31,24 @@
      '<td>'+esc(x.radar_unit?roles[x.radar_unit]||x.radar_unit:'CHƯA CẤP')+
      (x.radar_unit&&!x.radar_active?' · ĐÃ KHÓA':'')+'</td>'+
      '<td>'+((x.radar_unit==='ADMIN'||x.rns_role==='admin')?'—':
-       '<button type="button" class="rnsPick rnsAccessButton" data-shared-access="'+esc(x.id)+'">PHÂN QUYỀN 2 ỨNG DỤNG</button>'+        '<button type="button" class="rnsPick rnsDeleteButton" data-shared-delete="'+esc(x.id)+'">XÓA TÀI KHOẢN</button>'+        '<button type="button" class="rnsPick" data-rns-existing="'+esc(x.email)+'" data-rns-role="'+esc(x.radar_unit||'VIEWER')+
+       '<button type="button" class="rnsPick rnsAccessButton" data-shared-access="'+esc(x.id)+'">PHÂN QUYỀN</button>'+        '<button type="button" class="rnsPick rnsDeleteButton" data-shared-delete="'+esc(x.id)+'">XÓA TÀI KHOẢN</button>'+        '<button type="button" class="rnsPick" data-rns-existing="'+esc(x.email)+'" data-rns-role="'+esc(x.radar_unit||'VIEWER')+
        '" data-rns-name="'+esc(x.display_name||'')+'">CẤP QUYỀN</button>'+
        (x.id&&x.radar_unit?'<button type="button" class="rnsPick" data-rns-edit="'+esc(x.id)+'">SỬA HỒ SƠ</button>':'') )+
        (x.id?'<button type="button" class="rnsPick rnsResetQuick" data-rns-reset="'+esc(x.id)+'">RESET MK 123456</button>':'')+'</td></tr>').join('');
-   div.innerHTML='<div class="rnsTableHead">'+(loaded?visible.length+' / '+accounts.length:'—')+' tài khoản dùng chung</div>'+
-     '<div class="tablewrap"><table class="rnsSharedTable"><thead><tr><th>TÀI KHOẢN / TRẠNG THÁI</th><th>HỌ TÊN</th><th>QUYỀN RNS</th><th>QUYỀN MANAGER</th><th>THAO TÁC</th></tr></thead><tbody>'+
+   div.innerHTML='<div class="rnsTableHead">'+(loaded?visible.length+' / '+accounts.length:'—')+' tài khoản</div>'+
+     '<div class="tablewrap"><table class="rnsSharedTable"><thead><tr><th>TÀI KHOẢN / TRẠNG THÁI</th><th>HỌ TÊN</th><th>QUYỀN TRA CỨU</th><th>QUYỀN MANAGER</th><th>THAO TÁC</th></tr></thead><tbody>'+
      (rows||'<tr><td colspan="5">Không có tài khoản phù hợp.</td></tr>')+'</tbody></table></div>';
  }
  async function loadShared(){
    if(typeof unit==='undefined'||unit!=='ADMIN')return;
    if(loading)return loading;
-   mark('rnsSharedStatus','Đang tải danh sách tài khoản RNS dùng chung…');
+   mark('rnsSharedStatus','Đang tải danh sách…');
    loading=(async()=>{
      try{
        const data=await invoke('list');
        accounts=data.users||[];loaded=true;
        filter();
-       mark('rnsSharedStatus','Danh sách được lấy từ cùng Supabase Authentication của RNS. Chọn tài khoản để cấp quyền Radar.');
+       mark('rnsSharedStatus','Đã tải danh sách.');
      }catch(e){loaded=false;drawOverview();mark('rnsSharedStatus','Chưa tải được tài khoản: '+e.message,true)}
      finally{loading=null}
    })();
@@ -72,7 +72,7 @@
    try{
      const result=await invoke('invite',{email,display_name:name,unit:target,manager_access:managerAccess,rns_access:rnsAccess});
      mark('rnsInviteStatus','Supabase ĐÃ TIẾP NHẬN lời mời cho '+result.email+
-       '. Đây KHÔNG phải xác nhận email đã đến hộp thư. Nếu chưa nhận được, mở nhân viên kiểm tra Spam hoặc dùng chức năng đăng ký / quên mật khẩu trên Manager. Quyền RNS: '+(rnsAccess?'VIEWER':'KHÔNG CẤP')+'; Báo cáo: '+(managerAccess?roles[target]||target:'KHÔNG CẤP')+'.');
+       '. Đây KHÔNG phải xác nhận email đã đến hộp thư. Nếu chưa nhận được, mở nhân viên kiểm tra Spam hoặc dùng chức năng đăng ký / quên mật khẩu trên Manager. Quyền tra cứu: '+(rnsAccess?'VIEWER':'KHÔNG CẤP')+'; Báo cáo: '+(managerAccess?roles[target]||target:'KHÔNG CẤP')+'.');
      $('rnsInviteEmail').value='';$('rnsInviteName').value='';
      $('rnsInviteManagerAccess').checked=false;$('rnsInviteRnsAccess').checked=false;
      if(typeof loadAssignedMembers==='function')await loadAssignedMembers();
@@ -235,13 +235,13 @@
    wrapper.id='sharedAccessOverlay';wrapper.className='sharedAccessOverlay hidden';
    wrapper.innerHTML='<div class="sharedAccessCard" role="dialog" aria-modal="true" aria-labelledby="sharedAccessTitle">'+
      '<div class="sharedAccessTop"><div><b id="sharedAccessTitle">PHÂN QUYỀN ỨNG DỤNG</b><small id="sharedAccessEmail"></small></div><button type="button" id="sharedAccessClose">ĐÓNG ×</button></div>'+
-     '<p>Hai quyền dưới đây độc lập. Bỏ chọn ứng dụng nào sẽ ngừng quyền truy cập ứng dụng đó, không xóa tài khoản đăng nhập.</p>'+
+
      '<label class="sharedAccessLine"><input type="checkbox" id="sharedManagerCheck"><span>CHO PHÉP VÀO BÁO CÁO KHAI THÁC NGÀY</span></label>'+
      '<label for="sharedManagerRole">Quyền/phòng nghiệp vụ trong Báo cáo</label>'+
      '<select id="sharedManagerRole"><option value="DH">ĐIỀU HÀNH</option><option value="KTS">PVSĐ</option><option value="PVHK">PVHK</option><option value="KHO">KHO HÀNG</option><option value="QA">QA</option><option value="IT">IT</option><option value="VIEWER">CHỈ XEM</option></select>'+
-     '<label class="sharedAccessLine"><input type="checkbox" id="sharedRnsCheck"><span>CHO PHÉP VÀO RNS (TRA CỨU VĂN BẢN)</span></label>'+
-     '<label for="sharedRnsRole">Vai trò trong RNS</label><select id="sharedRnsRole"><option value="viewer">VIEWER</option><option value="editor">EDITOR</option></select>'+
-     '<p class="sharedAccessNotice">Cấp quyền RNS yêu cầu ADMIN đồng thời có quyền quản trị RNS. Tài khoản ADMIN được bảo vệ, không thể sửa hoặc xóa ở đây.</p>'+
+     '<label class="sharedAccessLine"><input type="checkbox" id="sharedRnsCheck"><span>CHO PHÉP TRA CỨU VĂN BẢN</span></label>'+
+     '<label for="sharedRnsRole">Quyền tra cứu</label><select id="sharedRnsRole"><option value="viewer">VIEWER</option><option value="editor">EDITOR</option></select>'+
+     '<p class="sharedAccessNotice">Yêu cầu quyền ADMIN phù hợp. Không thể sửa hoặc xóa tài khoản ADMIN.</p>'+
      '<div class="sharedAccessActions"><button type="button" id="sharedAccessSave">LƯU PHÂN QUYỀN</button>'+
      '<button type="button" id="sharedAccessRevoke">THU HỒI CẢ HAI QUYỀN</button></div>'+
      '<p id="sharedAccessFeedback" role="status" aria-live="polite"></p>'+
@@ -366,7 +366,7 @@
    if(node.dataset.adminCenter==='1'){adminPanel=node;return}
    adminPanel=node;node.dataset.adminCenter='1';
    const header=node.querySelector('.rnsAdminHeader');header.querySelector('h2').textContent='QUẢN TRỊ HỆ THỐNG';
-   header.querySelector('p').textContent='Một tài khoản · Phân quyền Manager và TRA CỨU VĂN BẢN độc lập. Chỉ ADMIN được quản trị.';
+   header.querySelector('p')?.remove();
    const steps=header.querySelector('.rnsAdminSteps');if(steps)steps.remove();
    const nav=document.createElement('div');nav.className='manager-admin-nav';
    nav.innerHTML='<div id="managerAdminStats" class="v300-stats admin-stats"></div><div class="manager-admin-tabs" role="group" aria-label="Quản trị"><button data-admin-tab="accounts" type="button">TÀI KHOẢN & PHÂN QUYỀN</button><button data-admin-tab="create" type="button">TẠO TÀI KHOẢN</button><button data-admin-tab="audit" type="button">NHẬT KÝ</button><button data-admin-tab="system" type="button">CẤU HÌNH & HỆ THỐNG</button></div>';
@@ -376,7 +376,7 @@
    const filters=document.createElement('div');filters.className='manager-admin-filters';filters.innerHTML='<label>Trạng thái<select id="managerAdminScope"><option value="all">TẤT CẢ</option><option value="active">ĐANG CẤP QUYỀN</option><option value="pending">CHỜ CẤP QUYỀN</option><option value="verify">CHỜ XÁC MINH</option><option value="locked">ĐÃ THU HỒI</option></select></label><label>Phòng / vai trò Manager<select id="managerAdminDept"><option value="all">TẤT CẢ</option>'+Object.entries(roles).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join('')+'</select></label><button id="managerAdminExport" type="button">XUẤT DANH SÁCH CSV / EXCEL</button>';
    shared.querySelector('#rnsSharedStatus').before(filters);$('managerAdminScope').onchange=filter;$('managerAdminDept').onchange=filter;$('managerAdminExport').onclick=exportAccounts;
    const audit=document.createElement('section');audit.className='panel';audit.dataset.adminSection='audit';audit.innerHTML='<h2>NHẬT KÝ QUẢN TRỊ</h2><p class="small muted">Tối đa 200 sự kiện gần nhất đã được lưu. Không ghi mật khẩu; lịch sử trước khi có chức năng ghi nhật ký có thể không đầy đủ.</p><button type="button" id="managerAdminAuditReload">↻ LÀM MỚI</button><div id="managerAdminAuditList"></div>';node.append(audit);$('managerAdminAuditReload').onclick=loadAudit;
-   const sys=document.createElement('section');sys.className='panel';sys.dataset.adminSection='system';sys.innerHTML='<h2>CẤU HÌNH & TRẠNG THÁI HỆ THỐNG</h2><p id="managerAdminHealth" role="status">API quản trị: chưa xác nhận</p><p>Phiên bản nội bộ: V3.78 · Phiên đăng nhập Supabase dùng chung.</p><button type="button" id="managerAdminCheck">KIỂM TRA KẾT NỐI</button> <button type="button" data-v300-route="norms">MỞ CẤU HÌNH ĐỊNH MỨC</button><h3>Quyền nghiệp vụ đang áp dụng</h3><div class="tablewrap"><table class="rnsSharedTable"><thead><tr><th>Nhóm</th><th>Quyền hiện tại</th></tr></thead><tbody><tr><td>ADMIN</td><td>Quản trị tài khoản, báo cáo, nghiệp vụ theo quyền RnS riêng.</td></tr><tr><td>ĐH</td><td>Báo cáo, Viber, báo cáo nhanh, EREPORT, xe giao ca.</td></tr><tr><td>Phòng ban / VIEWER</td><td>Quyền nghiệp vụ theo vai trò hiện hành.</td></tr><tr><td>RnS</td><td>VIEWER / EDITOR / ADMIN độc lập.</td></tr></tbody></table></div><p class="small muted">EREPORT lưu cục bộ. Không thể xem hoặc sao lưu dữ liệu EREPORT của máy khác từ ADMIN. Cấu hình quyền từng module độc lập, cảnh báo động và sao lưu/khôi phục toàn hệ thống chưa được triển khai.</p>';node.append(sys);$('managerAdminCheck').onclick=loadShared;
+   const sys=document.createElement('section');sys.className='panel';sys.dataset.adminSection='system';sys.innerHTML='<h2>CẤU HÌNH & TRẠNG THÁI HỆ THỐNG</h2><p id="managerAdminHealth" role="status">API quản trị: chưa xác nhận</p><p>Phiên bản nội bộ: V3.83</p><button type="button" id="managerAdminCheck">KIỂM TRA KẾT NỐI</button> <button type="button" data-v300-route="norms">MỞ CẤU HÌNH ĐỊNH MỨC</button><h3>Quyền nghiệp vụ đang áp dụng</h3><div class="tablewrap"><table class="rnsSharedTable"><thead><tr><th>Nhóm</th><th>Quyền hiện tại</th></tr></thead><tbody><tr><td>ADMIN</td><td>Quản trị tài khoản, báo cáo.</td></tr><tr><td>ĐH</td><td>Báo cáo, Viber, báo cáo nhanh, EREPORT, xe giao ca.</td></tr><tr><td>Phòng ban / VIEWER</td><td>Quyền nghiệp vụ theo vai trò hiện hành.</td></tr><tr><td>Tra cứu văn bản</td><td>VIEWER / EDITOR / ADMIN</td></tr></tbody></table></div><p class="small muted">EREPORT lưu cục bộ. Không thể xem hoặc sao lưu dữ liệu EREPORT của máy khác từ ADMIN. Cấu hình quyền từng module độc lập, cảnh báo động và sao lưu/khôi phục toàn hệ thống chưa được triển khai.</p>';node.append(sys);$('managerAdminCheck').onclick=loadShared;
    nav.onclick=e=>{const tab=e.target.closest('[data-admin-tab]');if(tab){showAdminTab(tab.dataset.adminTab);return}const count=e.target.closest('[data-admin-count]');if(count){showAdminTab('accounts');$('managerAdminScope').value=count.dataset.adminCount==='total'?'all':count.dataset.adminCount;filter();}};
    drawOverview();showAdminTab(adminTab);
  }

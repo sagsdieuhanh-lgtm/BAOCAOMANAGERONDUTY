@@ -1,3 +1,7 @@
+## V3.83 – Giao diện gọn
+
+Loại bỏ lời giải thích lặp lại về đăng nhập chung, Radar/RnS và cấp quyền độc lập tại đăng nhập, đăng ký, quản trị tài khoản, hộp thoại phân quyền. Dùng nhãn Manager và Tra cứu văn bản; giữ thông báo lỗi, trạng thái, xác nhận thao tác và cảnh báo bảo mật cần thiết. Không đổi dữ liệu, quyền, cơ chế xác thực hay nghiệp vụ báo cáo.
+
 ## V3.82 – Câu gửi báo cáo lịch bay
 
 Tự thêm thứ của ngày dự kiến, ngày hôm nay và mốc cùng thứ tuần trước. Mốc hôm nay = ngày dự kiến − 1 ngày; mốc tuần trước = ngày dự kiến − 7 ngày (tính ngày lịch, gồm đổi tháng/năm). Ví dụ 12/12/2026 (THỨ BẢY), 11/12/2026 (THỨ SÁU), 05/12/2026 (THỨ BẢY). Không thay đổi số liệu nguồn hoặc tự tạo dữ liệu so sánh thiếu. Giữ sidebar tối giản V3.81.

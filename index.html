@@ -34,20 +34,20 @@
 </style><link rel="stylesheet" href="./v222-shuttle-layout.css?v=2.22"><link rel="stylesheet" href="./v224-staff-ui.css?v=2.24"><link rel="stylesheet" href="./v225-role-access.css?v=2.25"><link rel="stylesheet" href="./v300-workspace.css?v=3.80"><link rel="stylesheet" href="./v339-festive.css?v=3.39&r=3.81"><link rel="stylesheet" href="./v361-readability.css?v=3.61"><link rel="stylesheet" href="./rns/native.css?v=3.79"><style>.managerAuthLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.managerAuthLinks button{flex:1 1 140px;min-height:42px;font-weight:750}#authpanel form:not(.hidden){display:block}#authpanel form label{display:block;margin:10px 0}</style><style id="v380-shell-contrast">body.v300-ready>header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px clamp(10px,2vw,25px)!important}body.v300-ready>header .v23-site-brand{min-width:0;gap:10px}body.v300-ready>header .v23-site-brand img{width:44px!important;height:44px!important;flex:0 0 44px}body.v300-ready>header .v23-site-brand h1{font-size:clamp(15px,1.6vw,21px)!important;line-height:1.2;margin:0}body.v300-ready>header .v220-company-name{font-size:10px!important;line-height:1.4}.v380-sidebar-title{padding:13px 10px!important;min-height:0!important}.v380-sidebar-title strong{font-size:13px!important;letter-spacing:.07em}.v380-sidebar-title small{font-size:10px!important}#v300Root .er371 .er371-row{flex-wrap:wrap}#v300Root .er371 button[aria-pressed=true],.er371 button[aria-pressed=true]{background:#0c344b!important;color:#fff!important;border-color:#0c344b!important}#v300Root .er371 select{min-width:0;max-width:100%}#v300Root .er371-paper-wrap{overflow:auto}#v300Root .er371-paper{min-width:min(320px,100%)}@media(max-width:650px){body.v300-ready>header .v220-company-name{display:none}body.v300-ready>header .v23-site-brand img{width:36px!important;height:36px!important;flex-basis:36px}body.v300-ready>header #accountVersionRow{max-width:100%;gap:5px;flex-wrap:wrap}body.v300-ready>header .v23-site-brand h1{font-size:15px!important}.v380-sidebar-title{display:none!important}}</style></head>
 <body><header><div class="v23-site-brand"><img src="./assets/logo-sags.png" alt="Logo SAGS" width="65" height="65" /><div><h1>MANAGER ON DUTY · SAGS CXR</h1><div class="subtitle v220-company-name">CÔNG TY CỔ PHẦN PHỤC VỤ MẶT ĐẤT SÀI GÒN CAM RANH</div></div></div><div class="row" id="accountVersionRow"><span class="subtitle" id="sessionLabel">Chưa đăng nhập</span><span id="appVersion" class="status gray hidden" aria-label="Phiên bản ứng dụng">V1.0</span><button id="signout" class="hidden">Đăng xuất</button></div></header>
 <main class="layout">
-<section id="authpanel" class="panel loginbox"><div id="managerLoginFields"><h2>Đăng nhập</h2><p class="muted small">Dùng chung email và mật khẩu RNS. Quản trị chỉ cấp thêm quyền Radar cho tài khoản đã có; không phải đăng ký lại. TRA CỨU VĂN BẢN dùng chung màn hình đăng nhập; quyền nghiệp vụ độc lập.</p><label>Email<input id="email" type="email" autocomplete="username" placeholder="Email công ty" /></label><label>Mật khẩu<input id="password" type="password" autocomplete="current-password" placeholder="Mật khẩu" /></label><div class="row" style="margin-top:12px"><button class="primary" id="signin">ĐĂNG NHẬP</button><span class="small badtext" id="authErr" role="status" aria-live="polite"></span></div><div class="managerAuthLinks"><button type="button" id="managerOpenSignup">ĐĂNG KÝ TÀI KHOẢN</button><button type="button" id="managerOpenRecovery">QUÊN MẬT KHẨU</button></div></div>
+<section id="authpanel" class="panel loginbox"><div id="managerLoginFields"><h2>Đăng nhập</h2><label>Email<input id="email" type="email" autocomplete="username" placeholder="Email công ty" /></label><label>Mật khẩu<input id="password" type="password" autocomplete="current-password" placeholder="Mật khẩu" /></label><div class="row" style="margin-top:12px"><button class="primary" id="signin">ĐĂNG NHẬP</button><span class="small badtext" id="authErr" role="status" aria-live="polite"></span></div><div class="managerAuthLinks"><button type="button" id="managerOpenSignup">ĐĂNG KÝ TÀI KHOẢN</button><button type="button" id="managerOpenRecovery">QUÊN MẬT KHẨU</button></div></div>
 <form id="managerSignup" class="hidden" autocomplete="on">
-<h2>Đăng ký tài khoản</h2><p class="small muted">Dùng email cá nhân được phép sử dụng trong công việc. Xác minh email và chờ ADMIN cấp quyền nghiệp vụ.</p>
+<h2>Đăng ký tài khoản</h2>
 <label>Họ và tên<input id="managerSignupName" maxlength="120" autocomplete="name" required></label>
 <label>Email<input id="managerSignupEmail" type="email" maxlength="254" autocomplete="email" required></label>
 <label>Mật khẩu<input id="managerSignupPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
 <label>Nhập lại mật khẩu<input id="managerSignupConfirm" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
 <div class="row managerAuthLinks"><button id="managerSignupSubmit" type="submit" class="primary">ĐĂNG KÝ</button><button type="button" data-manager-auth-back>QUAY LẠI</button></div>
 <p id="managerSignupStatus" class="small" role="status" aria-live="polite"></p></form>
-<form id="managerRecover" class="hidden"><h2>Quên mật khẩu</h2><p class="small muted">Nhập email đã đăng ký để nhận liên kết đặt mật khẩu mới.</p>
+<form id="managerRecover" class="hidden"><h2>Quên mật khẩu</h2>
 <label>Email<input id="managerRecoverEmail" type="email" maxlength="254" autocomplete="email" required></label>
 <div class="row managerAuthLinks"><button id="managerRecoverSubmit" type="submit" class="primary">GỬI EMAIL ĐẶT LẠI</button><button type="button" data-manager-auth-back>QUAY LẠI</button></div>
 <p id="managerRecoverStatus" class="small" role="status" aria-live="polite"></p></form>
-<form id="managerEmailReset" class="hidden" autocomplete="off"><h2>Đặt mật khẩu mới</h2><p class="small muted">Đặt mật khẩu cho tài khoản đã xác thực qua liên kết email.</p>
+<form id="managerEmailReset" class="hidden" autocomplete="off"><h2>Đặt mật khẩu mới</h2>
 <p id="managerEmailResetIdentity" class="small"></p><label>Mật khẩu mới<input id="managerEmailResetPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label><label>Nhập lại mật khẩu<input id="managerEmailResetConfirm" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></label>
 <div class="row managerAuthLinks"><button id="managerEmailResetSubmit" type="submit" class="primary">LƯU MẬT KHẨU MỚI</button><button type="button" id="managerEmailResetCancel">HỦY</button></div><p id="managerEmailResetStatus" class="small" role="status" aria-live="polite"></p></form>
 <form id="managerPasswordChange" class="hidden" autocomplete="off">
@@ -158,24 +158,24 @@
  </section><div class="panel"><div class="row space"><h2>SO SÁNH QUỐC NỘI / QUỐC TẾ VỚI NGÀY TRƯỚC</h2><button id="saveDailyTotals" class="primary">LƯU SỐ LIỆU ĐỐI CHIẾU</button></div><div id="comparisonTable"></div><p class="note">Số liệu theo báo cáo gốc hoặc được Trực ban xác nhận. Không tự suy đoán dữ liệu ngày chưa có nguồn.</p></div><div class="panel"><div class="row space"><h2>BÁO CÁO DỰ BÁO ĐIỀU HÀNH – BAN TGĐ</h2><div class="btnbar"><button data-main-pdf type="button">XUẤT PDF BẢN TIN V2.7</button><button id="downloadReport">TẢI BÁO CÁO HTML</button></div></div><p class="small" id="reportDate"></p><div id="reportOverview"></div></div><div class="panel" id="doorcloseReportPanel"><h2>KIỂM SOÁT DOOR CLOSE NGÀY LIỀN TRƯỚC (VƯỢT 15 PHÚT)</h2><div id="doorcloseReport"></div></div><div class="panel"><h2>GSE HIỆN CÓ / PHÙ HỢP A330 / KHẢ DỤNG ĐÃ XÁC NHẬN</h2><div id="reportGse" class="tablewrap"></div></div><div class="panel"><h2>RADAR CHỒNG LẤN PHỤC VỤ · KHUNG 30 PHÚT (KHÁC PEAK HOURS)</h2><div id="reportPeaks" class="tablewrap"></div></div><div class="panel"><h2>10 NỘI DUNG KIỂM SOÁT</h2><div id="controlsTable" class="tablewrap"></div><p class="note">Các dòng chưa được Trực ban nhập nhận định được tự tổng hợp từ nguồn hiện có, trạng thái <b>TỰ ĐỘNG / CHỜ XÁC NHẬN</b>. Chỉ chỉnh dòng nào có thông tin bổ sung.</p><div class="row" style="margin-top:12px"><button id="saveControls" class="primary">LƯU NHẬN ĐỊNH BỔ SUNG (TÙY CHỌN)</button><button id="release" class="hidden">PHÁT HÀNH BẢN TIN</button></div></div></section>
 <section id="tab-admin" class="hidden">
 <div class="panel rnsAdminHeader">
- <h2>QUẢN LÝ TÀI KHOẢN DÙNG CHUNG RNS / RADAR</h2>
- <p>Một tài khoản đăng nhập Supabase Authentication dùng cho cả RNS và Radar. ADMIN quản lý đăng ký, phân quyền và danh sách tại đây; không tạo mật khẩu hoặc cơ sở dữ liệu tài khoản riêng.</p>
+ <h2>QUẢN TRỊ HỆ THỐNG</h2>
+ 
  <div class="rnsAdminSteps"><span><b>1</b> Tạo tài khoản & phân quyền</span><span><b>2</b> Gửi email (tùy chọn)</span><span><b>3</b> Quản lý tài khoản</span></div>
 </div>
 <div class="panel" id="rnsCreatePanel">
  <h2>1. TẠO TÀI KHOẢN · PHÂN QUYỀN RIÊNG</h2>
- <p class="small muted">ADMIN tạo tài khoản trực tiếp. Không cần chờ thư mời; một email đăng nhập chung hai hệ thống. Phân quyền được lưu ngay khi tạo, nhân viên có thể dùng mật khẩu ban đầu ngay, khuyến nghị tự đổi khi cần.</p>
- <div class="rnsPermissionChecks"><label><input id="rnsCreateManagerAccess" type="checkbox"> CẤP QUYỀN BÁO CÁO KHAI THÁC NGÀY</label><label><input id="rnsCreateRnsAccess" type="checkbox"> CẤP QUYỀN RNS (TRA CỨU VĂN BẢN)</label><p>Hai quyền độc lập. Bắt buộc chọn ít nhất một ứng dụng; không tự động cấp quyền cả hai.</p></div>
+ 
+ <div class="rnsPermissionChecks"><label><input id="rnsCreateManagerAccess" type="checkbox"> CẤP QUYỀN BÁO CÁO KHAI THÁC NGÀY</label><label><input id="rnsCreateRnsAccess" type="checkbox"> CẤP QUYỀN TRA CỨU VĂN BẢN</label></div>
  <div class="formrow">
   <label>Email nhân viên <input id="rnsCreateEmail" type="email" inputmode="email" maxlength="254" autocomplete="off" placeholder="nhanvien@congty.com" /></label>
   <label>Họ tên <input id="rnsCreateName" maxlength="120" autocomplete="off" placeholder="Họ tên nhân viên" /></label>
-  <label>Quyền Manager / Radar
+  <label>Quyền Manager
    <select id="rnsCreateUnit"><option value="VIEWER">CHỈ XEM</option><option value="DH">ĐIỀU HÀNH</option><option value="KTS">PVSĐ</option><option value="PVHK">PVHK</option><option value="KHO">KHO HÀNG</option><option value="QA">QA</option><option value="IT">IT</option></select>
   </label>
-  <label>Quyền RNS <select id="rnsCreateRnsRole"><option value="viewer">VIEWER (xem tài liệu)</option><option value="editor">EDITOR (chỉ ADMIN cả RNS và Manager được cấp)</option></select></label>
+  <label>Quyền tra cứu <select id="rnsCreateRnsRole"><option value="viewer">VIEWER (xem tài liệu)</option><option value="editor">EDITOR</option></select></label>
  </div>
  <label style="display:flex;gap:8px;align-items:center;margin-top:12px"><input id="rnsCreateVerifiedEmail" type="checkbox" style="width:18px;height:18px;flex:0 0 auto" /> Tôi đã kiểm tra chính xác địa chỉ email thuộc về nhân viên này.</label>
- <div class="row" style="margin-top:12px"><button type="button" id="rnsCreateButton" class="primary">TẠO TÀI KHOẢN & CẤP QUYỀN NGAY</button><span class="rnsHint">Mật khẩu tạm được sinh trên máy chủ, chỉ hiển thị 01 lần.</span></div>
+ <div class="row" style="margin-top:12px"><button type="button" id="rnsCreateButton" class="primary">TẠO TÀI KHOẢN & CẤP QUYỀN NGAY</button></div>
  <div class="rnsStatus" id="rnsCreateStatus" role="status" aria-live="polite"></div>
  <div id="rnsCreateSecretPanel" class="hidden" style="margin-top:15px;border:1px solid #b7dcd2;background:#f0fbf7;padding:13px;border-radius:11px">
   <h3>ĐÃ TẠO TÀI KHOẢN – BÀN GIAO MẬT KHẨU TẠM</h3>
@@ -187,12 +187,12 @@
 </div>
 <div class="panel" id="rnsInvitePanel">
  <h2>2. GỬI THƯ MỜI QUA EMAIL (TÙY CHỌN)</h2>
- <p class="small muted">Chỉ sử dụng nếu muốn nhân viên tự kích hoạt qua email. Chức năng này phụ thuộc dịch vụ phát thư của Supabase và không cần thiết khi đã tạo trực tiếp.</p>
- <div class="rnsPermissionChecks"><label><input id="rnsInviteManagerAccess" type="checkbox"> CẤP QUYỀN BÁO CÁO KHAI THÁC NGÀY</label><label><input id="rnsInviteRnsAccess" type="checkbox"> CẤP QUYỀN RNS (TRA CỨU VĂN BẢN)</label><p>Chọn quyền trước khi mời; email và mật khẩu vẫn dùng chung.</p></div>
+ 
+ <div class="rnsPermissionChecks"><label><input id="rnsInviteManagerAccess" type="checkbox"> CẤP QUYỀN BÁO CÁO KHAI THÁC NGÀY</label><label><input id="rnsInviteRnsAccess" type="checkbox"> CẤP QUYỀN TRA CỨU VĂN BẢN</label></div>
  <div class="formrow">
   <label>Email nhân viên <input id="rnsInviteEmail" inputmode="email" autocomplete="off" type="email" placeholder="nhanvien@congty.com" maxlength="254"></label>
   <label>Họ tên <input id="rnsInviteName" placeholder="Họ tên nhân viên" maxlength="120" autocomplete="off"></label>
-  <label>Phòng / quyền Radar
+  <label>Phòng / quyền Manager
    <select id="rnsInviteUnit">
     <option value="VIEWER">CHỈ XEM</option><option value="DH">ĐIỀU HÀNH</option><option value="KTS">PVSĐ</option><option value="PVHK">PVHK</option>
     <option value="KHO">KHO HÀNG</option><option value="QA">QA</option><option value="IT">IT</option>
@@ -200,22 +200,22 @@
   </label>
  </div>
  <div class="row" style="margin-top:12px"><button type="button" class="primary" id="rnsInviteButton">GỬI THƯ MỜI TÀI KHOẢN</button>
-  <span class="rnsHint">Mật khẩu không hiển thị và không lưu trên Radar.</span></div>
+  </div>
  <div id="rnsInviteStatus" role="status" class="rnsStatus"></div>
 </div>
 <div class="panel" id="rnsSharedPanel">
- <h2>3. DANH SÁCH TÀI KHOẢN RNS DÙNG CHUNG</h2>
- <p class="small muted">Hiển thị tài khoản hiện có trong cùng Supabase Authentication. Tìm theo email hoặc họ tên rồi chọn để cấp quyền sử dụng Radar; không thay đổi mật khẩu hoặc vai trò RNS.</p>
+ <h2>3. DANH SÁCH TÀI KHOẢN</h2>
+ 
  <div class="row">
   <label class="rnsSearch">Tìm nhanh tài khoản <input id="rnsLookup" placeholder="Gõ email hoặc họ tên nhân viên" autocomplete="off"></label>
-  <button type="button" id="rnsSharedReload">↻ TẢI DANH SÁCH RNS</button>
+  <button type="button" id="rnsSharedReload">↻ TẢI DANH SÁCH</button>
  </div>
  <div class="rnsStatus" id="rnsSharedStatus" role="status"></div>
  <div id="rnsSharedList"></div>
 </div>
 <div class="panel" id="rnsManagerEditPanel">
  <h2>4. CẬP NHẬT HỒ SƠ / ĐẶT LẠI MẬT KHẨU TÀI KHOẢN</h2>
- <p class="small muted">ADMIN chọn một tài khoản đang có từ danh sách. Có thể chỉnh họ tên, email, đơn vị, trạng thái quyền Manager hoặc đặt lại mật khẩu tạm. Quyền RNS không thay đổi; mật khẩu cũ không thể xem lại.</p>
+ 
  <div class="formrow">
    <label>Tài khoản đã chọn<input id="rnsEditIdentity" readonly placeholder="Chọn từ danh sách bên trên"></label>
    <label>Email đăng nhập<input id="rnsEditEmail" type="email" maxlength="254" autocomplete="off"></label>
@@ -226,7 +226,7 @@
      <option value="KHO">KHO HÀNG</option><option value="QA">QA</option><option value="IT">IT</option>
    </select></label>
  </div>
- <label class="rnsSwitch"><input id="rnsEditActive" type="checkbox"> Cho phép đăng nhập và sử dụng Manager theo đơn vị đã cấp</label>
+ <label class="rnsSwitch"><input id="rnsEditActive" type="checkbox"> Cho phép sử dụng Manager</label>
  <div class="row" style="margin-top:12px;gap:10px;flex-wrap:wrap">
    <button type="button" class="primary" id="rnsEditSave" disabled>LƯU CẬP NHẬT HỒ SƠ</button>
    <button type="button" id="rnsEditReset" disabled>RESET MK 123456</button>
@@ -241,14 +241,14 @@
  </div>
 </div>
 <div class="panel" id="rnsExistingPanel">
-<h2>5. CẤP / CẬP NHẬT QUYỀN RADAR CHO TÀI KHOẢN ĐÃ CÓ</h2>
-<p class="small muted">Chọn tài khoản từ danh sách RNS ở trên hoặc nhập email đã tồn tại. Thao tác này chỉ thay đổi quyền Radar; không đổi thông tin đăng nhập và quyền RNS.</p><div class="formrow"><label>Email tài khoản RNS<input id="memberEmail" type="email" autocomplete="off" placeholder="nhanvien@congty.com" /></label><label>Quyền sử dụng Radar<select id="memberUnit"><option value="VIEWER">CHỈ XEM</option><option value="DH">ĐIỀU HÀNH – lập và phát hành báo cáo</option><option value="KTS">PVSĐ – nhân sự, xe hỏng, SKYONE</option><option value="PVHK">PVHK – đội đến / đội đi</option><option value="KHO">KHO HÀNG – kế hoạch cargo</option><option value="QA">QA – chung cột QA / IT</option><option value="IT">IT – chung cột QA / IT</option></select></label><label>Họ tên (không bắt buộc)<input id="memberName" placeholder="Tên nhân viên" maxlength="120" /></label></div><div class="row" style="margin-top:12px"><button class="primary" id="saveMember">CẤP / CẬP NHẬT QUYỀN RADAR</button><button id="refreshMembers">↻ XEM TÀI KHOẢN ĐÃ CẤP</button></div><div id="memberMessage" class="small muted" style="margin-top:10px">Chỉ ADMIN được phân quyền. Quyền RNS không thay đổi.</div><div class="tablewrap" id="membersTable" style="margin-top:12px"></div></div></section>
+<h2>5. CẤP / CẬP NHẬT QUYỀN MANAGER CHO TÀI KHOẢN ĐÃ CÓ</h2>
+<div class="formrow"><label>Email tài khoản<input id="memberEmail" type="email" autocomplete="off" placeholder="nhanvien@congty.com" /></label><label>Quyền Manager<select id="memberUnit"><option value="VIEWER">CHỈ XEM</option><option value="DH">ĐIỀU HÀNH – lập và phát hành báo cáo</option><option value="KTS">PVSĐ – nhân sự, xe hỏng, SKYONE</option><option value="PVHK">PVHK – đội đến / đội đi</option><option value="KHO">KHO HÀNG – kế hoạch cargo</option><option value="QA">QA – chung cột QA / IT</option><option value="IT">IT – chung cột QA / IT</option></select></label><label>Họ tên (không bắt buộc)<input id="memberName" placeholder="Tên nhân viên" maxlength="120" /></label></div><div class="row" style="margin-top:12px"><button class="primary" id="saveMember">CẤP / CẬP NHẬT QUYỀN MANAGER</button><button id="refreshMembers">↻ XEM TÀI KHOẢN ĐÃ CẤP</button></div><div id="memberMessage" class="small muted" style="margin-top:10px"></div><div class="tablewrap" id="membersTable" style="margin-top:12px"></div></div></section>
 <div class="small muted" id="appNote">Bản tin sơ bộ vẫn xuất được khi còn dữ liệu chờ xác nhận; không được kết luận đủ nguồn lực khi chưa được đơn vị xác nhận.</div>
 </div></section></main>
-<script src="./vendor/supabase.js?v=3.82"></script>
+<script src="./vendor/supabase.js?v=3.83"></script>
 <script>
 'use strict';
-const APP_VERSION='V3.82';
+const APP_VERSION='V3.83';
 const DISPLAY_VERSION='V1.0';
 const ENDPOINT='https://ivixjhwghprfxdtaupxc.supabase.co', PUBKEY='sb_publishable_St8XpAnKgrRm9ItpWmwQXQ_micQk6zm';
 const E=id=>document.getElementById(id), h=s=>String(s??'').replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]));
@@ -790,8 +790,8 @@ async function loadAssignedMembers(){
  if(unit!=='ADMIN')return;
  const {data,error}=await sb.rpc('ops_list_assigned_accounts');
  if(error){E('memberMessage').textContent='Không đọc được danh sách quyền: '+error.message;return}
- E('membersTable').innerHTML='<table><thead><tr><th>EMAIL RNS</th><th>HỌ TÊN</th><th>QUYỀN RADAR</th><th>TRẠNG THÁI</th><th>THAO TÁC</th></tr></thead><tbody>'+
- (data||[]).map(x=>'<tr><td>'+h(x.email)+'</td><td>'+h(x.display_name||'—')+'</td><td>'+h(({ADMIN:'ADMIN',DH:'ĐIỀU HÀNH',KTS:'PVSĐ',PVHK:'PVHK',KHO:'KHO HÀNG',QA:'QA',IT:'IT',VIEWER:'CHỈ XEM'})[x.unit]||x.unit)+'</td><td>'+(x.active?'ĐANG CẤP QUYỀN':'ĐÃ KHÓA QUYỀN')+'</td><td>'+(x.unit==='ADMIN'?'—':x.active?'<button data-disable-radar-email="'+h(x.email)+'">KHÓA QUYỀN RADAR</button>':'Nhập email bên trên để cấp lại')+'</td></tr>').join('')+'</tbody></table>';
+ E('membersTable').innerHTML='<table><thead><tr><th>EMAIL</th><th>HỌ TÊN</th><th>QUYỀN MANAGER</th><th>TRẠNG THÁI</th><th>THAO TÁC</th></tr></thead><tbody>'+
+ (data||[]).map(x=>'<tr><td>'+h(x.email)+'</td><td>'+h(x.display_name||'—')+'</td><td>'+h(({ADMIN:'ADMIN',DH:'ĐIỀU HÀNH',KTS:'PVSĐ',PVHK:'PVHK',KHO:'KHO HÀNG',QA:'QA',IT:'IT',VIEWER:'CHỈ XEM'})[x.unit]||x.unit)+'</td><td>'+(x.active?'ĐANG CẤP QUYỀN':'ĐÃ KHÓA QUYỀN')+'</td><td>'+(x.unit==='ADMIN'?'—':x.active?'<button data-disable-radar-email="'+h(x.email)+'">KHÓA QUYỀN MANAGER</button>':'Nhập email bên trên để cấp lại')+'</td></tr>').join('')+'</tbody></table>';
  if(window.RnsRadarAdmin?.loadShared && activeTab==='admin')window.RnsRadarAdmin.loadShared();
 }
 async function saveMember(){
@@ -802,17 +802,17 @@ async function saveMember(){
  try{
   const {error}=await sb.rpc('ops_assign_existing_account',{p_email:email,p_unit:E('memberUnit').value,p_display_name:E('memberName').value.trim()});
   if(error)throw error;
-  E('memberMessage').textContent='Đã cấp quyền Radar cho '+email+'. Mật khẩu RNS giữ nguyên.';
+  E('memberMessage').textContent='Đã cấp quyền cho '+email+'.';
   E('memberEmail').value='';E('memberName').value='';
   await loadAssignedMembers();
- }catch(error){E('memberMessage').textContent=error.message.includes('ACCOUNT_NOT_FOUND')?'Không tìm thấy email trong tài khoản RNS/Supabase. Kiểm tra lại email đăng ký.':'Không cấp quyền được: '+error.message}
+ }catch(error){E('memberMessage').textContent=error.message.includes('ACCOUNT_NOT_FOUND')?'Không tìm thấy tài khoản. Kiểm tra email.':'Không cấp quyền được: '+error.message}
  finally{E('saveMember').disabled=false}
 }
 async function disableRadarAccount(email){
  if(unit!=='ADMIN'||!confirm('Khóa quyền vào Radar của '+email+'? Tài khoản RNS vẫn sử dụng bình thường.'))return;
  const {error}=await sb.rpc('ops_disable_existing_account',{p_email:email});
  if(error){E('memberMessage').textContent='Không khóa được: '+error.message;return}
- E('memberMessage').textContent='Đã khóa quyền Radar của '+email+'. Tài khoản RNS không bị thay đổi.';
+ E('memberMessage').textContent='Đã thu hồi quyền Manager của '+email+'.';
  await loadAssignedMembers();
 }
 function switchTab(tab){if(unit&&!window.SagsRoleAccessV225?.canOpen(unit,tab))return;activeTab=tab;/* Internal compatibility state, never navigate or expose old screens. */E('tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.tab===tab));}
@@ -822,7 +822,7 @@ const get=k=>+parts.find(x=>x.type===k).value;E('day').value=new Date(Date.UTC(g
 catch(e){E('day').value=new Date(Date.now()+86400000).toISOString().slice(0,10);}
 // Authentication starts only after all operational modules below have loaded.
 </script>
-<script src="./excel-import.js"></script><script src="./sags-schedule.js?v=3.28&r=3.62"></script><script src="./excel-ui.js"></script><script src="./v217-second-forecast.js?v=3.22"></script><script src="./v217-second-ui.js?v=3.16&r=3.48"></script><script src="./sags-auto.js?v=3.28&r=3.48"></script><script src="./v212-personnel.js?v=3.15"></script><script src="./v211-unit-input.js?v=2.25"></script><script src="./v211-report-insights.js?v=3.16"></script><script src="./v320-staff-roster.js?v=3.20&r=3.66"></script><script src="./v320-cargo-booking.js?v=3.20"></script><script src="./v319-report-editorial.js?v=3.22"></script><script src="./v321-executive-editorial.js?v=3.23"></script><script src="./v329-unit-report.js?v=3.29"></script><script src="./v219-ops-forecast.js?v=2.19.2"></script><script src="./v223-l2-brief.js?v=3.22"></script><script src="./v231-min-service.js?v=2.31"></script><script src="./v354-report-history.js?v=3.54&r=2"></script><script src="./v19-report.js?v=3.66"></script><script src="./v19-ui.js?v=2.20"></script><script src="./v21-shuttle-model.js?v=3.11&r=3.51"></script><script src="./v337-festive.js?v=3.39&r=3.79"></script><script src="./v349-shuttle-festive.js?v=3.56"></script><script src="./v21-shuttle-export.js?v=3.39&r=3.59"></script><script src="./v20-departments.js?v=2.25"></script><script src="./v24-shuttle-grid.js?v=3.59"></script><script src="./v27-report-alerts.js?v=2.11"></script><script src="./rns-admin.js?v=3.79"></script><script src="./office-export-v29.js?v=3.46"></script><script src="./radar-report-v28.js?v=2.20"></script><script src="./report-export-v29.js?v=3.47&r=3.54"></script><script src="./v219-peak-ui.js?v=2.19"></script><script src="./v219-contract-input.js?v=2.19"></script><script src="./v225-role-access.js?v=2.30"></script><script src="./v362-production.js?v=3.67&r=3.82"></script><script src="./v371-ereport-forms.js?v=3.80"></script><script src="./v371-ereport.js?v=3.80"></script><script src="./v300-workspace.js?v=3.82&compact=1&shift=120&r=20261210"></script><script>
+<script src="./excel-import.js"></script><script src="./sags-schedule.js?v=3.28&r=3.62"></script><script src="./excel-ui.js"></script><script src="./v217-second-forecast.js?v=3.22"></script><script src="./v217-second-ui.js?v=3.16&r=3.48"></script><script src="./sags-auto.js?v=3.28&r=3.48"></script><script src="./v212-personnel.js?v=3.15"></script><script src="./v211-unit-input.js?v=2.25"></script><script src="./v211-report-insights.js?v=3.16"></script><script src="./v320-staff-roster.js?v=3.20&r=3.66"></script><script src="./v320-cargo-booking.js?v=3.20"></script><script src="./v319-report-editorial.js?v=3.22"></script><script src="./v321-executive-editorial.js?v=3.23"></script><script src="./v329-unit-report.js?v=3.29"></script><script src="./v219-ops-forecast.js?v=2.19.2"></script><script src="./v223-l2-brief.js?v=3.22"></script><script src="./v231-min-service.js?v=2.31"></script><script src="./v354-report-history.js?v=3.54&r=2"></script><script src="./v19-report.js?v=3.66"></script><script src="./v19-ui.js?v=2.20"></script><script src="./v21-shuttle-model.js?v=3.11&r=3.51"></script><script src="./v337-festive.js?v=3.39&r=3.79"></script><script src="./v349-shuttle-festive.js?v=3.56"></script><script src="./v21-shuttle-export.js?v=3.39&r=3.59"></script><script src="./v20-departments.js?v=2.25"></script><script src="./v24-shuttle-grid.js?v=3.59"></script><script src="./v27-report-alerts.js?v=2.11"></script><script src="./rns-admin.js?v=3.83"></script><script src="./office-export-v29.js?v=3.46"></script><script src="./radar-report-v28.js?v=2.20"></script><script src="./report-export-v29.js?v=3.47&r=3.54"></script><script src="./v219-peak-ui.js?v=2.19"></script><script src="./v219-contract-input.js?v=2.19"></script><script src="./v225-role-access.js?v=2.30"></script><script src="./v362-production.js?v=3.67&r=3.82"></script><script src="./v371-ereport-forms.js?v=3.80"></script><script src="./v371-ereport.js?v=3.80"></script><script src="./v300-workspace.js?v=3.83&compact=1&shift=120&r=20261210"></script><script>
 async function startManager(){
  const button=E('signin');button.disabled=true;
  try{if(!sb){E('authErr').textContent='Đang khôi phục thư viện đăng nhập…';await ensureManagerClient();E('authErr').textContent='';}await init();}
