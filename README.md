@@ -1,3 +1,7 @@
+## V4.0
+
+- EREPORT: duy nhất một nút NHẬP NHANH trong mỗi biểu mẫu. Mốc giờ và toàn bộ nhóm số liệu dùng chung bảng nhập, đổi nhóm tại danh sách Chọn nhóm nghiệp vụ. Giữ Start/Finish, nút giờ hiện tại, các trường, BBBT, máy tính, offline và PDF. Thanh thao tác điện thoại gọn hai hàng, ưu tiên nhập nhanh, BBBT và máy tính.
+
 ## V3.99
 
 - Nút BBBT trực tiếp trên thanh thao tác, quay lại biểu mẫu trước và giữ bản nháp. BBBT tự lấy chuyến đến/đi, seri cục bộ theo ngày, tài khoản, mã thiết bị ngẫu nhiên 48-bit và số thứ tự cấp bằng giao dịch IndexedDB. Tạo chuyến phát sinh offline, không đổi lịch bay chung. Chuẩn hóa nguồn mã tại Manager, thêm 2 Edge Functions còn thiếu từ bản đang chạy; không thay đổi backend. Xem docs/REPOSITORY-MANAGEMENT.md.
