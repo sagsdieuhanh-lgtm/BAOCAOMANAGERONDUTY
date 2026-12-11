@@ -1,3 +1,9 @@
+## V3.75 – Một địa chỉ và một phiên đăng nhập Manager / READ & SIGN
+
+- Tích hợp module RNS (thư viện, Read & Sign, quản trị) từ repo SAGSCXR-RNS commit fed2ff549c68d4eec15ece665c892b039c0b6e82 vào thư mục rns/ cùng Manager. Mở menu READ & SIGN ngay trong trang Manager, không chuyển sang website khác. Văn bản gốc/Google Drive và luồng OAuth bên ngoài vẫn có thể mở trang ngoài.
+- RNS dùng phiên Supabase Auth của Manager qua cầu nối cùng origin, không lưu/refresh token riêng, không gửi token qua URL. Tài khoản chỉ có quyền RNS đăng nhập ở địa chỉ Manager và chỉ thấy RNS; tài khoản Manager không có RNS không được cấp thêm quyền. Quyền kiểm tra bằng sags_docs_members/RLS; ops_members giữ nguyên. Đăng xuất RNS gọi đăng xuất Manager. Giữ nguyên link RNS cũ cho liên kết email xác thực/khôi phục đã phát hành; không thay đổi cấu hình Supabase hay xóa dữ liệu.
+- Giữ EREPORT lưu offline riêng (cache V3.74) và các báo cáo khác. Nhãn công khai V1.0 giữ nguyên. Một repo Manager là nguồn phát triển giao diện chung; bản RNS cũ không bị ghi đè.
+
 ## V3.74 – READ & SIGN trong Manager
 
 - Thêm nhóm READ & SIGN ở menu bên trái và đường dẫn ở màn hình đăng nhập (dành cả cho người chỉ được cấp RNS). Link trực tiếp tới https://sagsdieuhanh-gif.github.io/SAGSCXR-RNS/read-sign.html; mở ứng dụng RNS hiện có ở thẻ riêng.

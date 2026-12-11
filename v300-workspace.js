@@ -58,10 +58,11 @@
  const zone=b=>[31,32,33,34,35,36,37,51,52,53,54,55].includes(Number(b))?'K1':
   Number(b)>=38&&Number(b)<=42?'K2':Number(b)>=56&&Number(b)<=71?'K3':'?';
  const MAIN_NAV=['report','viber-report','quick-shift-report','shuttle','ereport','read-sign'];
- const RNS_URL='https://sagsdieuhanh-gif.github.io/SAGSCXR-RNS/read-sign.html';
+ const RNS_URL='./rns/read-sign.html?v=3.75';
  const BTGD_ROUTES=['overview','sources','DH','KTS','PVHK','KHO','QA_IT','analysis','report','norms','admin'];
  let mounted=false,view='overview',state=null,loading=false, saving=false,serial=0, initialized=false,stateDay='';
  function canOpen(k){
+   if(role()==='RNS_ONLY')return !!user()&&k==='read-sign';
    if(k==='overview'||k==='analysis'||k==='report'||k==='shuttle')return !!user();
    if(k==='ereport')return !!user()&&['DH','ADMIN'].includes(role());
    if(k==='read-sign')return !!user(); // Entry only; RNS enforces its independent membership.
@@ -125,6 +126,7 @@
    try{const saved=localStorage.getItem('sags.manager.route.'+user().id);if(saved&&canOpen(saved))view=saved;}catch{}
    if(location.hash==='#shuttle'&&canOpen('shuttle'))view='shuttle';
    if(location.hash==='#quick-shift-report'&&canOpen('quick-shift-report'))view='quick-shift-report';
+   if(location.hash==='#read-sign'&&canOpen('read-sign'))view='read-sign';
    if(!canOpen(view))view='overview';
    root.SagsEreportV371?.start();
    // Native tools are usable even while forecast data is loading; no old shell fallback.
@@ -694,7 +696,7 @@
  async function refresh(){
    if(!mounted||!user())return false;
    if(view==='ereport'){render();return root.SagsEreportV371?.refresh?.()??false;}
-   if(view==='read-sign'){render();return true;}
+   if(view==='read-sign'){$('managerRnsFrame')?.remove();render();return true;}
    if(view==='quick-shift-report'){render();try{await $('v368QuickFrame')?.contentWindow?.SagsQuickShiftCloud?.sync();}catch{}return true;}
    const ticket=++serial,day=date();
    loading=true;showLoading(true);
@@ -715,16 +717,17 @@
  function renderQuick(){const host=$('v368QuickHost');if(!host||!quickContext())return;let f=$('v368QuickFrame');if(!f||f.dataset.owner!==user().id){host.replaceChildren();f=document.createElement('iframe');f.id='v368QuickFrame';f.dataset.owner=user().id;f.title='Báo cáo nhanh ca trực';f.src='./bao-cao-nhanh-ca-truc.html?v=1.2&embedded=1';f.style.cssText='width:100%;height:calc(100dvh - 145px);min-height:540px;border:0;background:#fff;border-radius:12px;display:block';host.append(f)}else{try{f.contentWindow.SagsQuickShiftCloud?.sync()}catch{}}}
  function renderReadSign(){
    const host=$('v300Page'),uid=user()?.id;if(!host||!uid)return;
-   host.innerHTML=wrapPanel('READ & SIGN','SAGSCXR-RNS · Văn bản và xác nhận đã đọc','<p>Dùng email và mật khẩu hiện tại. Quyền RNS độc lập với quyền Manager; việc mở mục này không cấp quyền truy cập văn bản.</p><p id="managerRnsAccess" role="status">Đang kiểm tra quyền RNS…</p><div id="managerRnsLink"></div><p>RnS là ứng dụng hiện có, mở ở thẻ riêng. Nếu RnS yêu cầu đăng nhập, dùng cùng tài khoản; không cần đăng ký lại.</p>');
+   const prior=$('managerRnsFrame');if(prior?.dataset.owner===uid&&host.contains(prior))return;
+   host.innerHTML=wrapPanel('READ & SIGN','Văn bản và xác nhận đã đọc','<p id="managerRnsAccess" role="status">Đang kiểm tra quyền RNS…</p><div id="managerRnsLink"></div>');
    const info=$('managerRnsAccess'),links=$('managerRnsLink');
    const still=()=>view==='read-sign'&&user()?.id===uid&&info.isConnected;
-   const addLink=(label)=>{const a=document.createElement('a');a.className='v300-cta-btn';a.textContent=label;a.href=RNS_URL;a.target='_blank';a.rel='noopener noreferrer';links.replaceChildren(a)};
    (async()=>{try{
      const {data,error}=await db().from('sags_docs_members').select('role,active').eq('user_id',uid).maybeSingle();
      if(!still())return;if(error)throw error;
-     if(data?.active===true&&['viewer','editor','admin'].includes(data.role)){info.textContent='Quyền RNS: '+data.role.toUpperCase();addLink('MỞ READ & SIGN ↗');}
-     else info.textContent='Tài khoản chưa được ADMIN cấp quyền READ & SIGN. Vui lòng liên hệ ADMIN.';
-   }catch(e){if(!still())return;info.textContent='Chưa xác minh được quyền RNS từ Manager. RnS sẽ kiểm tra quyền khi đăng nhập.';addLink('ĐẾN TRANG ĐĂNG NHẬP READ & SIGN ↗')}})();
+     if(data?.active!==true||!['viewer','editor','admin'].includes(data.role)){info.textContent='Tài khoản chưa được ADMIN cấp quyền READ & SIGN.';return;}
+     info.textContent='Quyền RNS: '+data.role.toUpperCase()+' · dùng chung phiên đăng nhập Manager';
+     const frame=document.createElement('iframe');frame.id='managerRnsFrame';frame.dataset.owner=uid;frame.title='READ & SIGN';frame.src=RNS_URL;frame.style.cssText='display:block;width:100%;height:calc(100dvh - 160px);min-height:540px;border:0;background:#fff;border-radius:8px';links.replaceChildren(frame);
+   }catch(e){if(still())info.textContent='Không kiểm tra được quyền RNS. Bấm Đồng bộ để thử lại.'}})();
  }
  function renderReportNav(){
    const nav=$('v370ReportNav');if(!nav)return;
@@ -1121,7 +1124,7 @@
    const f=$('v368QuickFrame');if(view==='quick-shift-report'&&k!==view&&f?.contentWindow?.SagsQuickShiftCloud?.busy())return status('Đang lưu báo cáo ca trực. Chưa chuyển màn hình.',true);
    const previous=view;view=k;try{localStorage.setItem('sags.manager.route.'+user().id,k);}catch{}
    $('v300Root')?.classList.remove('v348-menu-open');$('v300Root')?.querySelector('.v348-mobile-menu')?.setAttribute('aria-expanded','false');
-   if(k==='quick-shift-report'&&location.hash!=='#quick-shift-report')history.replaceState(null,'','#quick-shift-report');else if(k!=='quick-shift-report'&&location.hash==='#quick-shift-report')history.replaceState(null,'',location.pathname+location.search);
+   if(k==='read-sign'||k==='quick-shift-report'){if(location.hash!=='#'+k)history.replaceState(null,'','#'+k)}else if(['#quick-shift-report','#read-sign'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search);
    render();if(k==='ereport'&&previous!==k)root.SagsEreportV371?.enter?.();
    $('v300Root')?.scrollIntoView({behavior:'smooth',block:'start'});
  }
