@@ -58,7 +58,7 @@
  const zone=b=>[31,32,33,34,35,36,37,51,52,53,54,55].includes(Number(b))?'K1':
   Number(b)>=38&&Number(b)<=42?'K2':Number(b)>=56&&Number(b)<=71?'K3':'?';
  const MAIN_NAV=['report','viber-report','quick-shift-report','shuttle','ereport','read-sign'];
- const RNS_URL='./rns/read-sign.html?v=3.75';
+ const RNS_NATIVE='./rns/native.js?v=3.76';
  const BTGD_ROUTES=['overview','sources','DH','KTS','PVHK','KHO','QA_IT','analysis','report','norms','admin'];
  let mounted=false,view='overview',state=null,loading=false, saving=false,serial=0, initialized=false,stateDay='';
  function canOpen(k){
@@ -696,7 +696,7 @@
  async function refresh(){
    if(!mounted||!user())return false;
    if(view==='ereport'){render();return root.SagsEreportV371?.refresh?.()??false;}
-   if(view==='read-sign'){$('managerRnsFrame')?.remove();render();return true;}
+   if(view==='read-sign'){if(typeof managerPendingWrites!=='undefined'&&managerPendingWrites)return false;$('managerRnsNative')?.remove();render();return true;}
    if(view==='quick-shift-report'){render();try{await $('v368QuickFrame')?.contentWindow?.SagsQuickShiftCloud?.sync();}catch{}return true;}
    const ticket=++serial,day=date();
    loading=true;showLoading(true);
@@ -717,17 +717,27 @@
  function renderQuick(){const host=$('v368QuickHost');if(!host||!quickContext())return;let f=$('v368QuickFrame');if(!f||f.dataset.owner!==user().id){host.replaceChildren();f=document.createElement('iframe');f.id='v368QuickFrame';f.dataset.owner=user().id;f.title='Báo cáo nhanh ca trực';f.src='./bao-cao-nhanh-ca-truc.html?v=1.2&embedded=1';f.style.cssText='width:100%;height:calc(100dvh - 145px);min-height:540px;border:0;background:#fff;border-radius:12px;display:block';host.append(f)}else{try{f.contentWindow.SagsQuickShiftCloud?.sync()}catch{}}}
  function renderReadSign(){
    const host=$('v300Page'),uid=user()?.id;if(!host||!uid)return;
-   const prior=$('managerRnsFrame');if(prior?.dataset.owner===uid&&host.contains(prior))return;
-   host.innerHTML=wrapPanel('READ & SIGN','Văn bản và xác nhận đã đọc','<p id="managerRnsAccess" role="status">Đang kiểm tra quyền RNS…</p><div id="managerRnsLink"></div>');
-   const info=$('managerRnsAccess'),links=$('managerRnsLink');
-   const still=()=>view==='read-sign'&&user()?.id===uid&&info.isConnected;
+   const prior=$('managerRnsNative');if(prior?.dataset.owner===uid&&host.contains(prior))return;
+   const initial=host.dataset.rnsTab||'read-sign';
+   host.innerHTML='<div id="managerRnsNative" class="manager-rns"><p id="managerRnsAccess" class="rns-status" role="status">Đang kiểm tra quyền RNS…</p></div>';
+   const native=$('managerRnsNative');native.dataset.owner=uid;
+   const still=()=>view==='read-sign'&&user()?.id===uid&&native.isConnected;
+   native.addEventListener('click',e=>{const b=e.target.closest('[data-rns-tab]');if(b)host.dataset.rnsTab=b.dataset.rnsTab;});
    (async()=>{try{
      const {data,error}=await db().from('sags_docs_members').select('role,active').eq('user_id',uid).maybeSingle();
      if(!still())return;if(error)throw error;
-     if(data?.active!==true||!['viewer','editor','admin'].includes(data.role)){info.textContent='Tài khoản chưa được ADMIN cấp quyền READ & SIGN.';return;}
-     info.textContent='Quyền RNS: '+data.role.toUpperCase()+' · dùng chung phiên đăng nhập Manager';
-     const frame=document.createElement('iframe');frame.id='managerRnsFrame';frame.dataset.owner=uid;frame.title='READ & SIGN';frame.src=RNS_URL;frame.style.cssText='display:block;width:100%;height:calc(100dvh - 160px);min-height:540px;border:0;background:#fff;border-radius:8px';links.replaceChildren(frame);
-   }catch(e){if(still())info.textContent='Không kiểm tra được quyền RNS. Bấm Đồng bộ để thử lại.'}})();
+     if(data?.active!==true||!['viewer','editor','admin'].includes(data.role)){$('managerRnsAccess').textContent='Tài khoản chưa được ADMIN cấp quyền READ & SIGN.';return;}
+     const mod=await import(RNS_NATIVE);if(still())await mod.mount(native,uid,initial);
+   }catch(e){if(still()){const n=native.querySelector('#managerRnsAccess');if(n){n.hidden=false;n.textContent='Không tải được RnS: '+e.message+'. Bấm Đồng bộ để thử lại.'}}}})();
+ }
+ function mountRnsOnly(){
+   if(!user()||role()!=='RNS_ONLY'||!db())return false;
+   const app=$('app');if(!app)return false;view='read-sign';
+   $('v300Root')?.remove();
+   const node=document.createElement('div');node.id='v300Root';node.dataset.rnsOnly='1';
+   node.innerHTML='<div class="v300-main rns-only-main"><div class="v300-top"><div><span class="v300-kicker">MANAGER ON DUTY · SAGS CXR</span><h1>READ &amp; SIGN</h1><p>Tra cứu văn bản và xác nhận đã đọc</p></div><button type="button" id="managerRnsOnlyLogout" class="v300-outline">ĐĂNG XUẤT</button></div><div id="v300Page"></div></div>';
+   app.prepend(node);document.body.classList.add('v300-ready');
+   $('managerRnsOnlyLogout').onclick=()=>$('signout').click();renderReadSign();return true;
  }
  function renderReportNav(){
    const nav=$('v370ReportNav');if(!nav)return;
@@ -748,7 +758,7 @@
    const nav=$('v300Nav');
    const group=BTGD_ROUTES.includes(view)?'report':view;
    nav.querySelectorAll('[data-v300-route]').forEach(x=>{const on=x.dataset.v300Route===group;x.classList.toggle('on',on);if(on)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
-   const kicker=$('v370Kicker');if(kicker)kicker.textContent=group==='report'?'BÁO CÁO BTGĐ · D+1':group==='viber-report'?'BÁO CÁO VIBER':group==='quick-shift-report'?'BÁO CÁO NHANH CA TRỰC':group==='ereport'?'E-REPORT · V3.74 OFFLINE':group==='read-sign'?'READ & SIGN · SAGSCXR-RNS':'XE GIAO CA';
+   const kicker=$('v370Kicker');if(kicker)kicker.textContent=group==='report'?'BÁO CÁO BTGĐ · D+1':group==='viber-report'?'BÁO CÁO VIBER':group==='quick-shift-report'?'BÁO CÁO NHANH CA TRỰC':group==='ereport'?'E-REPORT · V3.74 OFFLINE':group==='read-sign'?'READ & SIGN · VĂN BẢN':'XE GIAO CA';
    renderReportNav();
    const obj=NAV.find(x=>x[0]===view)||NAV[0];
    $('v300Heading').textContent=obj[1];
@@ -1120,6 +1130,7 @@
  function go(k){
    if(!canOpen(k))return;
    if(view==='ereport'&&k!==view&&(root.SagsEreportV371?.busy()||!root.SagsEreportV371?.canLeave()))return;
+   if(view==='read-sign'&&k!==view&&typeof managerPendingWrites!=='undefined'&&managerPendingWrites)return status('Đang xử lý dữ liệu RnS. Chưa chuyển màn hình.',true);
    if(saving)return status('Đang lưu dữ liệu phòng. Chưa chuyển màn hình.',true);
    const f=$('v368QuickFrame');if(view==='quick-shift-report'&&k!==view&&f?.contentWindow?.SagsQuickShiftCloud?.busy())return status('Đang lưu báo cáo ca trực. Chưa chuyển màn hình.',true);
    const previous=view;view=k;try{localStorage.setItem('sags.manager.route.'+user().id,k);}catch{}
@@ -1128,7 +1139,7 @@
    render();if(k==='ereport'&&previous!==k)root.SagsEreportV371?.enter?.();
    $('v300Root')?.scrollIntoView({behavior:'smooth',block:'start'});
  }
- root.SagsWorkspaceV300={mount,refresh,go,forecast,highlights,_test:{zone,clock,canOpen}};
+ root.SagsWorkspaceV300={mount,mountRnsOnly,refresh,go,forecast,highlights,_test:{zone,clock,canOpen}};
  root.SagsWorkspaceV300.quickContext=quickContext;
  root.SagsWorkspaceV300.ereportContext=()=>canOpen('ereport')&&db()?{db:db(),userId:user().id,role:role(),selectedDay:date(),loadedFlights:stateDay===date()&&Array.isArray(state?.flights)?state.flights:null,beginWrite:()=>typeof managerBeginWrite==='function'?managerBeginWrite():()=>{}}:null;
 })(window);

@@ -42,7 +42,7 @@ assert.ok(js.includes('ticket!==serial||day!==date()'));
 const managerMount=index.indexOf('window.SagsWorkspaceV300?.mount()!==true');
 assert.ok(index.includes('managerRestoreDate();')&&managerMount>=0&&managerMount<index.indexOf("E('app').classList.remove('hidden')",managerMount));
 const rnsOnly=index.slice(index.indexOf("unit='RNS_ONLY'"),index.indexOf('}unit=member.unit;'));
-assert.ok(rnsOnly.includes('managerRnsOnlyFrame')&&rnsOnly.includes('return;')&&!rnsOnly.includes('SagsWorkspaceV300?.mount()'));
+assert.ok(rnsOnly.includes('mountRnsOnly()')&&rnsOnly.includes('return;')&&!rnsOnly.includes('SagsWorkspaceV300?.mount()'));
 assert.ok(js.includes("if(role()==='RNS_ONLY')return !!user()&&k==='read-sign'"));
 assert.ok(js.includes('stateDay!==date()'));
 

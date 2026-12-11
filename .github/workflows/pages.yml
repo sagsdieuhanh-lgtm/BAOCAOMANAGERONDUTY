@@ -59,7 +59,9 @@ jobs:
           cp -r ereport-offline _site/ereport-offline
           cp -r rns _site/rns
           test -s _site/rns/readsign.js
-          test -s _site/rns/app.js
+          test -s _site/rns/native.js
+          test -s _site/rns/native.css
+          test ! -e _site/rns/manager.js
           test -s _site/ereport-offline/sw.js
           test -s _site/forms/fsags42.1/page-01.png
           test -s _site/bao-cao-nhanh-ca-truc.html

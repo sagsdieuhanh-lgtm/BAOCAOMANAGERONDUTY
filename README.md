@@ -1,3 +1,9 @@
+## V3.76 – RnS giao diện native, chỉ nghiệp vụ
+
+- RnS nằm trực tiếp trong vùng nội dung Manager, không còn iframe, header/banner, điều hướng ứng dụng riêng, trang quản lý tài khoản RnS hay đăng xuất riêng. Hai tab nghiệp vụ: TRA CỨU VĂN BẢN và READ & SIGN. Màu, card, nút và bố cục PC/điện thoại đồng bộ Manager. Tài khoản chỉ có RnS vào cùng đường dẫn và chỉ thấy nghiệp vụ RnS.
+- Giữ nguyên module tra cứu, tệp đính kèm, đồng bộ Drive, giao văn bản, xác nhận đã đọc, theo dõi tiến độ theo quyền RnS. Quản lý tài khoản chỉ ở chức năng quản trị tập trung Manager, giữ nguyên quyền sags_docs_members/ops_members và RLS. Không sửa dữ liệu Supabase. Các link cũ rns/ nội bộ chuyển về Manager; link RnS ngoài phục vụ xác thực cũ không bị thay đổi.
+- EREPORT offline V3.74 và các báo cáo khác không thay đổi. Nhãn công khai V1.0 giữ nguyên.
+
 ## V3.75 – Một địa chỉ và một phiên đăng nhập Manager / READ & SIGN
 
 - Tích hợp module RNS (thư viện, Read & Sign, quản trị) từ repo SAGSCXR-RNS commit fed2ff549c68d4eec15ece665c892b039c0b6e82 vào thư mục rns/ cùng Manager. Mở menu READ & SIGN ngay trong trang Manager, không chuyển sang website khác. Văn bản gốc/Google Drive và luồng OAuth bên ngoài vẫn có thể mở trang ngoài.
