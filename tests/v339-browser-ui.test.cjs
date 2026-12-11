@@ -106,6 +106,17 @@ const dir=path.join(root,'tests','ui-artifacts');fs.mkdirSync(dir,{recursive:tru
    if(real.card.width<220||real.card.x<0||real.card.right>width+3)
     problems.push('Login card extends beyond viewport: '+JSON.stringify(real.card));
    if(real.htmlWidth>width+3)problems.push('Horizontal overflow: '+real.htmlWidth+' / '+width);
+   // Login field geometry and actual theme switching, with no Auth/network traffic.
+   for(const on of [true,false,true]){
+     await page.evaluate(expected=>{if(!!window.SagsFestiveThemeV337.enabled()!==expected)window.SagsFestiveThemeV337.toggle()},on);
+     const a=await page.evaluate(()=>{
+       const card=document.getElementById('authpanel'),email=document.getElementById('email'),pw=document.getElementById('password'),eye=document.getElementById('managerPasswordToggle'),btn=document.getElementById('signin');
+       const r=n=>n.getBoundingClientRect(),c=r(card),e=r(email),p=r(pw),t=r(eye);
+       return {white:getComputedStyle(card).backgroundColor,fg:getComputedStyle(email).color,paddingLeft:parseFloat(getComputedStyle(email).paddingLeft),paddingRight:parseFloat(getComputedStyle(pw).paddingRight),fieldWidth:e.width,pwWidth:p.width,buttonWidth:r(btn).width,eyeInside:t.left>=p.left&&t.right<=p.right+1,overflow:document.documentElement.scrollWidth-innerWidth,inside:e.left>=c.left&&e.right<=c.right+1};
+     });
+     if(a.white!=='rgb(255, 255, 255)'||a.fg!=='rgb(21, 50, 75)'||a.paddingLeft<42||a.paddingRight<46||!a.eyeInside||!a.inside||a.overflow>3||Math.abs(a.fieldWidth-a.pwWidth)>2||Math.abs(a.fieldWidth-a.buttonWidth)>2)problems.push('Login field geometry/theme '+JSON.stringify(a));
+   }
+   await page.locator('#managerPasswordToggle').click();assert.equal(await page.locator('#password').getAttribute('type'),'text');await page.locator('#managerPasswordToggle').click();assert.equal(await page.locator('#password').getAttribute('type'),'password');
    await page.screenshot({path:path.join(dir,label+'-login.png'),fullPage:true});
    // Exercise the ACTUAL workspace mount using only a synthetic in-memory
    // identity. Network reads are blocked. This does not sign in or write data.

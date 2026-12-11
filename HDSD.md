@@ -1,3 +1,7 @@
+## V3.87 – Thiết kế lại đăng nhập
+
+Form đăng nhập màu trắng thống nhất thường/lễ hội, logo căn giữa, icon email/mật khẩu, khoảng cách và cỡ chữ đồng bộ, nút đăng nhập và sinh trắc học rõ cấp độ. Giao diện mobile co vừa màn hình; nền lễ hội giữ riêng, không đổi màu form. Giữ nguyên xác thực, quyền, đăng ký, reset email và Passkey. Không đổi các module nghiệp vụ.
+
 ## V3.86 – Mobile, tương phản màu và E-REPORT
 
 - Header nền tối/chữ sáng, sidebar và nút được ghép màu theo nền, vùng thao tác nền sáng/chữ tối ở cả hai chế độ. Khung đăng nhập nền trắng ổn định; mobile header xuống dòng và tôn trọng safe area. Tách CSS màn hình khỏi nội dung báo cáo in/xuất.
