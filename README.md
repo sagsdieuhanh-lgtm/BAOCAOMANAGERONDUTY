@@ -1,3 +1,7 @@
+## V4.5 – SERI BBBT không trùng
+
+- BBBT có nút **＋ TẠO BBBT MỚI** ngay trong nhập nhanh và màn hình biểu mẫu. Mỗi lần tạo biên bản mới (kể cả cùng chuyến) cấp một SERI riêng; tự lưu biên bản trước, không ghi đè. Mở lại, sửa hoặc xuất PDF giữ nguyên SERI. Bộ đếm IndexedDB cấp số theo ngày/tài khoản/thiết bị, đối chiếu các số đã tồn tại khi khôi phục dữ liệu. Không đổi các số đã cấp, không đưa biểu mẫu lên Supabase. Vẫn offline; mã thiết bị ngẫu nhiên phân biệt các máy, không dùng bộ đếm trung tâm.
+
 ## V4.4 – Sửa lưu JSON vào thư mục đã chọn
 
 Công thức ảnh Viber (so sánh chuyến đi quốc tế): ΔPAX = ΔQuốc tế − ΔCHT − ΔCGO. Dùng chênh lệch giữa hai ngày, không trừ số CHT tuyệt đối của ngày mai; giữ nguyên quy tắc nhận diện CHT. Thiếu tổng hoặc thiếu nguồn CHT/CGO thì không suy đoán. Không đổi bố cục ảnh.
