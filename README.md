@@ -1,3 +1,9 @@
+## V4.4 – Sửa lưu JSON vào thư mục đã chọn
+
+Công thức ảnh Viber (so sánh chuyến đi quốc tế): ΔPAX = ΔQuốc tế − ΔCHT − ΔCGO. Dùng chênh lệch giữa hai ngày, không trừ số CHT tuyệt đối của ngày mai; giữ nguyên quy tắc nhận diện CHT. Thiếu tổng hoặc thiếu nguồn CHT/CGO thì không suy đoán. Không đổi bố cục ảnh.
+
+- Tự xuất ưu tiên ghi trực tiếp vào thư mục đã chọn (Chrome/Edge hỗ trợ File System Access). Nhận lại lựa chọn cũ từ lịch sử máy chủ nếu chưa đặt đích FULL. Hiển thị trạng thái quyền ghi và nút CẤP LẠI QUYỀN GHI / LƯU BÙ. Khi mất quyền hoặc lỗi ghi, tải file dự phòng một lần, giữ đúng JSON trong hàng đợi local cùng tài khoản, tự lưu bù khi quyền ghi trở lại. Không ghi đè file khác. Không thay đổi schema/Supabase. Quyền ghi và lịch chạy phụ thuộc trình duyệt; không thể ghi khi trình duyệt đóng.
+
 ## V4.3 – Xuất – lưu dữ liệu
 
 - Mục độc lập **XUẤT – LƯU DỮ LIỆU** trên sidebar bên trái (ADMIN/DH), gồm xuất/lưu JSON, chọn thư mục, lịch sao lưu, mở báo cáo theo ngày và lịch sử máy chủ. EREPORT online chỉ giữ biểu mẫu và chuyến bay của tôi; EREPORT offline vẫn giữ sao lưu local. Không thay đổi schema, Supabase, quyền hoặc nghiệp vụ.

@@ -55,3 +55,20 @@ assert.equal(api.message('2026-12-12'),"BÁO CÁO BAN TỔNG GIÁM ĐỐC VÀ TH
  assert.equal(api.summarize({flights:[{departure:'##TEST6',departure_route:'CXR-LTH'}]}).table.CHT[1],1);
  assert.equal(api.summarize({flights:[{departure:'TEST7',departure_route:'CXR-VTG',departure_raw_no:'TEST7'}],source_detail:{departures:[{flight:'TEST7',raw_no:'TEST7',charter:true,route:'CXR-VTG'}]}}).table.CHT[1],1);
  console.log('PASS verified Vietnam airports, independent per-leg charter classification and 2→1 regression');
+
+
+// International comparison uses residual departures, not the carrier whitelist.
+// CHT keeps its existing independent count; CGO is deducted only once.
+const intlDay=xs=>api.summarize({flights:xs.map((x,i)=>({departure:x[0]+(i+101),departure_raw_no:(x[1]==='CHT'?'##':'')+x[0]+(i+101),departure_route:'CXR-ICN',departure_flight_type:x[1]==='CGO'?'CGO':''}))});
+const compareIntl=(a,b)=>Object.fromEntries(api.compareDepartures(a,b).slice(-4));
+const before=intlDay([['N4','PAX'],['XX','PAX'],['JA','CHT']]);
+const after=intlDay([['N4','PAX'],['XX','PAX'],['ZZ','PAX'],['JA','CHT'],['JJ','CHT']]);
+assert.deepEqual(compareIntl(after,before),{'*Quốc tế:':2,'CGO:':0,'PAX:':1,'CHT:':1});
+assert.deepEqual(compareIntl(before,after),{'*Quốc tế:':-2,'CGO:':0,'PAX:':-1,'CHT:':-1});
+const swapped=intlDay([['N4','PAX'],['JA','CHT'],['JJ','CHT']]);
+assert.deepEqual(compareIntl(swapped,before),{'*Quốc tế:':0,'CGO:':0,'PAX:':-1,'CHT:':1});
+const cargo=intlDay([['N4','PAX'],['XX','PAX'],['JA','CHT'],['CG','CGO']]);
+assert.deepEqual(compareIntl(cargo,before),{'*Quốc tế:':1,'CGO:':1,'PAX:':0,'CHT:':0});
+assert.equal(compareIntl(after,null)['PAX:'],null);
+assert.equal(compareIntl(api.summarize({flights:[{departure:'XX1',departure_route:'CXR-ICN'}]}),before)['PAX:'],null);
+console.log('PASS international PAX signed residual, unknown carriers, charter and cargo reconciliation');

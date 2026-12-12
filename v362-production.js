@@ -80,11 +80,13 @@
    if(xs.some(x=>!x.cargo&&x.charter===null))return null;
    return xs.filter(x=>!x.cargo&&x.charter===true).length;
   });
+  // Cargo classification uses explicit source markers, independently of carrier recognition.
+  const cargoCounts=cols.map((xs,i)=>(i%2===0?a:d).some(x=>x.cargo&&!x.region)?null:xs.filter(x=>x.cargo).length);
   const wideCounts=cols.map((xs,i)=>totals[i]!==null&&xs.every(x=>known(x.type))?xs.filter(wide).length:null);
   const extrema=xs=>xs.length&&xs.every(x=>x.time!==null)?[...xs].sort((a,b)=>a.time-b.time):[];
   const aa=extrema(a),dd=extrema(d),dom=cols[1];
   const paxAvg=totals[1]!==null&&dom.length&&dom.every(x=>x.pax!==null)?Math.round(dom.reduce((t,x)=>t+x.pax,0)/dom.length):null;
-  return {a:a.length,d:d.length,totals,table,wideCounts,firstA:aa[0],lastA:aa.at(-1),firstD:dd[0],lastD:dd.at(-1),paxAvg,unknown:invalid.some(Boolean)};
+  return {a:a.length,d:d.length,totals,table,cargoCounts,wideCounts,firstA:aa[0],lastA:aa.at(-1),firstD:dd[0],lastD:dd.at(-1),paxAvg,unknown:invalid.some(Boolean)};
  }
  async function load(db,day){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||!Number.isFinite(Date.parse(day)))throw Error('Ngày khai thác không hợp lệ.');
@@ -98,7 +100,14 @@
   if(!result[2].stats)throw Error('Chưa có lịch bay đã lưu ngày '+fmt(day)+'. Nhập Excel trước khi xuất ảnh.');
   return {day,history:result,previous:result[1].stats,current:result[2].stats};
  }
- function compareDepartures(now,prev){return [['*Quốc nội:',diff(now.totals[1],prev?.totals[1])],...['VJ','QH','VU','9G','CHT'].map(k=>[k+':',diff(now.table[k][1],prev?.table[k][1])]),['*Quốc tế:',diff(now.totals[3],prev?.totals[3])],...['CGO','PAXQT','CHT'].map(k=>[(k==='PAXQT'?'PAX':k)+':',diff(now.table[k][3],prev?.table[k][3])])]}
+ function compareDepartures(now,prev){
+  // International departures reconcile to CGO + CHT + PAX. Use source route totals,
+  // not the carrier whitelist (an unknown carrier can still be a passenger flight).
+  const qt=diff(now.totals[3],prev?.totals[3]),cht=diff(now.table.CHT[3],prev?.table.CHT[3]);
+  const cgo=diff(now.cargoCounts?.[3]??now.table.CGO[3],prev?.cargoCounts?.[3]??prev?.table.CGO[3]);
+  const pax=[qt,cht,cgo].every(Number.isInteger)?qt-cht-cgo:null;
+  return [['*Quốc nội:',diff(now.totals[1],prev?.totals[1])],...['VJ','QH','VU','9G','CHT'].map(k=>[k+':',diff(now.table[k][1],prev?.table[k][1])]),['*Quốc tế:',qt],['CGO:',cgo],['PAX:',pax],['CHT:',cht]];
+ }
  function draw(report){
   const W=887,H=963,cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;
   const c=cv.getContext('2d');c.scale(2,2);
