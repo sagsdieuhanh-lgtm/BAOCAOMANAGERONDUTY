@@ -1,3 +1,7 @@
+## V4.2 – Kho báo cáo theo ngày
+
+- Mở JSON FULL/ngày/local ở chế độ chỉ đọc, chọn ngày và mở các báo cáo, không cập nhật Supabase hoặc IndexedDB. Hiển thị bản BTGĐ đã lưu, dự báo L1/L2 và Radar tái dựng từ nguồn, ảnh Viber, xe giao ca, 9+10 ca trực, báo cáo đơn vị và biểu mẫu EREPORT/BBBT có trong file. Giữ nguyên cấu trúc JSON và phân biệt bản lịch sử với bản tái dựng; thiếu nguồn hiển thị rõ. Tải PNG Viber/xe giao ca. Không gồm file RNS, local máy khác hoặc dữ liệu chưa lưu.
+
 ## V4.1
 
 - Mobile-first: thống nhất layout và cỡ chữ/nút trên điện thoại, menu gọn có tên module, ngày và đồng bộ cùng hàng; EREPORT dùng ngày riêng (không lặp ngày forecast), tab 2×2, tạo chuyến nổi bật, mẫu 4 cột, toolbar 2 hàng. Shared stylesheet Manager + offline. BTGĐ, Viber, xe giao ca, quản trị, RNS và báo cáo nhanh ca trực áp dụng layout responsive; bảng rộng cuộn trong vùng riêng. Giữ nghiệp vụ, phân quyền, local và xuất báo cáo. QA Chromium kiểm tra các route thực tế và màn hình 320/390/768 px; kiểm tra desktop giữ nguyên.
