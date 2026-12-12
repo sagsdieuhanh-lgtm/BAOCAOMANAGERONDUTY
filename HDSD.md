@@ -1,3 +1,7 @@
+## V4.2 – Xem lại báo cáo từ JSON
+
+Trong EREPORT → SAO LƯU, chọn **Mở file JSON để truy soát**, chọn ngày khai thác có trong file, mở mục báo cáo cần xem. Bản báo cáo đã lưu giữ dữ liệu tại lần lưu; dự báo, Radar, Viber và xe giao ca tái dựng từ nguồn hiện có trong file, không cam kết giống từng bản đã gửi trước đây nếu không lưu bản đó. Mục ca trực có đủ 9 nội dung và 10 tiêu chí; EREPORT/BBBT hiện theo biểu mẫu gốc nếu có trong file. Không có nguồn sẽ hiện thông báo. Không ghi dữ liệu về Supabase hoặc máy; khôi phục local là chức năng riêng. Tải PNG cho Viber/xe giao ca. File FULL vẫn theo UID và quyền hiện hành; JSON cũ được hỗ trợ nếu đúng schema.
+
 # V4.1 – Giao diện mobile
 
 - Menu thu gọn hiển thị module hiện tại; chạm để chọn chức năng. Ngày và đồng bộ nằm cùng thanh thao tác khi module sử dụng lịch bay chung.
