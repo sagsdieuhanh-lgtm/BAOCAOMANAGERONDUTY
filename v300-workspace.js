@@ -707,10 +707,10 @@
    try{
      const next=await getNewData(day);
      if(ticket!==serial||day!==date())return false;
-     state=next;stateDay=day;render();
+     state=next;stateDay=day;if(view!=='data-storage')render();
      status('Đã đồng bộ dữ liệu ngày '+day+'. '+(state?.snap1?'Lần 1 đã lưu trên máy chủ.':'Chưa có bản Lần 1 trên máy chủ.'));
      return true;
-   }catch(e){if(ticket===serial){status('Không đọc được dữ liệu: '+e.message,true);if(stateDay===day&&state)render();}return false;}
+   }catch(e){if(ticket===serial){status('Không đọc được dữ liệu: '+e.message,true);if(stateDay===day&&state&&view!=='data-storage')render();}return false;}
    finally{if(ticket===serial){loading=false;showLoading(false)}}
  }
  function parkNative(){
