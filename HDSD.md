@@ -1,3 +1,7 @@
+## V4.5 – Tạo BBBT mới và SERI
+
+Trong nhập nhanh BBBT hoặc biểu mẫu gốc, bấm **＋ TẠO BBBT MỚI** để lập biên bản khác, kể cả cùng chuyến. Xác nhận: hệ thống lưu biên bản hiện tại trước, khởi tạo dữ liệu chuyến và cấp SERI mới. Không đổi SERI khi sửa, mở lại hoặc xuất PDF của một biên bản đã có. Danh sách Hồ sơ đã lưu cho phép mở lại các biên bản/phiên bản cũ. Dãy cấp số tăng theo ngày khai thác, tài khoản, mã thiết bị; khi khôi phục JSON, đối chiếu số đã có trên máy. Không sửa các số lịch sử, không đồng bộ EREPORT lên Supabase. Không có máy chủ cấp số trung tâm nên không thể xác minh tuyệt đối mọi thiết bị ngoại tuyến.
+
 ## V4.4 – Lưu JSON đúng thư mục
 
 Công thức ảnh Viber (so sánh chuyến đi quốc tế): ΔPAX = ΔQuốc tế − ΔCHT − ΔCGO. Dùng chênh lệch giữa hai ngày, không trừ số CHT tuyệt đối của ngày mai; giữ nguyên quy tắc nhận diện CHT. Thiếu tổng hoặc thiếu nguồn CHT/CGO thì không suy đoán. Không đổi bố cục ảnh.
