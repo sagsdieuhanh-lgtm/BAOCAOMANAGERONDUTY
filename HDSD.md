@@ -1,5 +1,7 @@
 ## V4.4 – Lưu JSON đúng thư mục
 
+Công thức ảnh Viber (so sánh chuyến đi quốc tế): ΔPAX = ΔQuốc tế − ΔCHT − ΔCGO. Dùng chênh lệch giữa hai ngày, không trừ số CHT tuyệt đối của ngày mai; giữ nguyên quy tắc nhận diện CHT. Thiếu tổng hoặc thiếu nguồn CHT/CGO thì không suy đoán. Không đổi bố cục ảnh.
+
 Vào **XUẤT – LƯU DỮ LIỆU → SAO LƯU TOÀN BỘ → CHỌN THƯ MỤC SAO LƯU**. Trên Chrome/Edge PC chọn đúng thư mục, cấp quyền sửa/ghi file; nếu trình duyệt có lựa chọn duy trì quyền, chọn cho phép mỗi lần truy cập. Kiểm tra dòng Đích lưu và ĐÃ CẤP QUYỀN GHI; bấm XUẤT JSON NGAY để xác nhận file trong thư mục. Nếu thấy CHƯA CẤP QUYỀN GHI, bấm CẤP LẠI QUYỀN GHI / LƯU BÙ. Các file mới chưa ghi được sẽ tải dự phòng và giữ JSON chờ lưu bù, không ghi đè file khác. File đã tải ở phiên bản cũ không thể tự di chuyển từ Downloads; chuyển thủ công nếu cần. Tự sao lưu khi ứng dụng mở, tài khoản đăng nhập và có kết nối; nếu trình duyệt thu hồi quyền ghi thì cần cấp lại. EREPORT offline giữ lịch local riêng. Hàng đợi được lưu trong bộ nhớ trình duyệt, không xóa dữ liệu trang khi còn file chờ. 
 
 ## V4.3 – XUẤT – LƯU DỮ LIỆU
