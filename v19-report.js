@@ -99,6 +99,8 @@
     prior:priorResult.data,controls:controlResult.data||[],unitPlans:unitInputs.data||[],quickReports:quickReports.data||[],contracts:contracts.data||[],flightCargo:flightCargo.data||[],minimumNorms:minimumNorms.data||[],staff:staffToday.data||[],gse:gseResult.data||[]};
  }
  function build(c){
+   const staff=c.staff||[],gse=c.gse||[];
+   const uStaff=(u,role)=>['SÁNG','ĐÊM'].map((shift,i)=>(i?'Đêm ':'Sáng ')+shown(staff.find(x=>x.unit===u&&x.role_code===role&&x.shift===shift)?.quantity)).join(', ');
    const total=c.arrivals+c.departures,prev=c.prior,priorTotal=prev?.arrival_count!=null&&prev?.departure_count!=null?prev.arrival_count+prev.departure_count:null;
    const trend=(n,label)=>n>0?label+' tăng '+n+' lượt':n<0?label+' giảm '+Math.abs(n)+' lượt':label+' không đổi';
    const difference=priorTotal==null?'Chưa có số liệu xác nhận của ngày trước để so sánh.':
