@@ -1,3 +1,7 @@
+## V4.3 – Xuất – lưu dữ liệu
+
+- Mục độc lập **XUẤT – LƯU DỮ LIỆU** trên sidebar bên trái (ADMIN/DH), gồm xuất/lưu JSON, chọn thư mục, lịch sao lưu, mở báo cáo theo ngày và lịch sử máy chủ. EREPORT online chỉ giữ biểu mẫu và chuyến bay của tôi; EREPORT offline vẫn giữ sao lưu local. Không thay đổi schema, Supabase, quyền hoặc nghiệp vụ.
+
 ## V4.2 – Kho báo cáo theo ngày
 
 - Mở JSON FULL/ngày/local ở chế độ chỉ đọc, chọn ngày và mở các báo cáo, không cập nhật Supabase hoặc IndexedDB. Hiển thị bản BTGĐ đã lưu, dự báo L1/L2 và Radar tái dựng từ nguồn, ảnh Viber, xe giao ca, 9+10 ca trực, báo cáo đơn vị và biểu mẫu EREPORT/BBBT có trong file. Giữ nguyên cấu trúc JSON và phân biệt bản lịch sử với bản tái dựng; thiếu nguồn hiển thị rõ. Tải PNG Viber/xe giao ca. Không gồm file RNS, local máy khác hoặc dữ liệu chưa lưu.
