@@ -56,7 +56,7 @@ for(const revision of [1,2]){
  assert.ok(!html.includes('Nguồn: quân số xác nhận')&&html.includes('SKYONE'),'Hide technical staffing note while preserving separate role counts');
  assert.ok(!html.includes('KHUNG_SKYONE_BAGGAGE_'),'Overlapping custom shift should not be double-counted');
 }
-assert.ok(fs.readFileSync('v19-report.js','utf8').includes("sb.from('ops_staff_capacity').select"),
+assert.ok(fs.readFileSync('v19-report.js','utf8').includes("readDb.from('ops_staff_capacity').select"),
  'Report must read saved staff directly, not rely on stale global staff');
 assert.ok(fs.readFileSync('v19-report.js','utf8').includes("staff:staffToday.data||[]"),
  'Confirmed staff must use current date query data');

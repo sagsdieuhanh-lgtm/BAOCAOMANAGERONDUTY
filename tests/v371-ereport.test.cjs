@@ -12,7 +12,7 @@ assert.doesNotMatch(saveBody,/\.db\.|ops_ereport_revisions/);assert.doesNotMatch
 assert.match(js,/ops_flights/);assert.match(js,/localKey\('flights',c\.userId,d\)/);
 assert.match(js,/if\(standalone\)return loadCachedFlights/);
 assert.match(js,/ops_daily_archive/);assert.match(js,/ops_archive_settings/);
-assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v401/);
+assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/sags-manager-ereport-offline-v402/);
 console.log('PASS E-REPORT local revisions / flight cache and independent Manager archive');
 
 assert.ok(ws.includes("./rns/native.js?v=3.79"));assert.match(ws,/from\('sags_docs_members'\)\.select\('role,active'\)/);assert.match(ws,/data\?\.active!==true/);assert.match(html,/SagsManagerRnsSession/);assert.ok(!fs.existsSync('rns/readsign.js'));console.log('PASS integrated READ & SIGN and independent RNS membership');
@@ -48,3 +48,5 @@ for(const slug of ['sagscxr-rns-manage','sagscxr-rns-password','sagscxr-rns-atta
 assert.equal((js.match(/button\('⚡ NHẬP NHANH'/g)||[]).length,1);assert.doesNotMatch(js,/button\('(?:NHẬP SỐ LIỆU|⚡ NHẬP NHANH MẪU ĐÃ CHỌN|⚡ NHẬP NHANH NGHIỆP VỤ)'/);assert.match(js,/jump\.hidden=false;columnHead\.hidden=!timeMode/);console.log('PASS one quick entry, shared group selector, full field coverage');
 
 assert.match(html,/manager-mobile\.css\?v=4\.1/);assert.match(fs.readFileSync('ereport-offline/index.html','utf8'),/manager-mobile\.css\?v=4\.1/);assert.match(fs.readFileSync('ereport-offline/sw.js','utf8'),/manager-mobile\.css\?v=4\.1/);assert.match(js,/er401-nav/);assert.match(js,/er401-date-tools/);console.log('PASS shared mobile layout included in offline precache');
+
+(async()=>{const extract=js.slice(js.indexOf(' function archiveReadDb('),js.indexOf(' function archiveTable('));const sandbox={validDay:d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)};const api=vm.runInNewContext(extract+';({archiveReadDb,archiveDates})',sandbox);const tables={ops_flights:[{service_date:'2026-12-11',arrival:'VJ999'},{service_date:'2026-12-12',arrival:'VJ888'}]};const db=api.archiveReadDb(tables);assert.equal((await db.from('ops_flights').select('*').eq('service_date','2026-12-11').maybeSingle()).data.arrival,'VJ999');assert.equal(typeof db.from('ops_flights').insert,'undefined');assert.throws(()=>db.from('missing'));assert.equal(JSON.stringify(api.archiveDates(tables,[[['working','uid','2026-12-10'],{}]])),'["2026-12-12","2026-12-11","2026-12-10"]');assert.equal(tables.ops_flights.length,2);console.log('PASS day-first backup reader and isolated read-only data adapter')})().catch(e=>{console.error(e);process.exitCode=1});

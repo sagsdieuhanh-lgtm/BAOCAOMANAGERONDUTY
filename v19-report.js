@@ -46,25 +46,24 @@
    for(const x of candidates){if(chosen.every(y=>Math.abs(y.minute-x.minute)>=60)){chosen.push(x);if(chosen.length===3)break}}
    return chosen;
  }
- async function source(){
-   const day=E('day').value;
+ async function source(readDb=sb,day=E('day').value,requestedRevision=null,archiveAuthor=null){
    const [s,n,cp,gi,bus,shuttleRows,unitInputs,quickReports,s2,contracts,flightCargo,minimumNorms,staffToday,priorResult,controlResult,gseResult]=await Promise.all([
-    sb.from('ops_forecast_snapshots').select('payload,source_filename').eq('service_date',day).eq('revision',1).maybeSingle(),
-    sb.from('ops_report_notes').select('*').eq('service_date',day).maybeSingle(),
-    sb.from('ops_warehouse_cargo_plan').select('*').eq('service_date',day),
-    sb.from('ops_gse_issues').select('*').eq('service_date',day),
-    sb.from('ops_shift_transport_v2').select('*').eq('service_date',day),
-    sb.from('ops_shift_transport_rows').select('direction,departure_min,line_no').eq('service_date',day),
-    sb.from('ops_unit_forecasts').select('*').eq('service_date',day),
-    sb.from('ops_unit_quick_reports').select('unit,report_text,updated_at').eq('service_date',day),
-    sb.from('ops_forecast_snapshots').select('payload,source_filename').eq('service_date',day).eq('revision',2).maybeSingle(),
-    sb.from('ops_service_contracts').select('*').eq('service_date',day),
-    sb.from('ops_flights').select('*').eq('service_date',day),
-     sb.from('ops_minimum_service_norms').select('*'),
-     sb.from('ops_staff_capacity').select('service_date,unit,role_code,shift,start_min,end_min,quantity,confirmed_at').eq('service_date',day),
-     sb.from('ops_daily_totals').select('*').eq('service_date',prevDate(day)).maybeSingle(),
-     sb.from('ops_controls').select('*').eq('service_date',day),
-     sb.from('ops_gse_capacity').select('*').eq('service_date',day)
+    readDb.from('ops_forecast_snapshots').select('payload,source_filename').eq('service_date',day).eq('revision',1).maybeSingle(),
+    readDb.from('ops_report_notes').select('*').eq('service_date',day).maybeSingle(),
+    readDb.from('ops_warehouse_cargo_plan').select('*').eq('service_date',day),
+    readDb.from('ops_gse_issues').select('*').eq('service_date',day),
+    readDb.from('ops_shift_transport_v2').select('*').eq('service_date',day),
+    readDb.from('ops_shift_transport_rows').select('direction,departure_min,line_no').eq('service_date',day),
+    readDb.from('ops_unit_forecasts').select('*').eq('service_date',day),
+    readDb.from('ops_unit_quick_reports').select('unit,report_text,updated_at').eq('service_date',day),
+    readDb.from('ops_forecast_snapshots').select('payload,source_filename').eq('service_date',day).eq('revision',2).maybeSingle(),
+    readDb.from('ops_service_contracts').select('*').eq('service_date',day),
+    readDb.from('ops_flights').select('*').eq('service_date',day),
+     readDb.from('ops_minimum_service_norms').select('*'),
+     readDb.from('ops_staff_capacity').select('service_date,unit,role_code,shift,start_min,end_min,quantity,confirmed_at').eq('service_date',day),
+     readDb.from('ops_daily_totals').select('*').eq('service_date',prevDate(day)).maybeSingle(),
+     readDb.from('ops_controls').select('*').eq('service_date',day),
+     readDb.from('ops_gse_capacity').select('*').eq('service_date',day)
    ]);
    if(priorResult.error||controlResult.error||gseResult.error)throw Error((priorResult.error||controlResult.error||gseResult.error).message);
    if(s.error)throw Error('Không tải được nguồn Lần 1: '+s.error.message);
@@ -80,7 +79,9 @@
    if(unitInputs.error)throw Error('Không tải được xác nhận các phòng: '+unitInputs.error.message);
    if(staffToday.error)throw Error('Không tải được quân số đã nhập: '+staffToday.error.message);
    if(quickReports.error)throw Error('Không tải được nội dung các phòng gửi nhanh: '+quickReports.error.message);
-   const payload=s2.data?.payload||s.data?.payload||null,arr=payload?.flights?.length?payload.flights:(flightCargo.data||[]);
+   if(requestedRevision===1&&!s.data?.payload||requestedRevision===2&&!s2.data?.payload)throw Error('Không có lịch dự báo lần này trong file.');
+   const second=requestedRevision===1?null:s2.data;
+   const payload=second?.payload||s.data?.payload||null,arr=payload?.flights?.length?payload.flights:(flightCargo.data||[]);
    if(!arr.length)throw Error('Chưa có lịch bay cho ngày '+dateVN(day)+'. Cần tải Excel trước khi xuất báo cáo.');
    if(!payload&&arr.some(x=>x.bay!=null))throw Error('Không có ảnh chụp lịch Lần 1; không dùng lịch có bãi để tái tạo Lần 1.');
    const count=(field,fallback)=>Number.isInteger(payload?.[field])?payload[field]:Number.isInteger(payload?.totals?.[field])?payload.totals[field]:fallback;
@@ -91,13 +92,15 @@
     qt=arr.reduce((t,x)=>t+(x.international?Number(!!x.arrival)+Number(!!x.departure):0),0);
    }
    let history=null,historyError='';
-   try{history=await window.SagsReportHistoryV354?.load(sb,day,services)||null;}catch(e){historyError=e.message;}
+   try{history=await window.SagsReportHistoryV354?.load(readDb,day,services)||null;}catch(e){historyError=e.message;}
    return {history,historyError,date:day,rows:arr,arrivals:count('arrival_count',arrived),departures:count('departure_count',departed),
-    domestic:qn,international:qt,author:E('sessionLabel').textContent.split(' · ')[0]||me?.email||'Trực ban Điều hành',
-    note:n.data||{},cargoPlans:cp.data||[],equipmentIssues:gi.data||[],transport:bus.data||[],additionalRows:shuttleRows.data||[],sourceFile:(s2.data||s.data)?.source_filename||'',revision:s2.data?2:1,sourcePayload:payload,firstPayload:s.data?.payload||null,
+    domestic:qn,international:qt,author:archiveAuthor!==null?archiveAuthor:(E('sessionLabel').textContent.split(' · ')[0]||me?.email||'Trực ban Điều hành'),
+    note:n.data||{},cargoPlans:cp.data||[],equipmentIssues:gi.data||[],transport:bus.data||[],additionalRows:shuttleRows.data||[],sourceFile:(second||s.data)?.source_filename||'',revision:second?2:1,sourcePayload:payload,firstPayload:s.data?.payload||null,
     prior:priorResult.data,controls:controlResult.data||[],unitPlans:unitInputs.data||[],quickReports:quickReports.data||[],contracts:contracts.data||[],flightCargo:flightCargo.data||[],minimumNorms:minimumNorms.data||[],staff:staffToday.data||[],gse:gseResult.data||[]};
  }
  function build(c){
+   const staff=c.staff||[],gse=c.gse||[];
+   const uStaff=(u,role)=>['SÁNG','ĐÊM'].map((shift,i)=>(i?'Đêm ':'Sáng ')+shown(staff.find(x=>x.unit===u&&x.role_code===role&&x.shift===shift)?.quantity)).join(', ');
    const total=c.arrivals+c.departures,prev=c.prior,priorTotal=prev?.arrival_count!=null&&prev?.departure_count!=null?prev.arrival_count+prev.departure_count:null;
    const trend=(n,label)=>n>0?label+' tăng '+n+' lượt':n<0?label+' giảm '+Math.abs(n)+' lượt':label+' không đổi';
    const difference=priorTotal==null?'Chưa có số liệu xác nhận của ngày trước để so sánh.':
